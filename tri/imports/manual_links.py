@@ -26,6 +26,7 @@ FIXED = ["TRI Variant ID", "Brand", "Section", "Category", "Model", "Variant", "
          "Official Product URL"]
 GREY = PatternFill("solid", fgColor="EDEDED")
 YELLOW = PatternFill("solid", fgColor="FFF2CC")
+BLUE = PatternFill("solid", fgColor="DDEBF7")
 HEADER = PatternFill("solid", fgColor="1F3A5F")
 
 
@@ -54,9 +55,12 @@ def build_template(path: Path) -> dict:
         for v in sorted(p.variants, key=lambda x: (x.pack_size or 0, x.id)):
             r += 1
             by_ret: dict[str, list[str]] = {}
+            searched: set[str] = set()
             for l in v.listings:
                 if l.active:
                     by_ret.setdefault(rets[l.retailer_id], []).append(l.original_url)
+                    if l.found_on == "search":
+                        searched.add(rets[l.retailer_id])
             vals = [v.id, brands.get(p.brand_id), p.main_section, p.category.name if p.category else None,
                     p.model, v.pack_label, v.hardware_version, p.name, v.official_url or p.official_url]
             for i, val in enumerate(vals, 1):
@@ -65,7 +69,7 @@ def build_template(path: Path) -> dict:
                 cell = ws.cell(row=r, column=j)
                 if ret in by_ret:
                     cell.value = "\n".join(by_ret[ret])
-                    cell.fill, cell.font = GREY, Font(color="595959")
+                    cell.fill, cell.font = (BLUE, Font(color="1F4E79")) if ret in searched else (GREY, Font(color="595959"))
                     filled += 1
                 else:
                     cell.fill = YELLOW
@@ -76,6 +80,7 @@ def build_template(path: Path) -> dict:
         "Cómo rellenar esta plantilla",
         "1. Cada fila es una variante (modelo + pack). No cambies la columna 'TRI Variant ID'.",
         "2. Celdas grises: enlaces publicados en la web oficial. No hace falta tocarlas.",
+        "2b. Celdas azules: enlaces encontrados por búsqueda web (no oficiales). Revísalos; si alguno no es correcto, avísame.",
         "3. Celdas amarillas: falta el enlace. Pega la URL de la ficha de producto en esa tienda.",
         "4. Si hay varias URLs para la misma tienda, pon una por línea (Alt+Intro).",
         "5. Pega solo fichas de producto reales, no búsquedas ni categorías.",
