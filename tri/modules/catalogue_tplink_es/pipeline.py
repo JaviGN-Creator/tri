@@ -483,7 +483,7 @@ class CataloguePipeline:
         # Links that disappeared: only trust this when the detail page was read successfully.
         if complete:
             for url, l in existing.items():
-                if url not in merged and l.active:
+                if url not in merged and l.active and l.found_on != "manual":   # manual links are not on the site
                     l.active = False
                     self.db.add(UrlHistory(listing_id=l.id, run_id=self.run.id, event="removed", old_value=url))
                     st["removed_listings"] += 1

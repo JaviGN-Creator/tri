@@ -4,6 +4,8 @@
     python -m tri.cli scrape-catalogue [--only "Tapo C200,Tapo C260"] [--resume]
     python -m tri.cli scrape-mercusys [--only "Halo H60X"]
     python -m tri.cli verify-links [--limit N] [--retailer Amazon]
+    python -m tri.cli links-template   # Excel to fill in missing links
+    python -m tri.cli import-links <file.xlsx>
     python -m tri.cli export
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
 """
@@ -43,6 +45,10 @@ def main(argv=None) -> int:
     v.add_argument("--retailer")
     v.add_argument("--recheck", action="store_true", help="Also re-check links verified before")
     sub.add_parser("export")
+    t = sub.add_parser("links-template", help="Excel template to fill in missing WTB links")
+    t.add_argument("--out", default="exports/TRI_plantilla_enlaces_faltantes.xlsx")
+    im = sub.add_parser("import-links", help="Import a filled links template (source: manual)")
+    im.add_argument("file")
     ra = sub.add_parser("run-all")
     ra.add_argument("--no-verify", action="store_true")
     a = ap.parse_args(argv)
@@ -72,6 +78,14 @@ def main(argv=None) -> int:
     elif a.cmd == "verify-links":
         from tri.modules.catalogue_tplink_es.verify import verify_links
         print(json.dumps(verify_links(limit=a.limit, retailer=a.retailer, recheck=a.recheck), indent=2))
+    elif a.cmd == "links-template":
+        from pathlib import Path
+        from tri.imports.manual_links import build_template
+        print(json.dumps(build_template(Path(a.out)), indent=2))
+    elif a.cmd == "import-links":
+        from pathlib import Path
+        from tri.imports.manual_links import import_links
+        print(json.dumps(import_links(Path(a.file)), indent=2))
     elif a.cmd == "export":
         from tri.exports.build import export_all
         print(json.dumps(export_all(), indent=2, ensure_ascii=False))
