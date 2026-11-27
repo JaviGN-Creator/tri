@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import sessionmaker
 
 from tri.config import settings
@@ -27,9 +27,26 @@ def get_engine(url: str | None = None):
     return _engine
 
 
+# Additive, non-destructive column migrations for databases created by earlier versions.
+_ADDED_COLUMNS = {"products": {"canonical_product_id": "INTEGER REFERENCES products(id)"}}
+
+
+def _migrate(eng) -> None:
+    insp = inspect(eng)
+    with eng.begin() as conn:
+        for table, cols in _ADDED_COLUMNS.items():
+            if not insp.has_table(table):
+                continue
+            existing = {c["name"] for c in insp.get_columns(table)}
+            for name, ddl in cols.items():
+                if name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+
+
 def init_db(url: str | None = None):
     eng = get_engine(url)
     Base.metadata.create_all(eng)
+    _migrate(eng)
     return eng
 
 

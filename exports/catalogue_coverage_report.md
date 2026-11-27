@@ -76,20 +76,28 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 
 ## Productos sin enlaces de Dónde comprar
 
+- UA430C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/
+- UA520C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua520c/
+- Archer T2E (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/archer-t2e/
+- TG-3468 (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/
+- TL-WN781ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn781nd/
+- TL-WN881ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn881nd/
+- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/
+- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/v3/
+- UB6A (no_links): https://www.tp-link.com/es/home-networking/bluetooth-adapter/ub6a/
 - Deco BE22 · Paquete de 2 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be22/v1%20(2-pack)/
 - Deco BE25 · Paquete de 1 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be25/(eu)%20v1%20(1-pack)/
 - Deco BE68 · Paquete de 2 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(2-pack)/
 - Deco BE68 · Paquete de 3 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(3-pack)/
 - Deco X10-5G (no_links): https://www.tp-link.com/es/home-networking/deco/deco-x10-5g/
 - Deco X1500 · Paquete de 1 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-x1500/v1%20(1-pack)/
+- RE405BE (no_links): https://www.tp-link.com/es/home-networking/range-extender/re405be/
+- RE705X-Outdoor (no_links): https://www.tp-link.com/es/home-networking/range-extender/re705x-outdoor/
 - Archer BE220 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be220/
 - Archer BE450 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be450/
 - Archer BE700 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be700/
 - Archer MR402-Outdoor (no_links): https://www.tp-link.com/es/home-networking/5g-4g-router/archer-mr402-outdoor/
 - TL-MR110-Outdoor (no_links): https://www.tp-link.com/es/home-networking/5g-4g-router/tl-mr110-outdoor/
-- RE405BE (no_links): https://www.tp-link.com/es/home-networking/range-extender/re405be/
-- RE705X-Outdoor (no_links): https://www.tp-link.com/es/home-networking/range-extender/re705x-outdoor/
-- M7400 (no_links): https://www.tp-link.com/es/home-networking/mifi/m7400/
 - TL-SF1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/
 - TL-SF1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/v14/
 - TL-SF1008D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/
@@ -104,23 +112,20 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 - TL-SG108 (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/v6/
 - TL-SG605E (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg605e/
 - TL-SG608E (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/
-- Archer T2E (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/archer-t2e/
-- TG-3468 (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/
-- TL-WN781ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn781nd/
-- TL-WN881ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn881nd/
-- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/
-- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/v3/
-- UB6A (no_links): https://www.tp-link.com/es/home-networking/bluetooth-adapter/ub6a/
-- UA430C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/
-- UA520C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua520c/
-- TC43 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc43/
-- TC82 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc82/
-- TC90G KIT (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/
+- M7400 (no_links): https://www.tp-link.com/es/home-networking/mifi/m7400/
 - Tapo C245D (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c245d/
 - Tapo C250 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c250/
 - Tapo C410 · Paquete de 4 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c410/v2%20(4-pack)/
 - Tapo C465 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c465/
-- Tapo C510W (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/v2/
+- Tapo C510W (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/
+- TC43 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc43/
+- TC82 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc82/
+- TC90G KIT (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/
+- Tapo P100MA (no_links): https://www.tp-link.com/es/home-networking/smart-plug/tapo-p100ma/
+- Tapo L430C · Paquete de 4 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1%20(4-pack)/
+- Tapo L430P (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430p/
+- Tapo L530EA (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l530ea/
+- Tapo L901-6 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l901-6/
 - Tapo RV30 Max Plus Gen 2 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv30-max-plus-gen-2/
 - Tapo RV50 Omni (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv50-omni/
 - Tapo RVA106 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva106/
@@ -129,8 +134,3 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 - Tapo RVA412 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva412/
 - Tapo RVA460 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva460/
 - Tapo RVA521 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva521/
-- Tapo P100MA (no_links): https://www.tp-link.com/es/home-networking/smart-plug/tapo-p100ma/
-- Tapo L430C · Paquete de 4 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1%20(4-pack)/
-- Tapo L430P (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430p/
-- Tapo L530EA (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l530ea/
-- Tapo L901-6 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l901-6/

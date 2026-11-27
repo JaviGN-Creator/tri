@@ -44,19 +44,29 @@ def load(db, module: str = "catalogue_tplink_es"):
                         .order_by(ExtractionError.id)).all() if run_ids else []
 
     variants_rows, listing_rows = [], []
+    by_id = {p.id: p for p in products}
+    aliases: dict[int, list[str]] = {}
     for p in products:
+        if p.canonical_product_id:
+            aliases.setdefault(p.canonical_product_id, []).append(p.model)
+    for p in products:
+        canon = by_id.get(p.canonical_product_id) if p.canonical_product_id else None
         base = {
             "brand": brands.get(p.brand_id), "section": p.main_section,
             "category": cats[p.category_id].name if p.category_id else None,
             "subcategory": cats[p.subcategory_id].name if p.subcategory_id else None,
-            "model": p.model, "product_name": p.name, "official_product_url": p.official_url,
+            "model": canon.model if canon else p.model, "web_model": p.model,
+            "retail_equivalent_of": canon.model if canon else None,
+            "equivalent_retail_models": ", ".join(sorted(aliases.get(p.id, []))) or None,
+            "canonical_product_id": canon.id if canon else p.id,
+            "product_name": p.name, "official_product_url": p.official_url,
             "image_url": p.image_url, "product_status": p.status, "site_tags": ", ".join(p.site_tags or []),
             "extracted_at": p.extracted_at.isoformat() if p.extracted_at else None,
             "product_id": p.id,
         }
         for v in sorted(p.variants, key=lambda x: (x.pack_size or 0, x.id)):
             active = [l for l in v.listings if l.active]
-            vrow = dict(base, variant=variant_label(v), hardware_version=v.hardware_version,
+            vrow = dict(base, variant=variant_label(v), pack_size=v.pack_size or 1, hardware_version=v.hardware_version,
                         variant_official_url=v.official_url, variant_image_url=v.image_url or p.image_url,
                         source_variant_id=v.source_variant_id, wtb_status=v.wtb_status,
                         retailer_count=len({l.retailer_id for l in active}), listing_count=len(active),
@@ -64,8 +74,9 @@ def load(db, module: str = "catalogue_tplink_es"):
             for l in sorted(active, key=lambda x: (rets[x.retailer_id].name, x.id)):
                 r = rets[l.retailer_id]
                 lrow = dict(
-                    {k: vrow[k] for k in ("brand", "section", "category", "subcategory", "model", "variant",
-                                          "hardware_version", "product_name", "source_variant_id")},
+                    {k: vrow[k] for k in ("brand", "section", "category", "subcategory", "model", "web_model",
+                                          "retail_equivalent_of", "variant", "hardware_version", "product_name",
+                                          "source_variant_id")},
                     official_product_url=v.official_url or p.official_url, image_url=vrow["variant_image_url"],
                     retailer=r.name, retailer_domain=r.domain, original_wtb_url=l.original_url,
                     clean_url=l.clean_url, final_destination_url=l.final_url,
@@ -80,6 +91,9 @@ def load(db, module: str = "catalogue_tplink_es"):
                 vrow["listings"].append(lrow)
                 listing_rows.append(lrow)
             variants_rows.append(vrow)
+    variants_rows.sort(key=lambda r: (r["section"] or "", r["category"] or "", r["model"].lower(),
+                                      r["retail_equivalent_of"] is not None, r["pack_size"]))
+    listing_rows = [l for v in variants_rows for l in v["listings"]]
     return {
         "variants": variants_rows, "listings": listing_rows, "errors": errors, "retailers": rets,
         "categories": cats, "excluded": excluded, "last_run": last_run, "last_verify": last_verify,
@@ -94,8 +108,8 @@ def retailer_stats(data) -> list[dict]:
     for l in data["listings"]:
         a = agg[(l["retailer"], l["retailer_domain"])]
         a["listings"] += 1
-        a["variants"].add((l["model"], l["variant"], l["source_variant_id"]))
-        a["products"].add(l["model"])
+        a["variants"].add((l["web_model"], l["variant"], l["source_variant_id"]))
+        a["products"].add(l["web_model"])
         a["types"][l["link_type"]] += 1
         a["status"][l["verification_status"]] += 1
     out = []

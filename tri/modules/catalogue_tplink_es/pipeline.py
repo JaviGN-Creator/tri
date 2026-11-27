@@ -215,6 +215,10 @@ class CataloguePipeline:
             return
         base = parse_detail(res.text, p.url)
         pages: dict[Optional[str], object] = {}
+        unlabeled: dict[Optional[str], int] = {}
+        for v in p.variants.values():
+            if not v.pack_label:
+                unlabeled[v.hardware_version] = unlabeled.get(v.hardware_version, 0) + 1
         for v in p.variants.values():
             hv = v.hardware_version
             if hv not in pages:
@@ -244,6 +248,13 @@ class CataloguePipeline:
                     self.error("detail", f"Pack '{v.pack_label}' has no own URL on the product page; "
                                          f"its WTB comes from the listing only", d.url, p.model, "warning")
                     v.url = None
+            elif d.packs and unlabeled.get(hv, 0) > 1:
+                # Several cards of the same product and version without a pack label (e.g. Tapo C510W):
+                # which one is the single unit cannot be told from the page, so keep listing data only.
+                self.error("detail", f"{unlabeled[hv]} listing cards of this product share version '{hv}' without "
+                                     f"pack label; each keeps its own listing WTB (official id {v.source_variant_id})",
+                           p.url, p.model, "warning")
+                v.url = None
             elif d.packs:
                 # Card without pack: the single unit is the pack entry without "(N-pack)" in its URL.
                 single = [u for _, u, _ in d.packs if "-pack)" not in u.lower()]
@@ -424,7 +435,7 @@ class CataloguePipeline:
             merged[w.url] = (w, "detail")
         for w in v.listing_wtb:
             merged[w.url] = (w, "both") if w.url in merged else (w, "listing")
-        complete = v.detail_ok or self.skip_details
+        complete = v.detail_ok or self.skip_details or v.url is None   # url None = listing-only by design
         if not merged:
             var.wtb_status = "no_links" if complete else "failed"
         else:
@@ -482,6 +493,8 @@ class CataloguePipeline:
                     self.error("listing", f"Requested test product not found in any listing: {m}", severity="warning")
             self.crawl_details()
             stats = self.persist()
+            from tri.core import equivalences
+            stats.update(equivalences.apply(self.db, self.run.id))
             stats.update(listing_pages=self.listing_pages_done, http_requests=self.http.requests_made,
                          nav_links=len(self.nav))
             errs = self.db.scalars(select(ExtractionError).where(ExtractionError.run_id == self.run.id,

@@ -8,6 +8,7 @@ erDiagram
     brands ||--o{ products : brand_id
     categories ||--o{ categories : parent_id
     categories ||--o{ products : "category_id / subcategory_id"
+    products ||--o{ products : canonical_product_id
     products ||--o{ product_categories : ""
     categories ||--o{ product_categories : ""
     products ||--o{ product_variants : product_id
@@ -24,6 +25,7 @@ erDiagram
 | `brands` | TP-Link, Tapo, Mercusys… | `name` |
 | `categories` | Jerarquía: nivel 0 sección (Redes / Smart Home), 1 categoría, 2 subcategoría. Nombres en español tal como aparecen en la web. `is_filter` marca las subcategorías que son filtros (`?filterby=`). | `(source, path)` |
 | `products` | Un modelo con ficha oficial (p. ej. *Deco BE65*). Marca, sección, categoría, subcategoría, nombre completo, URL oficial, imagen, estado (`active`, `eol`, `not_listed`), etiquetas de la web (*Nuevo*, *TOP VENTAS*), EAN (reservado). | `(source, product_key)` = ruta de la URL oficial |
+| `model_equivalences` | Equivalencias de negocio: modelo retail (TC70) → modelo canónico (Tapo C200). Se mantienen en `config/model_equivalences.csv` y se sincronizan en cada ejecución. El producto alias guarda `canonical_product_id` y toma la marca del canónico. | `alias_model` |
 | `product_categories` | Todas las páginas de listado en las que aparece un producto. | `(product_id, category_id)` |
 | `product_variants` | Variante vendible: pack (*Paquete de 2*) y versión hardware, con su identificador oficial (`data-id`) y su URL. `wtb_status`: `has_links`, `no_links`, `failed`. | `(product_id, variant_key)` |
 | `retailers` | Tiendas, identificadas por dominio. `identified_by` indica si se reconoció por dominio, por icono o es desconocida. | `name`, `domain` |

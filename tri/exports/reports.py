@@ -20,7 +20,7 @@ def _validation_section(data) -> list[str]:
                   "navegador real (Chromium + Playwright).", ""]
     lines += ["| Modelo | Variante | Enlaces extraídos | Enlaces en el popup | Coinciden |", "|---|---|---|---|---|"]
     for m in TEST_MODELS:
-        vs = [v for v in data["variants"] if v["model"].lower() == m.lower()]
+        vs = [v for v in data["variants"] if v["web_model"].lower() == m.lower()]
         if not vs:
             lines.append(f"| {m} | — | no encontrado en el catálogo | — | — |")
             continue
@@ -36,7 +36,7 @@ def _validation_section(data) -> list[str]:
                 lines.append(f"| {m} | {v['variant'] or '—'} | {len(got)} | no comprobado | — |")
     lines.append("")
     for m in TEST_MODELS:
-        for v in [v for v in data["variants"] if v["model"].lower() == m.lower()]:
+        for v in [v for v in data["variants"] if v["web_model"].lower() == m.lower()]:
             lines.append(f"**{m}{' · ' + v['variant'] if v['variant'] else ''}** ({v['variant_official_url']})")
             lines.append("")
             for l in v["listings"]:
@@ -82,6 +82,14 @@ def write_reports(data, stats_sec, err_rows, out: Path) -> list[str]:
         rep += ["## Productos excluidos de las exportaciones", ""]
         rep += [f"- {p.model} ({p.status}) {p.official_url}" for p in data["excluded"]]
         rep.append("")
+    eq = [v for v in variants if v["retail_equivalent_of"]]
+    rep += ["## Modelos retail equivalentes", "",
+            "Equivalencias facilitadas por negocio (`config/model_equivalences.csv`). En el Excel aparecen bajo el "
+            "modelo Tapo equivalente (columna Model) y en la misma fila del Product Master.", "",
+            "| Modelo en la web | Equivale a | Enlaces del modelo retail |", "|---|---|---|"]
+    rep += [f"| {v['web_model']} | {v['retail_equivalent_of']} | {v['listing_count']} |" for v in eq]
+    cands = sorted({e.product_model for e in data["errors"] if e.stage == "equivalence" and e.severity == "info"})
+    rep += ["", "Posibles modelos retail sin equivalencia (pendientes de confirmar): " + (", ".join(cands) or "ninguno"), ""]
     rep += _validation_section(data)
     rep += ["## Limitaciones conocidas", "",
             "- Mercusys no está en tp-link.com/es (tiene web propia, mercusys.com/es). No se incluye en esta fuente.",
@@ -112,7 +120,7 @@ def write_reports(data, stats_sec, err_rows, out: Path) -> list[str]:
     cov += ["", "## Productos sin enlaces de Dónde comprar", ""]
     for v in variants:
         if not v["listing_count"]:
-            cov.append(f"- {v['model']}{' · ' + v['variant'] if v['variant'] else ''} ({v['wtb_status']}): {v['variant_official_url']}")
+            cov.append(f"- {v['web_model']}{' · ' + v['variant'] if v['variant'] else ''} ({v['wtb_status']}): {v['variant_official_url']}")
     p2 = out / "catalogue_coverage_report.md"
     p2.write_text("\n".join(cov), encoding="utf-8")
 

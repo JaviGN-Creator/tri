@@ -38,6 +38,7 @@ WTB_COLUMNS = [
     # extra columns (after the requested ones)
     ("Link Type", "link_type_es", 14), ("ASIN", "asin", 13), ("HW Version", "hardware_version", 11),
     ("Official Variant ID", "source_variant_id", 12), ("Found On", "found_on", 10),
+    ("Modelo en la web", "web_model", 18), ("Equivalente retail de", "retail_equivalent_of", 18),
 ]
 URL_KEYS = {"official_product_url", "image_url", "original_wtb_url", "final_destination_url", "variant_official_url"}
 
@@ -174,36 +175,64 @@ def _summary(wb, data, stats_by_section):
 
 
 def _product_master(wb, data):
+    """One row per product + pack. Retail remodels (TC70...) are merged into their equivalent (Tapo C200)."""
     ws = wb.create_sheet("Product Master")
     rstats = retailer_stats(data)
     retailers = [r["retailer"] for r in rstats]
+    groups: "dict[tuple, list]" = {}
+    for v in data["variants"]:
+        key = (v["canonical_product_id"], v["pack_size"], None) if v["retail_equivalent_of"] else \
+            (v["canonical_product_id"], v["pack_size"], v["source_variant_id"])
+        groups.setdefault(key, []).append(v)
+    # attach remodel rows to the canonical group with the same pack size when it exists
+    merged: "dict[tuple, list]" = {}
+    for key, vs in groups.items():
+        if all(v["retail_equivalent_of"] for v in vs):
+            cands = [k for k in groups if k[0] == key[0] and k[1] == key[1]
+                     and not all(x["retail_equivalent_of"] for x in groups[k])]
+            cands.sort(key=lambda k: -sum(x["listing_count"] for x in groups[k]))
+            target = cands[0] if cands else None
+            if target:
+                merged.setdefault(target, []).extend(vs)
+                continue
+        merged.setdefault(key, []).extend(vs)
     base = [("Brand", "brand", 11), ("Section", "section", 12), ("Category", "category", 22),
             ("Subcategory", "subcategory", 22), ("Model", "model", 20), ("Variant", "variant", 14),
             ("HW Version", "hardware_version", 11), ("Product Name", "product_name", 45),
             ("Official Product URL", "variant_official_url", 40), ("Image URL", "variant_image_url", 40),
             ("Status", "product_status", 9), ("Site Tags", "site_tags", 14),
+            ("Modelos retail equivalentes", "retail_models", 20), ("URL modelo retail", "retail_urls", 40),
             ("WTB Status", "wtb_status", 11), ("# Retailers", "retailer_count", 10)]
     cols = base + [(r, None, 40) for r in retailers]
     _header(ws, cols)
     r = 1
-    for v in data["variants"]:
+    for key, vs in merged.items():
+        main = next((v for v in vs if not v["retail_equivalent_of"]), vs[0])
+        remodels = [v for v in vs if v["retail_equivalent_of"]]
+        row = dict(main)
+        row["retail_models"] = ", ".join(sorted({v["web_model"] for v in remodels})) or None
+        row["retail_urls"] = "\n".join(v["variant_official_url"] for v in remodels) or None
+        listings = [l for v in vs for l in v["listings"]]
+        row["retailer_count"] = len({l["retailer"] for l in listings})
+        row["wtb_status"] = "has_links" if listings else main["wtb_status"]
         r += 1
-        for c, (_, key, _) in enumerate(base, 1):
-            cell = _put(ws, r, c, v.get(key), "official_product_url" if key in ("variant_official_url", "variant_image_url") else key)
+        for c, (_, k, _) in enumerate(base, 1):
+            _put(ws, r, c, row.get(k), "official_product_url" if k in ("variant_official_url", "variant_image_url",
+                                                                         "retail_urls") else k)
         by_ret = defaultdict(list)
-        for l in v["listings"]:
-            by_ret[l["retailer"]].append(l["original_wtb_url"])
+        for l in listings:
+            label = f"[{l['web_model']}] " if remodels else ""
+            by_ret[l["retailer"]].append((label + l["original_wtb_url"], l["original_wtb_url"]))
         for j, ret in enumerate(retailers, len(base) + 1):
-            urls = by_ret.get(ret)
-            if urls:
-                cell = _put(ws, r, j, "\n".join(urls), "original_wtb_url")
-                if len(urls) > 1:
-                    cell.hyperlink = urls[0]
-    n = len(cols)
+            items = by_ret.get(ret)
+            if items:
+                cell = _put(ws, r, j, "\n".join(t for t, _ in items), None)
+                cell.hyperlink, cell.font = items[0][1], LINK_FONT
     cnt_col = get_column_letter(len(base))
     ws.conditional_formatting.add(f"{cnt_col}2:{cnt_col}{max(r, 2)}",
                                   CellIsRule(operator="equal", formula=["0"], fill=FILLS["red"]))
-    _table(ws, "ProductMaster", n, r - 1)
+    _table(ws, "ProductMaster", len(cols), r - 1)
+    return r - 1
 
 
 def _retailers(wb, data):
@@ -236,23 +265,23 @@ def _errors(wb, data):
     for v in data["variants"]:
         url = v["variant_official_url"] or v["official_product_url"]
         if v["wtb_status"] == "no_links":
-            rows.append(("Dato ausente", "info", "wtb", v["model"], v["variant"], url,
+            rows.append(("Dato ausente", "info", "wtb", v["web_model"], v["variant"], url,
                          "La web oficial no publica enlaces de Dónde comprar para esta variante", None))
         if v["wtb_status"] == "failed":
-            rows.append(("Dato ausente", "error", "wtb", v["model"], v["variant"], url,
+            rows.append(("Dato ausente", "error", "wtb", v["web_model"], v["variant"], url,
                          "No se pudo leer el Dónde comprar (fallo de extracción, no implica ausencia)", None))
         for k, label in (("image_url", "imagen"), ("product_name", "nombre"), ("subcategory", "subcategoría")):
             if k == "subcategory" and (v["section"], v["category"]) not in has_subcats:
                 continue   # the menu has no subcategories for this category: nothing is missing
             if not v.get(k):
-                rows.append(("Dato ausente", "info", "data_quality", v["model"], v["variant"], url,
+                rows.append(("Dato ausente", "info", "data_quality", v["web_model"], v["variant"], url,
                              f"Sin {label} en la web oficial", None))
         for l in v["listings"]:
             if l["link_type"] != "product":
-                rows.append(("Enlace genérico", "warning", "wtb", v["model"], v["variant"], l["original_wtb_url"],
+                rows.append(("Enlace genérico", "warning", "wtb", v["web_model"], v["variant"], l["original_wtb_url"],
                              f"{l['retailer']}: el enlace no apunta a una ficha de producto ({l['link_type_es']})", None))
             if l["verification_status"] != "verified":
-                rows.append(("URL no resuelta", "warning", "verify", v["model"], v["variant"], l["original_wtb_url"],
+                rows.append(("URL no resuelta", "warning", "verify", v["web_model"], v["variant"], l["original_wtb_url"],
                              f"{l['retailer']}: {l['link_status']}", l["last_checked"]))
     # de-duplicate (verify errors are also listed as unresolved URLs)
     seen, uniq = set(), []
@@ -297,7 +326,7 @@ def export_all(out_dir: Path | None = None) -> dict:
     _summary(wb, data, stats_sec)
     n_redes = _wtb_sheet(wb, "Redes", [v for v in data["variants"] if v["section"] == "Redes"])
     n_sh = _wtb_sheet(wb, "Smart Home", [v for v in data["variants"] if v["section"] == "Smart Home"])
-    _product_master(wb, data)
+    n_pm = _product_master(wb, data)
     _retailers(wb, data)
     err_rows = _errors(wb, data)
     xlsx = out / XLSX_NAME
@@ -325,5 +354,5 @@ def export_all(out_dir: Path | None = None) -> dict:
     from tri.exports.reports import write_reports
     reports = write_reports(data, stats_sec, err_rows, out)
     return {"xlsx": str(xlsx), "rows_redes": n_redes, "rows_smart_home": n_sh,
-            "variants": len(data["variants"]), "listings": len(data["listings"]),
+            "variants": len(data["variants"]), "product_master_rows": n_pm, "listings": len(data["listings"]),
             "error_rows": len(err_rows), "reports": reports}

@@ -1,8 +1,8 @@
 # Informe de extracción y validación · TP-Link España
 
-- Ejecución del catálogo: #3, estado **completed**, inicio 2026-11-27 15:19 UTC, fin 2026-11-27 15:20 UTC
+- Ejecución del catálogo: #4, estado **completed**, inicio 2026-11-27 15:32 UTC, fin 2026-11-27 15:33 UTC
 - Verificación de enlaces: #2, 2026-11-27 15:17 UTC
-- Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
+- Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
 
 ## Método
 
@@ -23,7 +23,25 @@ Tipos de enlace: product: 845, search: 26, other: 3
 
 Estado de verificación de enlaces: No verificable (bloqueo tienda): 739, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
 
-Incidencias registradas: 0 errores, 762 avisos, 60 notas.
+Incidencias registradas: 0 errores, 762 avisos, 69 notas.
+
+## Modelos retail equivalentes
+
+Equivalencias facilitadas por negocio (`config/model_equivalences.csv`). En el Excel aparecen bajo el modelo Tapo equivalente (columna Model) y en la misma fila del Product Master.
+
+| Modelo en la web | Equivale a | Enlaces del modelo retail |
+|---|---|---|
+| TC70 | Tapo C200 | 5 |
+| TC71 | Tapo C210 | 4 |
+| TC72 | Tapo C220 | 3 |
+| TC82 KIT | Tapo C400 KIT | 3 |
+| TC40 | Tapo C500 | 3 |
+| TC41 | Tapo C510W | 1 |
+| TC42 | Tapo C520WS | 3 |
+| TC90 KIT | Tapo C610 KIT | 4 |
+| TC92 KIT | Tapo C660 KIT | 2 |
+
+Posibles modelos retail sin equivalencia (pendientes de confirmar): TC40GW, TC43, TC46, TC60, TC65, TC82, TC90G KIT, TL13E, TL61-5
 
 ## Validación con productos de prueba
 

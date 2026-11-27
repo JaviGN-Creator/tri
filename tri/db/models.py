@@ -63,13 +63,28 @@ class Product(Base):
     status: Mapped[str] = mapped_column(String(32), default="active")  # active | eol | not_listed
     site_tags: Mapped[Optional[list]] = mapped_column(JSON)   # e.g. ["Nuevo", "TOP VENTAS"]
     ean: Mapped[Optional[str]] = mapped_column(String(32))
+    # Retail remodels (e.g. TC70) point to the product they are equivalent to (Tapo C200).
+    canonical_product_id: Mapped[Optional[int]] = mapped_column(ForeignKey("products.id"))
     first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     extracted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     brand = relationship("Brand")
+    canonical = relationship("Product", remote_side=[id], foreign_keys=[canonical_product_id])
     category = relationship("Category", foreign_keys=[category_id])
     subcategory = relationship("Category", foreign_keys=[subcategory_id])
     variants = relationship("ProductVariant", back_populates="product", cascade="all, delete-orphan")
+
+
+class ModelEquivalence(Base):
+    """Business-provided equivalences: an alias model is sold as the same product as the canonical one."""
+    __tablename__ = "model_equivalences"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    alias_model: Mapped[str] = mapped_column(String(200), unique=True)
+    canonical_model: Mapped[str] = mapped_column(String(200))
+    relation: Mapped[str] = mapped_column(String(32), default="retail_remodel")
+    source: Mapped[Optional[str]] = mapped_column(String(120))
+    notes: Mapped[Optional[str]] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class ProductCategory(Base):
