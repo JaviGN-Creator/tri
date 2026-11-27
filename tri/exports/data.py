@@ -39,7 +39,9 @@ def load(db, module: str = "catalogue_tplink_es"):
                           .order_by(ScrapingRun.id.desc())).first()
     last_verify = db.scalars(select(ScrapingRun).where(ScrapingRun.module == "verify_wtb_links")
                              .order_by(ScrapingRun.id.desc())).first()
-    run_ids = [r.id for r in (last_run, last_verify) if r]
+    last_merc = db.scalars(select(ScrapingRun).where(ScrapingRun.module == "catalogue_mercusys_es")
+                           .order_by(ScrapingRun.id.desc())).first()
+    run_ids = [r.id for r in (last_run, last_merc, last_verify) if r]
     errors = db.scalars(select(ExtractionError).where(ExtractionError.run_id.in_(run_ids))
                         .order_by(ExtractionError.id)).all() if run_ids else []
 
@@ -97,7 +99,7 @@ def load(db, module: str = "catalogue_tplink_es"):
     return {
         "variants": variants_rows, "listings": listing_rows, "errors": errors, "retailers": rets,
         "categories": cats, "excluded": excluded, "last_run": last_run, "last_verify": last_verify,
-        "products": products,
+        "products": products, "last_mercusys": last_merc,
     }
 
 

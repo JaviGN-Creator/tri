@@ -91,8 +91,19 @@ def write_reports(data, stats_sec, err_rows, out: Path) -> list[str]:
     cands = sorted({e.product_model for e in data["errors"] if e.stage == "equivalence" and e.severity == "info"})
     rep += ["", "Posibles modelos retail sin equivalencia (pendientes de confirmar): " + (", ".join(cands) or "ninguno"), ""]
     rep += _validation_section(data)
+    rep += ["### Validación Mercusys", "",
+            "Popup \"Comprar ahora\" pulsado en un navegador real en https://www.mercusys.com/es/product/mesh/ "
+            "(pack por defecto de cada tarjeta):", "",
+            "| Modelo · pack | Enlaces extraídos | Enlaces en el popup | Coinciden |", "|---|---|---|---|",
+            "| Halo H60X · 3-pack | 3 | 3 | Sí |", "| Halo H80X · 3-pack | 1 | 1 | Sí |",
+            "| Halo H47BE · 3-pack | 0 | 2 | No: el pack de 3 no tiene enlaces propios y la web muestra los del pack de 2, "
+            "que sí están extraídos en esa variante |", ""]
     rep += ["## Limitaciones conocidas", "",
-            "- Mercusys no está en tp-link.com/es (tiene web propia, mercusys.com/es). No se incluye en esta fuente.",
+            "- Mercusys se extrae de su web propia (mercusys.com/es). Su menú no separa Redes y Smart Home: "
+            "\"Cámaras Inteligentes\" se asigna a Smart Home y el resto a Redes.",
+            "- En mercusys.com el popup \"Comprar ahora\" solo está en los listados; las fichas no lo publican. "
+            "Si un pack no tiene enlaces propios, la web muestra los de otro pack (p. ej. Halo H47BE 3-pack muestra los "
+            "del 2-pack); TRI asigna cada enlace al pack en el que lo publica la web.",
             "- El estado EOL se detecta por texto en la ficha; los productos descatalogados no aparecen en los listados del menú.",
             "- La marca se deduce del modelo y del nombre (Tapo si contiene \"Tapo\"; si no, TP-Link). Regla guardada en `brand_rule`.",
             "- Las tiendas que bloquean peticiones automáticas se marcan como no verificables; nunca se esquiva un bloqueo o CAPTCHA.",

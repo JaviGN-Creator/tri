@@ -1,7 +1,7 @@
 # Informe de extracción y validación · TP-Link España
 
 - Ejecución del catálogo: #4, estado **completed**, inicio 2026-11-27 15:32 UTC, fin 2026-11-27 15:33 UTC
-- Verificación de enlaces: #2, 2026-11-27 15:17 UTC
+- Verificación de enlaces: #6, 2026-11-27 15:53 UTC
 - Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
 
 ## Método
@@ -16,14 +16,14 @@
 
 | Sección | Productos | Variantes | Enlaces | Productos sin enlaces |
 |---|---|---|---|---|
-| Redes | 249 | 277 | 501 | 33 |
-| Smart Home | 152 | 174 | 373 | 18 |
+| Redes | 297 | 334 | 578 | 43 |
+| Smart Home | 155 | 177 | 376 | 19 |
 
-Tipos de enlace: product: 845, search: 26, other: 3
+Tipos de enlace: product: 928, search: 26
 
-Estado de verificación de enlaces: No verificable (bloqueo tienda): 739, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
+Estado de verificación de enlaces: No verificable (bloqueo tienda): 819, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
 
-Incidencias registradas: 0 errores, 762 avisos, 69 notas.
+Incidencias registradas: 0 errores, 88 avisos, 91 notas.
 
 ## Modelos retail equivalentes
 
@@ -87,9 +87,20 @@ Comparación entre lo extraído y lo que muestra el popup "Dónde Comprar" al pu
 - MediaMarkt: https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-deco-be65-tp-link-25-gbits-mu-mimo-blanco-153911136.html
 - Tienda Oficial Tapo: https://es.store.tapo.com/products/deco-be65pack-de-3-sistema-wi-fi-7-mesh-be9300-de-triple-banda
 
+### Validación Mercusys
+
+Popup "Comprar ahora" pulsado en un navegador real en https://www.mercusys.com/es/product/mesh/ (pack por defecto de cada tarjeta):
+
+| Modelo · pack | Enlaces extraídos | Enlaces en el popup | Coinciden |
+|---|---|---|---|
+| Halo H60X · 3-pack | 3 | 3 | Sí |
+| Halo H80X · 3-pack | 1 | 1 | Sí |
+| Halo H47BE · 3-pack | 0 | 2 | No: el pack de 3 no tiene enlaces propios y la web muestra los del pack de 2, que sí están extraídos en esa variante |
+
 ## Limitaciones conocidas
 
-- Mercusys no está en tp-link.com/es (tiene web propia, mercusys.com/es). No se incluye en esta fuente.
+- Mercusys se extrae de su web propia (mercusys.com/es). Su menú no separa Redes y Smart Home: "Cámaras Inteligentes" se asigna a Smart Home y el resto a Redes.
+- En mercusys.com el popup "Comprar ahora" solo está en los listados; las fichas no lo publican. Si un pack no tiene enlaces propios, la web muestra los de otro pack (p. ej. Halo H47BE 3-pack muestra los del 2-pack); TRI asigna cada enlace al pack en el que lo publica la web.
 - El estado EOL se detecta por texto en la ficha; los productos descatalogados no aparecen en los listados del menú.
 - La marca se deduce del modelo y del nombre (Tapo si contiene "Tapo"; si no, TP-Link). Regla guardada en `brand_rule`.
 - Las tiendas que bloquean peticiones automáticas se marcan como no verificables; nunca se esquiva un bloqueo o CAPTCHA.

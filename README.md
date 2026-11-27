@@ -9,6 +9,7 @@ los principios del proyecto.
 |---|---|---|
 | Product Master (base de datos) | ✅ | `tri/db/` · [esquema](docs/schema.md) |
 | Catálogo oficial TP-Link ES + Dónde comprar | ✅ | `tri/modules/catalogue_tplink_es/` |
+| Catálogo oficial Mercusys ES + Dónde comprar | ✅ | `tri/modules/catalogue_mercusys_es/` |
 | Verificación de enlaces de tiendas | ✅ | `tri/modules/catalogue_tplink_es/verify.py` |
 | Exportaciones Excel / JSON / CSV e informes | ✅ | `tri/exports/` |
 | Precios, stock, promociones, contenido, dashboards… | pendiente | — |
@@ -32,6 +33,7 @@ python -m tri.cli init-db
 python -m tri.cli scrape-catalogue --only "Tapo C200,Tapo C260,Deco BE65"
 # Catálogo completo (unos 20-25 min a 1 petición cada 2-3 s)
 python -m tri.cli scrape-catalogue            # --resume para continuar una ejecución interrumpida
+python -m tri.cli scrape-mercusys             # catálogo de mercusys.com/es (unos 3 min)
 # Comprobar a dónde lleva cada enlace de tienda
 python -m tri.cli verify-links                # --retailer Amazon, --limit 50, --recheck
 # Generar Excel, JSON, CSV e informes en exports/

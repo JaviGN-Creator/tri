@@ -88,6 +88,13 @@ def derive_brand(model: str, title: str | None) -> tuple[str, str]:
 
 # --------------------------------------------------------------------------- pipeline
 class CataloguePipeline:
+    SOURCE = tplink_es.source_code
+    MODULE = MODULE
+
+    @staticmethod
+    def derive_brand(model: str, title: str | None) -> tuple[str, str]:
+        return derive_brand(model, title)
+
     def __init__(self, only_models: Optional[list[str]] = None, resume: bool = False,
                  skip_details: bool = False):
         init_db()
@@ -103,13 +110,13 @@ class CataloguePipeline:
     # ---- bookkeeping
     def _start_run(self, resume: bool) -> ScrapingRun:
         if resume:
-            r = self.db.scalars(select(ScrapingRun).where(ScrapingRun.module == MODULE,
+            r = self.db.scalars(select(ScrapingRun).where(ScrapingRun.module == self.MODULE,
                                                           ScrapingRun.status == "running")
                                 .order_by(ScrapingRun.id.desc())).first()
             if r:
                 log.info("Resuming run %s", r.id)
                 return r
-        r = ScrapingRun(module=MODULE, params={"only": sorted(self.only) if self.only else None})
+        r = ScrapingRun(module=self.MODULE, params={"only": sorted(self.only) if self.only else None})
         self.db.add(r)
         self.db.commit()
         return r
@@ -331,11 +338,11 @@ class CataloguePipeline:
         cat = None
         for lvl, name in enumerate(path_parts):
             path = " > ".join(path_parts[: lvl + 1])
-            cat = self.db.scalars(select(Category).where(Category.source == tplink_es.source_code,
+            cat = self.db.scalars(select(Category).where(Category.source == self.SOURCE,
                                                          Category.path == path)).first()
             last = lvl == len(path_parts) - 1
             if cat is None:
-                cat = Category(source=tplink_es.source_code, parent_id=parent.id if parent else None, level=lvl,
+                cat = Category(source=self.SOURCE, parent_id=parent.id if parent else None, level=lvl,
                                name=name, path=path, url=url if last else None, is_filter=is_filter and last)
                 self.db.add(cat)
                 self.db.flush()
@@ -369,16 +376,16 @@ class CataloguePipeline:
             primary, subname = self._choose_subcategory(p)
             cat = self._category([primary.section, primary.category], None, False)
             sub = self._category([primary.section, primary.category, subname], None, False) if subname else None
-            brand_name, rule = derive_brand(p.model, p.detail_title or p.title)
+            brand_name, rule = self.derive_brand(p.model, p.detail_title or p.title)
             brand = self.db.scalars(select(Brand).where(Brand.name == brand_name)).first()
             if not brand:
                 brand = Brand(name=brand_name)
                 self.db.add(brand)
                 self.db.flush()
-            prod = self.db.scalars(select(Product).where(Product.source == tplink_es.source_code,
+            prod = self.db.scalars(select(Product).where(Product.source == self.SOURCE,
                                                          Product.product_key == p.key)).first()
             if prod is None:
-                prod = Product(source=tplink_es.source_code, product_key=p.key, model=p.model, official_url=p.url,
+                prod = Product(source=self.SOURCE, product_key=p.key, model=p.model, official_url=p.url,
                                first_seen=now)
                 self.db.add(prod)
             prod.brand_id, prod.brand_rule = brand.id, rule
@@ -407,7 +414,7 @@ class CataloguePipeline:
             self.db.commit()
         # Full runs: products that were in the DB but are no longer listed on the site.
         if not self.only:
-            gone = self.db.scalars(select(Product).where(Product.source == tplink_es.source_code,
+            gone = self.db.scalars(select(Product).where(Product.source == self.SOURCE,
                                                          Product.last_seen < now,
                                                          Product.status != "not_listed")).all()
             for g in gone:

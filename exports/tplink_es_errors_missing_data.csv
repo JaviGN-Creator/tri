@@ -76,6 +76,19 @@ Extracción,info,equivalence,TC46,,https://www.tp-link.com/es/home-networking/cl
 Extracción,info,equivalence,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 15:33
 Extracción,info,equivalence,TL61-5,,https://www.tp-link.com/es/home-networking/smart-bulb/tl61-5/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 15:33
 Extracción,info,equivalence,TL13E,,https://www.tp-link.com/es/home-networking/smart-bulb/tl13e/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 15:33
+Extracción,info,wtb,Halo H47BE,,https://www.mercusys.com/es/product/mesh/halo-h47be/v2/3-pack/,No retailer links published on the official site,2026-11-27 15:48
+Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/3-pack/,No retailer links published on the official site,2026-11-27 15:48
+Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/2-pack/,No retailer links published on the official site,2026-11-27 15:48
+Extracción,info,wtb,Halo S3,,https://www.mercusys.com/es/product/mesh/halo-s3/v1/2-pack/,No retailer links published on the official site,2026-11-27 15:49
+Extracción,info,wtb,MR27BE,,https://www.mercusys.com/es/product/wifi-router/mr27be/v2/,No retailer links published on the official site,2026-11-27 15:49
+Extracción,info,wtb,MT115,,https://www.mercusys.com/es/product/mobile-wifi/mt115/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,ME50G,,https://www.mercusys.com/es/product/range-extender/me50g/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MP510 KIT,,https://www.mercusys.com/es/product/powerline-adapter/mp510-kit/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MS110P,,https://www.mercusys.com/es/product/switch/ms110p/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MS108,,https://www.mercusys.com/es/product/switch/ms108/v1/,No retailer links published on the official site,2026-11-27 15:50
+Extracción,info,wtb,MC510,,https://www.mercusys.com/es/product/smart-camera/mc510/v1/,No retailer links published on the official site,2026-11-27 15:51
 Dato ausente,info,wtb,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,data_quality,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,Sin subcategoría en la web oficial,
 Dato ausente,info,data_quality,UA440C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua440c/,Sin subcategoría en la web oficial,
@@ -157,6 +170,24 @@ URL no resuelta,warning,verify,Archer TXE70UH,,https://www.amazon.es/dp/B0CRQY5B
 URL no resuelta,warning,verify,Archer TXE72E,,https://www.amazon.es/dp/B0B1M92PGG?maas=maas_adg_83FDE0B9B48C11BCFF0ED3526D8DF94D_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,Archer TXE72E,,https://www.pccomponentes.com/tp-link-archer-txe72e-tarjeta-de-red-axe5400-wifi-6e,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:15:32
 URL no resuelta,warning,verify,Archer TXE75E,,https://www.pccomponentes.com/tp-link-archer-txe75e-adaptador-pcie-axe5400-wifi-6e-bluetooth-52,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:15:30
+Dato ausente,info,data_quality,MA30H,,https://www.mercusys.com/es/product/adapter/ma30h/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MA30H,,https://www.amazon.es/dp/B0CS6WK6YL?maas=maas_adg_679EA94E52F516A2F800DDC45A1DAD7B_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MA30H,,https://www.pccomponentes.com/adaptador-wi-fi-mercusys-ma30h-usb-dual-band-1300-mbps-negro,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MA530,,https://www.mercusys.com/es/product/adapter/ma530/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MA530,,https://www.amazon.es/dp/B0D5YW9NS6?maas=maas_adg_36D51DEEE4570D82071D8AD42EE6D166_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MA530,,https://www.pccomponentes.com/mercusys-ma530-adaptador-nano-usb-bluetooth-53,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MA80XE,,https://www.mercusys.com/es/product/adapter/ma80xe/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MA80XE,,https://www.amazon.es/dp/B0CC9W8Q6L?maas=maas_adg_72580492B90DFFCA9CD96C55439D7391_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MA86XE,,https://www.mercusys.com/es/product/adapter/ma86xe/v2/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MA86XE,,https://www.amazon.es/dp/B0D9YVSGZV?maas=maas_adg_D85AD88012D3316B702CC9A61550AA47_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MA86XE,,https://www.pccomponentes.com/mercusys-ma86xe-adaptador-pcie-axe5400-wi-fi-6e-bluetooth-52-wpa3,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MU6H,,https://www.mercusys.com/es/product/adapter/mu6h/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MU6H,,https://www.amazon.es/dp/B0892CXYBZ?maas=maas_adg_678FF27EEBD6CCA5DE7B88D9F020B4AE_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MU6H,,https://www.pccomponentes.com/mercurys-mu6h-adaptador-wifi-usb-20-ac650-alta-ganancia,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,Sin subcategoría en la web oficial,
+Dato ausente,info,wtb,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,Sin subcategoría en la web oficial,
 Dato ausente,info,wtb,TG-3468,,https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,TL-WN722N,,https://www.amazon.es/dp/B002SZEOLG?maas=maas_adg_1479A878E1B82B2D55BF27FD91405AEF_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,TL-WN722N,,https://www.mediamarkt.es/es/product/_adaptador-wi-fi-usb-tp-link-tl-wn722n-1150640.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:16:20
@@ -206,6 +237,8 @@ URL no resuelta,warning,verify,UE330,,https://www.amazon.es/dp/B01M6C9DPK?maas=m
 URL no resuelta,warning,verify,UE330,,https://www.mediamarkt.es/es/product/_adaptador-usb-tp-link-ue330-usb-3-0-3-1-gen-1-type-a-1000mbit-s-color-blanco-nodo-concentrador-1364085.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:16:28
 URL no resuelta,warning,verify,UE330,,https://www.pccomponentes.com/tp-link-ue330-adaptador-de-red-usb-30-a-ethernet-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:15:48
 URL no resuelta,warning,verify,UE330C,,https://www.amazon.es/dp/B01M6C9DPK?maas=maas_adg_0F8EB0D51232774AF9BA4C3E78859CB3_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
+URL no resuelta,warning,verify,MP500 KIT,,https://www.pccomponentes.com/mercusys-mp500-kit-plc-powerline-av1000-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MP510 KIT,,https://www.mercusys.com/es/product/powerline-adapter/mp510-kit/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,wtb,Deco BE22,Paquete de 2,https://www.tp-link.com/es/home-networking/deco/deco-be22/v1%20(2-pack)/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,Deco BE22,Paquete de 3,https://www.amazon.es/dp/B0FG2MD49G?maas=maas_adg_1BB75ADE18DC3A4CEB5AC0E295D337B7_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:13:08
 Dato ausente,info,wtb,Deco BE25,Paquete de 1,https://www.tp-link.com/es/home-networking/deco/deco-be25/(eu)%20v1%20(1-pack)/,La web oficial no publica enlaces de Dónde comprar para esta variante,
@@ -457,6 +490,15 @@ URL no resuelta,warning,verify,TL-WPA8631P KIT,,https://www.amazon.es/dp/B08D8QT
 URL no resuelta,warning,verify,TL-WPA8631P KIT,,https://www.elcorteingles.es/electronica/A37232821-powerline-tp-link-tl-wpa8631p-kit-wi-fi-ac-gigabit-av1200-con-enchufe/,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:13:49
 URL no resuelta,warning,verify,TL-WPA8631P KIT,,https://www.mediamarkt.es/es/product/_kit-powerline-wifi-tp-link-tl-wpa8631p-doble-banda-1300-mbps-mimo-ofdm-blanco-1483120.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:15:05
 URL no resuelta,warning,verify,TL-WPA8631P KIT,,https://www.pccomponentes.com/tp-link-tl-wpa8631p-kit-plc-powerline-red-electrica-av1000-wifi-ac1300-puerto-gigabit-con-enchufe,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:14:10
+URL no resuelta,warning,verify,ME20,,https://www.pccomponentes.com/wifi-mesh-mercusys-me20-750-mbps-dual-band-24-5-ghz-con-wps-y-boton-reset,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,ME30,,https://www.amazon.es/dp/B0971K7H8L?maas=maas_adg_8A002D3E15A20698273B0809207D81B6_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,ME30,,https://www.pccomponentes.com/mercusys-me30-repetidor-wifi-ac1200-doble-banda-puerto-ethernet,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,ME50G,,https://www.mercusys.com/es/product/range-extender/me50g/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+URL no resuelta,warning,verify,ME60X,,https://www.elcorteingles.es/electronica/A52508990-extender-mercusys-me60x-ax1500-wi-fi-6/?stype=text_box_multi&parentCategoryId=999.51569013&color=Blanco,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,ME60X,,https://www.mediamarkt.es/es/product/_repetidor-wi-fi-mercusys-me60x-ax1500-wifi-6-hasta-1500-mbps-blanco-1584768.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,ME60X,,https://www.pccomponentes.com/mercusys-me60x-punto-de-acceso-wifi-6-ax1500,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MW300RE,,https://www.amazon.es/dp/B0BCC6HSFS?maas=maas_adg_8622024825B3D8394C0C4B999CA612BD_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MW300RE,,https://www.pccomponentes.com/mercusys-mw300re-repetidor-wifi-n300,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
 Dato ausente,info,data_quality,Archer Air R5,,https://www.tp-link.com/es/home-networking/wifi-router/archer-air-r5/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,Archer Air R5,,https://www.amazon.es/dp/B0CC6NGXZT?maas=maas_adg_1992F1FD56E8BE3A27096B9BA6FC441B_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:14:56
 URL no resuelta,warning,verify,Archer Air R5,,https://www.pccomponentes.com/tp-link-archer-air-r5-router-wifi-6-doble-banda-ax3000-wpa3,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:13:21
@@ -522,11 +564,8 @@ Dato ausente,info,data_quality,Archer C50,,https://www.tp-link.com/es/home-netwo
 URL no resuelta,warning,verify,Archer C50,,https://www.amazon.es/dp/B071RSD473/?maas=maas_adg_0B3ADF9CB9C60F52B812C60181ECA732_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:15:22
 Dato ausente,info,data_quality,Archer C6,,https://www.tp-link.com/es/home-networking/wifi-router/archer-c6/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,Archer C6,,https://www.amazon.es/TP-Link-AC1200-Router-doble-banda/dp/B08GDC3534?maas=maas_adg_B4316FE32C14215F8344ACD724F46C1E_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:15:20
-Enlace genérico,warning,wtb,Archer C6,,https://bit.ly/47YhjZy,El Corte Inglés: el enlace no apunta a una ficha de producto (Otro),
 URL no resuelta,warning,verify,Archer C6,,https://bit.ly/47YhjZy,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:12:36
-Enlace genérico,warning,wtb,Archer C6,,https://bit.ly/3RahScH,MediaMarkt: el enlace no apunta a una ficha de producto (Otro),
 URL no resuelta,warning,verify,Archer C6,,https://bit.ly/3RahScH,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:12:40
-Enlace genérico,warning,wtb,Archer C6,,https://bit.ly/3R2WZAh,PcComponentes: el enlace no apunta a una ficha de producto (Otro),
 URL no resuelta,warning,verify,Archer C6,,https://bit.ly/3R2WZAh,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:12:22
 Dato ausente,info,data_quality,Archer C80,,https://www.tp-link.com/es/home-networking/wifi-router/archer-c80/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,Archer C80,,https://www.amazon.es/New-TP-Link-AC1900-inal%C3%A1mbrico-Beamforming/dp/B0859MHXXB?maas=maas_adg_6F35EFF4E98CA4D37BC4B1C5769A2911_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:15:17
@@ -551,6 +590,18 @@ URL no resuelta,warning,verify,Archer GXE75,,https://www.amazon.es/dp/B0DCZ1RSKY
 URL no resuelta,warning,verify,Archer GXE75,,https://www.fnac.es/Router-Gaming-inalambrico-TP-Link-Archer-GXE75-Wi-Fi-6E-Tri-banda-AXE5400-1-puerto-de-2-5G-4-puertos-Gigabit-Networking-Routers/a12447521?oref=2e6dc848-f720-4ce0-6859-1efc1e509284,FNAC: No verificable (bloqueo tienda),2026-11-27T15:12:50
 URL no resuelta,warning,verify,Archer GXE75,,https://www.mediamarkt.es/es/product/_router-tp-link-archer-gxe75-2402-mbps-mu-mimo-tri-band-wifi-6e-4-antenas-iluminacion-led-rgb-negro-1602387.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:13:56
 URL no resuelta,warning,verify,Archer GXE75,,https://www.pccomponentes.com/tp-link-archer-gxe75-router-gaming-triple-banda-wifi-6e-axe5400-puerto-25g-easymesh,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:13:14
+URL no resuelta,warning,verify,MR1500X,,https://www.amazon.es/dp/B0CJ9SX156?maas=maas_adg_375C11D13436202EE0A8D2BC49DF10DD_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MR27BE,,https://www.mercusys.com/es/product/wifi-router/mr27be/v2/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MR27BE,,https://www.mercusys.com/es/product/wifi-router/mr27be/v2/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MR3000X,,https://www.amazon.es/dp/B0CHBH5P8S?maas=maas_adg_E799B8095A181529560E69C040F9FCAC_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR30G,,https://www.pccomponentes.com/router-mercusys-mr30g-wifi-5-dual-band-1167mbps-4-antenas-mu-mimo,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR50G,,https://www.pccomponentes.com/router-mercusys-mr50g-wifi-5-dual-band-1900-mbps-6-antenas-gigabit-mu-mimo,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR60X,,https://www.pccomponentes.com/mercusys-mr60x-router-wifi-6-doble-banda-ax1500-mu-mimo-wpa3,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR70X,,https://www.pccomponentes.com/mercusys-mr70x-router-wifi-6-ax1800-doble-banda-mu-mimo-ofdma-wpa3,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR80X,,https://www.elcorteingles.es/electronica/A49626058-router-mercusys-mr80x-ax3000-wi-fi-6-de-doble-banda/?stype=text_box_multi&parentCategoryId=999.51569013&color=Sin+especificar,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR80X,,https://www.mediamarkt.es/es/product/_router-wifi-mercusys-mr80x-ax3000-wi-fi-6-doble-banda-3-gbits-wpa3-mu-mimo-y-ofdma-negro-1558620.html?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MR80X,,https://www.pccomponentes.com/mercusys-mr80x-router-wi-fi-6-doble-banda-ax3000?utm_source=332637&utm_medium=afi&utm_campaign=www.idealo.es&sv1=affiliate&sv_campaign_id=332637&awc=20981_1777891734_474f825ccae246492faad8c4f4f00357&utm_term=deeplink&utm_content=3099,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MW325R,,https://www.pccomponentes.com/mercusys-mw325r-router-inalambrico-n-300mbps,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
 Dato ausente,info,data_quality,TL-WR1502X,,https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1502x/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,TL-WR1502X,,https://www.amazon.es/dp/B0DFQ5FZMG?maas=maas_adg_AB31F826F91C60C9C83E5E3315FF3F74_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:15:02
 Dato ausente,info,data_quality,TL-WR1512X,,https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1512x/,Sin subcategoría en la web oficial,
@@ -583,6 +634,11 @@ URL no resuelta,warning,verify,Archer NX200,,https://www.pccomponentes.com/route
 URL no resuelta,warning,verify,Archer NX210,,https://www.pccomponentes.com/tp-link-archer-nx210-router-5g-con-wi-fi-6-ax1800-y-puertos-gigabit-compatible-con-easymesh,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:13:32
 URL no resuelta,warning,verify,Archer NX600,,https://www.amazon.es/dp/B0DV8X2MR4?maas=maas_adg_361286DF2D580268D327D1A8E8962DED_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:15:42
 URL no resuelta,warning,verify,Archer NX600,,https://www.mediamarkt.es/es/product/_router-tp-link-archer-nx600-2402-mbps-mu-mimo-5g-sim-wifi-6-doble-banda-blanco-1624593.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:14:08
+URL no resuelta,warning,verify,MB110-4G,,https://www.amazon.es/dp/B0BPYPK2QC/?maas=maas_adg_4E657DC63FDE9C14009B77274AFFC0D8_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MB110-4G,,https://www.pccomponentes.com/mercusys-mb110-4g-router-inalambrico-4g-300mbps-blanco,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MB115-4G,,https://www.amazon.es/dp/B0DZ32G7XY?maas=maas_adg_37ADF30B0DC13B96F2391D67D1CCD8B3_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MB130-4G,,https://www.amazon.es/dp/B0CTR3KJNX?maas=maas_adg_101D8DACAD3901B87871CFB267B33640_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MB130-4G,,https://www.pccomponentes.com/mercusys-mb130-4g-router-inalambrico-4g-lte-ethernet-doble-banda-blanco,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
 URL no resuelta,warning,verify,TL-MR100,,https://www.amazon.es/dp/B085PFRFKX?maas=maas_adg_AA39E816E06EB29BE072AA2CB4803F70_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:16:07
 URL no resuelta,warning,verify,TL-MR100,,https://www.mediamarkt.es/es/product/_router-wifi-tp-link-tl-mr100-3g4g-lte-300-mbits-microsim-ethernet-lanwan-negro-1558626.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:14:16
 URL no resuelta,warning,verify,TL-MR100,,https://www.pccomponentes.com/tp-link-tl-mr100-router-wi-fi-n-4g-lte,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:13:44
@@ -594,6 +650,35 @@ URL no resuelta,warning,verify,TL-MR6400,,https://www.amazon.es/dp/B07RM95YFC?ma
 URL no resuelta,warning,verify,TL-MR6400,,https://www.elcorteingles.es/electronica/A47843998-router-4g-tp-link-tl-mr6400-300mbps-ethernet-lanwan-doble-antena/?parentCategoryId=999.51569013&color=Negro,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:13:30
 URL no resuelta,warning,verify,TL-MR6400,,https://www.mediamarkt.es/es/product/_router-inal%C3%A1mbrico-4g-tp-link-tl-mr6400-300-mbps-banda-ancha-4g-lte-negro-1308488.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:14:18
 URL no resuelta,warning,verify,TL-MR6500v,,https://www.amazon.es/dp/B08N5FCWX7?maas=maas_adg_20014EF1491C76AEA97EE82E75990376_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:16:10
+Dato ausente,info,data_quality,MS105,,https://www.mercusys.com/es/product/switch/ms105/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS105,,https://www.amazon.es/dp/B075M9XYMX?maas=maas_adg_B57C695DF743D6C7224E1FCEB3153B97_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS105,,https://www.pccomponentes.com/mercusys-ms105-switch-5-puertos-10-100-mbps,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS105G,,https://www.mercusys.com/es/product/switch/ms105g/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS105G,,https://www.mediamarkt.es/es/product/_switch-mercusys-ms105g-5-puertos-ethernet-1000-mbps-negro-1552894.html?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS105G,,https://www.pccomponentes.com/mercusys-ms105g-switch-5-puertos-gigabit-10-100-1000-mbps,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS105GP,,https://www.mercusys.com/es/product/switch/ms105gp/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS105GP,,https://www.amazon.es/Mercusys-MS105GP-Gigabit-Puertos-Alcance/dp/B0C3D15MQ4?maas=maas_adg_16B52326A1E5AB1C1D056FB884E2090B_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS105GP,,https://www.pccomponentes.com/mercusys-ms105gp-switch-gigabit-ethernet-de-5-puertos-poe,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS105GS,,https://www.mercusys.com/es/product/switch/ms105gs/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS105GS,,https://www.amazon.es/dp/B0CFLLFS2Y?maas=maas_adg_EA8EE456FDA906F93B77AD7612E76827_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS105GS,,https://www.pccomponentes.com/mercusys-ms105gs-switch-gigabit-de-sobremesa-5-puertos-rj-45,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS106LP,,https://www.mercusys.com/es/product/switch/ms106lp/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS106LP,,https://www.amazon.es/dp/B0C3D2QLTV?maas=maas_adg_D36484BC2318C277364BA6877CF39985_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS106LP,,https://www.pccomponentes.com/mercusys-ms106lp-switch-gestionado-10-100-6-puertos-poe,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MS108,,https://www.mercusys.com/es/product/switch/ms108/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MS108,,https://www.mercusys.com/es/product/switch/ms108/v1/,Sin subcategoría en la web oficial,
+Dato ausente,info,data_quality,MS108G,,https://www.mercusys.com/es/product/switch/ms108g/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS108G,,https://www.amazon.es/dp/B07RGY1NBY?maas=maas_adg_F808C4CA2748BFED915DBBE89FDAA3FE_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS108G,,https://www.mediamarkt.es/es/product/_switch-mercusys-ms108g-8-puertos-gigabit-101001000mbps-negro-1552895.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS108G,,https://www.pccomponentes.com/mercusys-ms108g-switch-8-puertos-gigabit-10-100-1000mbps,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS108GP,,https://www.mercusys.com/es/product/switch/ms108gp/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS108GP,,https://www.amazon.es/dp/B0C3D21DKJ?maas=maas_adg_51D226338EAE751B2269F0B713EB92DD_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS108GP,,https://www.pccomponentes.com/mercusys-ms108gp-switch-gigabit-ethernet-8-puertos-poe,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,MS108GS,,https://www.mercusys.com/es/product/switch/ms108gs/v1/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,MS108GS,,https://www.amazon.es/dp/B0CC9RGQFQ?maas=maas_adg_DB605ED421ACF19D79194431879B2272_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MS108GS,,https://www.pccomponentes.com/mercusys-ms108gs-switch-gigabit-de-sobremesa-8-puertos-rj-45,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MS110P,,https://www.mercusys.com/es/product/switch/ms110p/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MS110P,,https://www.mercusys.com/es/product/switch/ms110p/v1/,Sin subcategoría en la web oficial,
 Dato ausente,info,wtb,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,data_quality,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/,Sin subcategoría en la web oficial,
 Dato ausente,info,wtb,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/v14/,La web oficial no publica enlaces de Dónde comprar para esta variante,
@@ -620,6 +705,38 @@ Dato ausente,info,wtb,TL-SG605E,,https://www.tp-link.com/es/home-networking/soho
 Dato ausente,info,data_quality,TL-SG605E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg605e/,Sin subcategoría en la web oficial,
 Dato ausente,info,wtb,TL-SG608E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,data_quality,TL-SG608E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,Halo H1500X,2-pack,https://www.amazon.es/MERCUSYS-Halo-H1500X-Dispositivos-Configuraci%C3%B3n/dp/B0CS6TWC4C?th=1,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:11
+URL no resuelta,warning,verify,Halo H1500X,3-pack,https://www.amazon.es/dp/B0CS6XMQN7?maas=maas_adg_2178E8A4693A4767D2B187AA5FFFF90A_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:09
+Dato ausente,info,data_quality,Halo H1900G,2-pack,https://www.mercusys.com/es/product/mesh/halo-h1900g/v1/2-pack/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,Halo H1900G,2-pack,https://www.amazon.es/Mercusys-Halo-H1900G-2-Pack-Beamforming/dp/B0CG9VDM85?maas=maas_adg_833CDA3191D23EF1F8F13BD8F07AE3A0_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,data_quality,Halo H1900G,3-pack,https://www.mercusys.com/es/product/mesh/halo-h1900g/v1/3-pack/,Sin subcategoría en la web oficial,
+URL no resuelta,warning,verify,Halo H1900G,3-pack,https://www.amazon.es/Mercusys-HALO-H1900G-Cobertura-Beamforming/dp/B0CG9X8743?maas=maas_adg_68E6056E402FD9B6AB40093D25AEF0C5_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,Halo H3000X,2-pack,https://www.amazon.es/Mercusys-Halo-H3000X-2-Pack-Administraci%C3%B3n/dp/B0CG9V6SL5?maas=maas_adg_2505FA360DBE4A617FE0BE507BB72CA0_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:06
+URL no resuelta,warning,verify,Halo H3000X,3-pack,https://www.amazon.es/Mercusys-Halo-H3000X-3-Pack-Cobertura/dp/B0CG9V9H69?maas=maas_adg_8B8E7965B6BB9AC367EBC62BD14CAD55_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:03
+URL no resuelta,warning,verify,Halo H30G,2-pack,https://www.elcorteingles.es/electronica/A45816112-sistema-wi-fi-mesh-mercusys-halo-h30g-doble-banda-ethernet-101001000-ac1200-2-nodos/?stype=text_box&color=Blanco,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,Halo H30G,3-pack,https://www.pccomponentes.com/mercusys-halo-h30g-pack-3-sistema-wifi-mesh-ac1300-dual-band-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,Halo H3600BE,2-pack,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/2-pack/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,wtb,Halo H3600BE,3-pack,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/3-pack/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+URL no resuelta,warning,verify,Halo H47BE,2-pack,https://www.amazon.es/dp/B0CQD8L8NM?maas=maas_adg_35BE76C25311C217D5BF8778C510D19F_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:52:55
+URL no resuelta,warning,verify,Halo H47BE,2-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h47be-9214-mbps-wi-fi-7-hasta-550-m-blanco-1572473.html?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:52:58
+Dato ausente,info,wtb,Halo H47BE,3-pack,https://www.mercusys.com/es/product/mesh/halo-h47be/v2/3-pack/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+URL no resuelta,warning,verify,Halo H50G,2-pack,https://www.elcorteingles.es/electronica/A45816111-sistema-wi-fi-mesh-mercusys-halo-h50g-doble-banda-ethernet-101001000-ac1900-2-nodos/?stype=text_box&parentCategoryId=999.51569013&color=Blanco,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,Halo H50G,2-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h50g-1900-mbps-mu-mimo-blanco-035-kg-pack-x2-blanco-1540949.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,Halo H50G,2-pack,https://www.pccomponentes.com/mercusys-halo-h50g-pack-2-sistema-wifi-mesh-ac1900-dual-band-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:12
+URL no resuelta,warning,verify,Halo H50G,3-pack,https://www.elcorteingles.es/electronica/A47866967-sistema-wifi-mesh-mercusys-halo-h50g-3-pack/?stype=text_box&color=Blanco,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:10
+URL no resuelta,warning,verify,Halo H50G,3-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h50g-3-pack-19-gbits-doble-banda-mu-mimo-blanco-1544275.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,Halo H50G,3-pack,https://www.pccomponentes.com/mercusys-halo-h50g-pack-3-sistema-wifi-mesh-ac1900-dual-band-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:09
+URL no resuelta,warning,verify,Halo H60X,2-pack,https://www.elcorteingles.es/electronica/A57518529-sistema-wi-fi-mesh-mercusys-halo-h60x-2-nodos-wi-fi-6-ax1500/?stype=text_box_multi&parentCategoryId=999.51569013&color=Sin+especificar,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:08
+URL no resuelta,warning,verify,Halo H60X,2-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h60x-pack-2-1500-mbps-mu-mimo-350-m-100-dispositivos-blanco-1593095.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:12
+URL no resuelta,warning,verify,Halo H60X,2-pack,https://www.pccomponentes.com/mercusys-halo-h60x-pack-de-2-ax1500-wi-fi-6-wifi-mesh,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:06
+URL no resuelta,warning,verify,Halo H60X,3-pack,https://www.elcorteingles.es/electronica/A57518551-sistema-wi-fi-mesh-mercusys-halo-h60x-3-nodos-wi-fi-6-ax1500/?stype=text_box_multi&parentCategoryId=999.51569013&color=Sin+especificar,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:05
+URL no resuelta,warning,verify,Halo H60X,3-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h60x-pack-3-1500-mbps-mu-mimo-550-m-100-dispositivos-blanco-1593096.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:09
+URL no resuelta,warning,verify,Halo H60X,3-pack,https://www.pccomponentes.com/mercusys-halo-h60x-pack-de-3-ax1500-wi-fi-6-wifi-mesh,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:04
+URL no resuelta,warning,verify,Halo H80X,2-pack,https://www.elcorteingles.es/electronica/A48895009-sistema-wi-fi-mesh-mercusys-halo-h80-ax3000-doble-banda-mu-mimo-gigabit-2-nodos/?stype=text_box&parentCategoryId=999.51569013&color=Blanco,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:53:03
+URL no resuelta,warning,verify,Halo H80X,2-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h80x-3000-mbps-mu-mimo-wifi-6-hasta-460m-150-dispositivos-blanco-1572466.html,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:06
+URL no resuelta,warning,verify,Halo H80X,2-pack,https://www.pccomponentes.com/mercusys-halo-h80x-pack-de-2-sistema-wifi-mesh-ax3000-wifi-6-doble-banda-gigabit,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:00
+URL no resuelta,warning,verify,Halo H80X,3-pack,https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-mercusys-halo-h80x-3000-mbps-mu-mimo-wifi-6-hasta-650m-150-dispositivos-blanco-1602392.html?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional?utm_source=idealo&utm_medium=psm-product%2520feed&utm_content=affiliates&utm_campaign=aon-nacional,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:53:03
+Dato ausente,info,wtb,Halo S3,2-pack,https://www.mercusys.com/es/product/mesh/halo-s3/v1/2-pack/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,M7000,,https://www.amazon.es/dp/B0BVL3Q6L7?maas=maas_adg_C5A19AA4C80C1707D4A2A6AD8657C5B0_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,M7005,,https://www.amazon.es/dp/B0GP336GYL?maas=maas_adg_32220EEC84E00120647F4141BF065B13_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,M7005,,https://www.elcorteingles.es/electronica/A201394225-1210002605854-pr-router-portatil-mifi-4g-lte-tp-link-m7005-wi-fi-6-287-mbps-bateria-12-horas-negro/,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:14:10
@@ -636,6 +753,8 @@ Dato ausente,info,wtb,M7400,,https://www.tp-link.com/es/home-networking/mifi/m74
 URL no resuelta,warning,verify,M8550,,https://www.amazon.es/dp/B0FBX4WMBC?maas=maas_adg_FF1DF13D6D0747FBB3F29EE31030A684_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 Enlace genérico,warning,wtb,M8550,,https://www.mediamarkt.es/es/search.html?query=M8550,MediaMarkt: el enlace no apunta a una ficha de producto (Búsqueda),
 URL no resuelta,warning,verify,M8550,,https://www.mediamarkt.es/es/search.html?query=M8550,MediaMarkt: No verificable (bloqueo tienda),2026-11-27T15:15:42
+URL no resuelta,warning,verify,MT110,,https://www.amazon.es/2024-Neuvo-Mercusys-MT110-Dispositivos/dp/B0CX5F96JM/?_encoding=UTF8&pd_rd_w=FXT2d&content-id=amzn1.sym.a8f24b7e-8831-4680-bb7b-72af0233329d%3Aamzn1.symc.cdb151ed-d8fe-485d-b383-800c8b0e3fd3&pf_rd_p=a8f24b7e-8831-4680-bb7b-72af0233329d&pf_rd_r=YPAHHX7SATC8JAZESFXY&pd_rd_wg=rPr2m&pd_rd_r=70f86c49-07a7-4ae1-8342-1997b122ebd3&ref_=pd_gw_ci_mcx_mr_hp_atf_m,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MT115,,https://www.mercusys.com/es/product/mobile-wifi/mt115/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,Tapo A100,,https://www.amazon.es/dp/B0C6DKW6KX?maas=maas_adg_C622EAFBA3B35AE73362518F0EAD51B6_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,Tapo A200,,https://www.amazon.es/dp/B0BZMLGCC5?maas=maas_adg_C5BE06ECC29A8FC8D443857D9F16F77D_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,Tapo A201,,https://www.amazon.es/dp/B0D54719NV?maas=maas_adg_5467B45B02DE6E435924E576C810C9DE_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
@@ -773,6 +892,10 @@ URL no resuelta,warning,verify,TC65,,https://www.mediamarkt.es/es/product/_camar
 URL no resuelta,warning,verify,TC65,,https://www.pccomponentes.com/tp-link-tapo-camara-wifi-vigilancia-2k-3mp-exterior-2k-qhd-3mp-outdoor,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:17:22
 Dato ausente,info,wtb,TC82,,https://www.tp-link.com/es/home-networking/cloud-camera/tc82/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,wtb,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+URL no resuelta,warning,verify,MC200,,https://www.amazon.es/dp/B0FLDBZMQZ?maas=maas_adg_5E08FA82B45F7B11BFF568AE77056C5F_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MC200,,https://www.pccomponentes.com/mercusys-mc200-camara-de-vigilancia-1080p-vision-360o-vision-nocturna-deteccion-ia,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
+URL no resuelta,warning,verify,MC210,,https://www.amazon.es/dp/B0FLF4464M?maas=maas_adg_548030F8FBA7CBC9E27C7752B99A1F8D_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
+Dato ausente,info,wtb,MC510,,https://www.mercusys.com/es/product/smart-camera/mc510/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,Tapo P100,Paquete de 1,https://www.compraonline.alcampo.es/products/mini-enchufe-inteligente-tp-link-tapo-p100-wifi-control-remoto-programaci%C3%B3n-control-de-voz/479378,Alcampo: No verificable (bloqueo tienda),2026-11-27T15:12:38
 URL no resuelta,warning,verify,Tapo P100,Paquete de 1,https://www.amazon.es/dp/B07Z5JD3T4?maas=maas_adg_3994B99152CA5325388150507FA9CF60_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,Tapo P100,Paquete de 1,https://www.elcorteingles.es/electronica/A36458145-enchufe-inteligente-tp-link-tapo-p100-wi-fi/,El Corte Inglés: No verificable (bloqueo tienda),2026-11-27T15:15:20

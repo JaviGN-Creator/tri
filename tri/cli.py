@@ -2,6 +2,7 @@
 
     python -m tri.cli init-db
     python -m tri.cli scrape-catalogue [--only "Tapo C200,Tapo C260"] [--resume]
+    python -m tri.cli scrape-mercusys [--only "Halo H60X"]
     python -m tri.cli verify-links [--limit N] [--retailer Amazon]
     python -m tri.cli export
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
@@ -35,6 +36,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("scrape-catalogue")
     s.add_argument("--only", help="Comma separated models to restrict the run (validation)")
     s.add_argument("--resume", action="store_true")
+    m = sub.add_parser("scrape-mercusys")
+    m.add_argument("--only", help="Comma separated models to restrict the run (validation)")
     v = sub.add_parser("verify-links")
     v.add_argument("--limit", type=int)
     v.add_argument("--retailer")
@@ -55,11 +58,17 @@ def main(argv=None) -> int:
         stats = CataloguePipeline(only_models=only, resume=getattr(a, "resume", False)).run_all()
         print(json.dumps(stats, indent=2, ensure_ascii=False))
         if a.cmd == "run-all":
+            from tri.modules.catalogue_mercusys_es.pipeline import MercusysPipeline
+            print(json.dumps(MercusysPipeline().run_all(), indent=2, ensure_ascii=False))
             if not a.no_verify:
                 from tri.modules.catalogue_tplink_es.verify import verify_links
                 print(json.dumps(verify_links(), indent=2))
             from tri.exports.build import export_all
             print(json.dumps(export_all(), indent=2, ensure_ascii=False))
+    elif a.cmd == "scrape-mercusys":
+        from tri.modules.catalogue_mercusys_es.pipeline import MercusysPipeline
+        only = [x.strip() for x in a.only.split(",")] if a.only else None
+        print(json.dumps(MercusysPipeline(only_models=only).run_all(), indent=2, ensure_ascii=False))
     elif a.cmd == "verify-links":
         from tri.modules.catalogue_tplink_es.verify import verify_links
         print(json.dumps(verify_links(limit=a.limit, retailer=a.retailer, recheck=a.recheck), indent=2))

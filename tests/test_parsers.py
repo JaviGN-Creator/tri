@@ -49,3 +49,16 @@ def test_retailer_helpers():
     assert classify_link("Amazon", u) == "product"
     assert classify_link("Amazon", "https://www.amazon.es/s?k=tapo") == "search"
     assert identify_retailer("https://es.store.tapo.com/products/tapo-c260").is_official
+
+
+def test_mercusys_listing_and_nav():
+    from tri.modules.catalogue_mercusys_es.parsers import parse_detail as m_detail
+    from tri.modules.catalogue_mercusys_es.parsers import parse_listing as m_listing
+    from tri.modules.catalogue_mercusys_es.parsers import parse_navigation as m_nav
+    nav = m_nav((FX / "mercusys_home.html").read_text(), {"smart-camera": "Smart Home"}, "Redes")
+    assert any(n.category == "Cámaras Inteligentes" and n.section == "Smart Home" for n in nav)
+    prods, _ = m_listing((FX / "mercusys_listing_mesh.html").read_text(), "https://www.mercusys.com/es/product/mesh/")
+    h60x = next(p for p in prods if p.model == "Halo H60X")
+    assert [v.pack_label for v in h60x.variants] == ["3-pack", "2-pack"]
+    assert len(h60x.variants[0].wtb) == 3 and h60x.variants[0].wtb[0].icon_alt
+    assert m_detail((FX / "mercusys_detail_h47be.html").read_text(), "u")["version"] == "V2"

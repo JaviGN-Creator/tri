@@ -118,7 +118,8 @@ def _summary(wb, data, stats_by_section):
     sev = Counter(e.severity for e in errs)
     st = Counter(l["verification_status"] for l in data["listings"])
     rows = [
-        ("Fuente", "https://www.tp-link.com/es/ (menús Redes y Hogar Inteligente)"),
+        ("Fuentes", "https://www.tp-link.com/es/ (menús Redes y Hogar Inteligente) · https://www.mercusys.com/es/ (menú Productos)"),
+        ("Última actualización Mercusys (UTC)", (data["last_mercusys"].finished_at or data["last_mercusys"].started_at).strftime("%Y-%m-%d %H:%M") if data.get("last_mercusys") else "No ejecutada"),
         ("Última actualización (UTC)", (lr.finished_at or lr.started_at).strftime("%Y-%m-%d %H:%M") if lr else None),
         ("Última verificación de enlaces (UTC)", (lv.finished_at or lv.started_at).strftime("%Y-%m-%d %H:%M") if lv else "No ejecutada"),
         ("Estado de la ejecución", lr.status if lr else None),
