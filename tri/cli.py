@@ -1,0 +1,73 @@
+"""TRI command line.
+
+    python -m tri.cli init-db
+    python -m tri.cli scrape-catalogue [--only "Tapo C200,Tapo C260"] [--resume]
+    python -m tri.cli verify-links [--limit N] [--retailer Amazon]
+    python -m tri.cli export
+    python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+
+from tri.config import settings
+
+
+def _setup_logging(verbose: bool) -> None:
+    settings.exports_dir.mkdir(parents=True, exist_ok=True)
+    (settings.cache_dir.parent).mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        handlers=[logging.StreamHandler(sys.stdout),
+                  logging.FileHandler(settings.cache_dir.parent / "tri.log", encoding="utf-8")],
+    )
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="tri")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init-db")
+    s = sub.add_parser("scrape-catalogue")
+    s.add_argument("--only", help="Comma separated models to restrict the run (validation)")
+    s.add_argument("--resume", action="store_true")
+    v = sub.add_parser("verify-links")
+    v.add_argument("--limit", type=int)
+    v.add_argument("--retailer")
+    v.add_argument("--recheck", action="store_true", help="Also re-check links verified before")
+    sub.add_parser("export")
+    ra = sub.add_parser("run-all")
+    ra.add_argument("--no-verify", action="store_true")
+    a = ap.parse_args(argv)
+    _setup_logging(a.verbose)
+
+    if a.cmd == "init-db":
+        from tri.db.session import init_db
+        init_db()
+        print("Database ready:", settings.database_url.split("@")[-1])
+    elif a.cmd in ("scrape-catalogue", "run-all"):
+        from tri.modules.catalogue_tplink_es.pipeline import CataloguePipeline
+        only = [m.strip() for m in a.only.split(",")] if getattr(a, "only", None) else None
+        stats = CataloguePipeline(only_models=only, resume=getattr(a, "resume", False)).run_all()
+        print(json.dumps(stats, indent=2, ensure_ascii=False))
+        if a.cmd == "run-all":
+            if not a.no_verify:
+                from tri.modules.catalogue_tplink_es.verify import verify_links
+                print(json.dumps(verify_links(), indent=2))
+            from tri.exports.build import export_all
+            print(json.dumps(export_all(), indent=2, ensure_ascii=False))
+    elif a.cmd == "verify-links":
+        from tri.modules.catalogue_tplink_es.verify import verify_links
+        print(json.dumps(verify_links(limit=a.limit, retailer=a.retailer, recheck=a.recheck), indent=2))
+    elif a.cmd == "export":
+        from tri.exports.build import export_all
+        print(json.dumps(export_all(), indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

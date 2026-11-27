@@ -1,0 +1,33 @@
+name: Catálogo TP-Link ES (semanal)
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # lunes 05:00 UTC (06:00/07:00 en España)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Scrape, verify and export
+        env:
+          TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
+        run: |
+          if [ -z "$TRI_DATABASE_URL" ]; then unset TRI_DATABASE_URL; fi
+          python -m tri.cli run-all
+      - name: Commit exports
+        run: |
+          git config user.name "tri-bot"
+          git config user.email "tri-bot@users.noreply.github.com"
+          git add exports/ data/tri.db
+          git diff --cached --quiet || git commit -m "Weekly TP-Link ES catalogue export"
+          git push

@@ -1,0 +1,77 @@
+# Informe de extracción y validación · TP-Link España
+
+- Ejecución del catálogo: #3, estado **completed**, inicio 2026-11-27 15:19 UTC, fin 2026-11-27 15:20 UTC
+- Verificación de enlaces: #2, 2026-11-27 15:17 UTC
+- Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
+
+## Método
+
+- Fuente: menú de navegación de https://www.tp-link.com/es/ (secciones **Redes** y **Hogar Inteligente**, exportada como *Smart Home*). Categorías y subcategorías se descubren del menú en cada ejecución.
+- Las páginas de listado se sirven como HTML estático; se recorren todas sus páginas (`?page=N`).
+- Cada variante (pack o versión) tiene su propio identificador oficial y su propia ficha; se visita la ficha y se leen los enlaces del popup *Dónde Comprar*. Se cruzan con los enlaces del listado.
+- Ritmo: 1 petición cada 2–3 s con variación aleatoria, reintentos con espera creciente, robots.txt respetado, caché local para reanudar.
+- Las URLs originales se guardan tal cual (con parámetros de seguimiento). La URL limpia y la final se guardan aparte.
+
+## Resultados
+
+| Sección | Productos | Variantes | Enlaces | Productos sin enlaces |
+|---|---|---|---|---|
+| Redes | 249 | 277 | 501 | 33 |
+| Smart Home | 152 | 174 | 373 | 18 |
+
+Tipos de enlace: product: 845, search: 26, other: 3
+
+Estado de verificación de enlaces: No verificable (bloqueo tienda): 739, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
+
+Incidencias registradas: 0 errores, 762 avisos, 60 notas.
+
+## Validación con productos de prueba
+
+Comparación entre lo extraído y lo que muestra el popup "Dónde Comprar" al pulsarlo en un navegador real (Chromium + Playwright).
+
+| Modelo | Variante | Enlaces extraídos | Enlaces en el popup | Coinciden |
+|---|---|---|---|---|
+| Tapo C200 | — | 2 | 2 | Sí |
+| Tapo C260 | — | 5 | 5 | Sí |
+| Deco BE65 | Paquete de 1 | 2 | 2 | Sí |
+| Deco BE65 | Paquete de 2 | 5 | 5 | Sí |
+| Deco BE65 | Paquete de 3 | 3 | 3 | Sí |
+
+**Tapo C200** (https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c200/)
+
+- Amazon: https://www.amazon.es/dp/B0CDCL38KZ?maas=maas_adg_493127EC29CD8A9D19BFF358966064A9_afap_abs&ref_=aa_maas&tag=maas
+- Tienda Oficial Tapo: https://es.store.tapo.com/products/tapo-c200-camara-de-vigilancia-wi-fi-inteligente-360o?_pos=1&_sid=da34f6b21&_ss=r
+
+**Tapo C260** (https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c260/)
+
+- Amazon: https://www.amazon.es/dp/B0FG2RNTX6?maas=maas_adg_2F07CAE3E2E04A1FBCF6B91DA4DC4043_afap_abs&ref_=aa_maas&tag=maas
+- El Corte Inglés: https://www.elcorteingles.es/electronica/A58181550-camara-de-vigilancia-tapo-c260-resolucion-4k-360-reconocimiento-facial-deteccion-ia-vision-nocturna-alarma-de-luz-y-sonido/?stype=text_box_multi&parentCategoryId=999.51569013&color=Sin+especificar
+- MediaMarkt: https://www.mediamarkt.es/es/product/_camara-de-vigilancia-ip-tp-link-tapo-c260-4k-8mp-funcion-de-vision-nocturna-audio-bidireccional-con-cancelacion-de-ruido-blanco-1612294.html
+- PcComponentes: https://www.pccomponentes.com/camara-ip-tp-link-tapo-c260-8mp-4k-vision-nocturna-deteccion-facial-wi-fi-alexa-google
+- Tienda Oficial Tapo: https://es.store.tapo.com/products/tapo-c260?_pos=7&_fid=6575c297f&_ss=c
+
+**Deco BE65 · Paquete de 1** (https://www.tp-link.com/es/home-networking/deco/deco-be65/(eu)%20v2%20(1-pack)/)
+
+- Amazon: https://www.amazon.es/dp/B0CJJ712ZX?maas=maas_adg_B9870AA69D44EF3F7A0CFA6B730D3AFF_afap_abs&ref_=aa_maas&tag=maas
+- PcComponentes: https://www.pccomponentes.com/wifi-mesh-tp-link-deco-be65-1-nodo-11000-mbps-control-parental-alexa-y-google-assistant
+
+**Deco BE65 · Paquete de 2** (https://www.tp-link.com/es/home-networking/deco/deco-be65/(eu)%20v2%20(2-pack)/)
+
+- Amazon: https://www.amazon.es/dp/B0CJJ733W3?maas=maas_adg_A10EB2120451433627BE78EF5C66AF23_afap_abs&ref_=aa_maas&tag=maas
+- El Corte Inglés: https://www.elcorteingles.es/electronica/A51900744-sistema-wi-fi-7-mesh-tp-link-deco-be65-be11000-ia-seguridad-avanzada-puertos-25-gbps-pack-de-2/?gad_source=1&gclid=Cj0KCQjw2N2_BhCAARIsAK4pEkWNb9G0mRLALrHk5X_I5Dla2ToOMjLvm2jMapNAE9z0db1rf73Di3caAmfCEALw_wcB&gclsrc=aw.ds
+- MediaMarkt: https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-tp-link-deco-be65-paquete-de-2-5760-mbps-wi-fi-7-de-triple-banda-de-11gbps-blanco-1572463.html?srsltid=AfmBOoqEryKBQIkfF_ESs_FYcLglHAtkgFXj8eOFr3vqbOYOXJs9QgR9
+- PcComponentes: https://www.pccomponentes.com/tp-link-deco-be9300-pack-doble-sistema-mesh-wifi-7-triple-banda-25g-homeshield-mlo
+- Tienda Oficial Tapo: https://es.store.tapo.com/products/deco-be65pack-de-2-sistema-wi-fi-7-mesh-be9300-de-triple-banda
+
+**Deco BE65 · Paquete de 3** (https://www.tp-link.com/es/home-networking/deco/deco-be65/(eu)%20v2%20(3-pack)/)
+
+- Amazon: https://www.amazon.es/dp/B0BRRH519K?maas=maas_adg_C745890868FB6D42C2B7AEB11684FB16_afap_abs&ref_=aa_maas&tag=maas
+- MediaMarkt: https://www.mediamarkt.es/es/product/_sistema-wifi-mesh-deco-be65-tp-link-25-gbits-mu-mimo-blanco-153911136.html
+- Tienda Oficial Tapo: https://es.store.tapo.com/products/deco-be65pack-de-3-sistema-wi-fi-7-mesh-be9300-de-triple-banda
+
+## Limitaciones conocidas
+
+- Mercusys no está en tp-link.com/es (tiene web propia, mercusys.com/es). No se incluye en esta fuente.
+- El estado EOL se detecta por texto en la ficha; los productos descatalogados no aparecen en los listados del menú.
+- La marca se deduce del modelo y del nombre (Tapo si contiene "Tapo"; si no, TP-Link). Regla guardada en `brand_rule`.
+- Las tiendas que bloquean peticiones automáticas se marcan como no verificables; nunca se esquiva un bloqueo o CAPTCHA.

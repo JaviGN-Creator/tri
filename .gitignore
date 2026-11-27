@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+data/http_cache/
+data/*.log
+data/ui_check.json
+.pytest_cache/
