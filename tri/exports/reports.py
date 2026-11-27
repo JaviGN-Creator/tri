@@ -90,6 +90,18 @@ def write_reports(data, stats_sec, err_rows, out: Path) -> list[str]:
     rep += [f"| {v['web_model']} | {v['retail_equivalent_of']} | {v['listing_count']} |" for v in eq]
     cands = sorted({e.product_model for e in data["errors"] if e.stage == "equivalence" and e.severity == "info"})
     rep += ["", "Posibles modelos retail sin equivalencia (pendientes de confirmar): " + (", ".join(cands) or "ninguno"), ""]
+    srch = [l for l in listings if l["found_on"] == "search"]
+    rep += ["## Enlaces encontrados por búsqueda web", "",
+            "Para variantes sin ningún enlace en la web oficial se buscaron fichas en Amazon, MediaMarkt, "
+            "PcComponentes y El Corte Inglés (`config/search_found_links.csv`, con la consulta y el título del "
+            "resultado como evidencia). Solo se aceptan fichas de producto devueltas por el buscador cuyo título "
+            "o URL nombra el modelo y el pack exactos; nunca se construyen URLs. Se guardan con fuente "
+            "*Búsqueda web (no oficial)* y no son enlaces de *Dónde comprar*.", "",
+            f"- Enlaces añadidos: {len(srch)} en {len({l['web_model'] for l in srch})} modelos.",
+            "- Estado: " + (", ".join(f"{STATUS_ES.get(k, k)}: {v}" for k, v in
+                                     Counter(l['verification_status'] for l in srch).most_common()) or "—"),
+            "- Las tiendas bloquean casi todas las visitas automáticas, así que la mayoría quedan como "
+            "*no verificables*: el enlace procede del buscador, pero no se ha podido abrir para confirmarlo.", ""]
     rep += _validation_section(data)
     rep += ["### Validación Mercusys", "",
             "Popup \"Comprar ahora\" pulsado en un navegador real en https://www.mercusys.com/es/product/mesh/ "

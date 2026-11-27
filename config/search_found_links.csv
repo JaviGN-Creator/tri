@@ -1,0 +1,84 @@
+model,pack,retailer,url,search_title,query
+Deco BE68,Paquete de 2,Amazon,https://www.amazon.es/TP-Link-Deco-BE68-2-Pack-BE14000Mbps/dp/B0FMQX17PB,TP-Link Deco BE68 (2-Pack) - Mesh WiFi 7 BE14000Mbps,TP-Link Deco BE68
+Deco BE68,Paquete de 3,Amazon,https://www.amazon.es/TP-Link-Deco-BE68-3-Pack-Inteligente/dp/B0FMQTTM71,TP-Link Deco BE68 (3-Pack),TP-Link Deco BE68
+Deco BE25,Paquete de 1,Amazon,https://www.amazon.es/TP-Link-Deco-BE25-Inteligente-Dispositivos/dp/B0D6W1FWJG,TP-Link Deco BE25(1-Pack) - 7 Mesh WiFi System BE3600,TP-Link Deco BE25
+Deco X10-5G,,PcComponentes,https://www.pccomponentes.com/router-tp-link-deco-x10-5g-wifi-6-5g-mesh-4-67-gbps-dual-band,Router TP-Link Deco X10-5G WiFi 6 5G Mesh 4.67 Gbps Dual-Band,TP-Link Deco X10-5G
+Deco X1500,Paquete de 1,Amazon,https://www.amazon.es/TP%E2%80%91Link-Deco-X1500-1-Pack-Wi%E2%80%91Fi/dp/B0F8878Y91,TP-Link Deco X1500(1-Pack)-System WiFi 6 Mesh AX1500,TP-Link Deco X1500
+Archer BE700,,Amazon,https://www.amazon.es/TP-Link-Archer-BE700%EF%BC%8CRouter-Wi-Fi-masiva%EF%BC%8CCompatible/dp/B0DQXQBKY6,TP-Link Archer BE700 WiFi 7 Router Triband,TP-Link Archer BE700
+Archer BE700,,Amazon,https://www.amazon.es/-/en/TP-Link-Tri-Band-BE15000-Archer-BE700/dp/B0DGQVB7GH,TP-Link Tri-Band BE15000 Wi-Fi 7 Router (Archer BE700),TP-Link Archer BE700
+Archer BE700,,MediaMarkt,https://www.mediamarkt.es/es/product/_router-tp-link-archer-be700-15000-mbits-mu-mimo-negro-1624595.html,Router TP-Link Archer BE700 15000 Mbit/s,TP-Link Archer BE700
+Archer BE450,,Amazon,https://www.amazon.es/TP-Link-Archer-BE450-BE7200-Router/dp/B0F6NS9824,TP-Link Archer Be450 V1,TP-Link Archer BE450
+Archer BE450,,PcComponentes,https://www.pccomponentes.com/router-tp-link-archer-be450-wi-fi-7-doble-banda-7200mbps-ethernet-mesh-blanco,Router TP-Link Archer BE450 Wi-Fi 7 Doble Banda 7200Mbps,TP-Link Archer BE450
+Archer BE220,,Amazon,https://www.amazon.es/TP-Link-Archer-BE220-BE3600Mbps-Beamforming/dp/B0F2T3S7C6,TP-Link Archer BE220 WiFi 7 Dual Band Gigabit Router,TP-Link Archer BE220
+Archer BE220,,Amazon,https://www.amazon.es/dp/B0F1BXSRJC,TP-Link Archer BE220 Wi-Fi 7 Router Dual-Band,TP-Link Archer BE220
+TL-MR110-Outdoor,,Amazon,https://www.amazon.es/TP-Link-TL-MR110-Outdoor-Outdoor-Detachable-Antennas/dp/B0F63ZDFMK,TP-Link TL-MR110-Outdoor 4G Sim N300 WiFi 4 LAN PoE Router,TP-Link TL-MR110-Outdoor
+RE405BE,,Amazon,https://www.amazon.es/TP-Link-RE405BE-Extensor-Compatibilidad-EasyMesh/dp/B0G2CS18YJ,TP-Link RE405BE,TP-Link RE405BE
+M7400,,Amazon,https://www.amazon.es/TP%E2%80%91Link-M7400-LTE%E2%80%91Advanced-300-Mbps-Dispositivos/dp/B0FWD4HWK5,TP-Link M7400,TP-Link M7400 4G
+TL-SG608E,,Amazon,https://www.amazon.es/TP-Link-TL-SG608E-Conmutador-Manageable-Conexiones/dp/B0CLB34427,TP-Link TL-SG608E - Gigabit Ethernet Switch (8 Ports),TP-Link TL-SG608E
+TL-SG605E,,Amazon,https://www.amazon.es/TP-Link-TL-SG605E-Inteligente-Caracter%C3%ADsticas-Resistente/dp/B0CLB31LYM,TP-Link TL-SG605E Easy Smart Managed Ethernet Switch 5 Ports,TP-Link TL-SG605E
+TL-SG1008D,,Amazon,https://www.amazon.es/TP-Link-TL-SG1008D-Escritorio-Gigabit-Puertos/dp/B00YMTI6WO,TP-Link TL-SG1008D-Switch Gigabit Ethernet 8 Ports,TP-Link TL-SG1008D switch
+TL-SG1008D,,PcComponentes,https://www.pccomponentes.com/tp-link-tl-sg1008d-switch-8-puertos-gigabit,TP-LINK TL-SG1008D Switch 8 Puertos Gigabit,TP-Link TL-SG1008D switch
+TL-SG1008D,,MediaMarkt,https://www.mediamarkt.es/es/product/_switch-tl-sg1008d-tp-link-negro-153908622.html,Switch (slug: switch-tl-sg1008d-tp-link-negro),TP-Link TL-SG1008D switch
+TL-SG1005D,,Amazon,https://www.amazon.es/TP-Link-TL-SG1005D-Escritorio-Gigabit-Puertos/dp/B00YMTNVEM,TP-Link TL-SG1005D - 5-Port Gigabit Ethernet Switch,TP-Link TL-SG1005D switch
+TL-SG1005D,,PcComponentes,https://www.pccomponentes.com/tp-link-sg1005d-switch-5-puertos-gigabit-10-100-1000-mbps,Conmutador TP-Link TL-SG1005D Gigabit de 5 puertos no gestionado,TP-Link TL-SG1005D switch
+TL-SG1005D,,MediaMarkt,https://www.mediamarkt.es/es/product/_switch-tp-link-tl-sg1005d-negro-91735336.html,Switch (slug: switch-tp-link-tl-sg1005d-negro),TP-Link TL-SG1005D switch
+TL-SG1005D,,El Corte Inglés,https://www.elcorteingles.es/electronica/A27632660-switch-tp-link-tl-sg1005d-5-puertos-desktop-gigabit/,Switch TP-Link TL-SG1005D 5 Puertos Desktop Gigabit,TP-Link TL-SG1005D switch
+TL-SF1008D,,Amazon,https://www.amazon.es/TP-Link-TL-SF1008D-Conmutador-escritorio-puertos/dp/B0034CL3MA,TP-Link TL-SF1008D-Switch Ethernet 100Mbps 8 Ports,TP-Link TL-SF1008D switch 8 puertos
+TL-SF1008D,,PcComponentes,https://www.pccomponentes.com/tp-link-tl-sf1008d-switch-8-puertos-10-100-mbps-plugplay,TP-Link TL-SF1008D Switch 8 Puertos 10/100 Mbps Plug&Play,TP-Link TL-SF1008D switch 8 puertos
+TL-SF1005D,,Amazon,https://www.amazon.es/TP-LINK-TL-SF1005D-Conmutador-escritorio-puertos/dp/B000FNFSPY,TP-Link TL-SF1005D 5-Port Ethernet Switch (10/100Mbps),TP-Link TL-SF1005D switch 5 puertos
+TL-SF1005D,,PcComponentes,https://www.pccomponentes.com/tp-link-tl-sf1005d-switch-5-puertos-10-100-mbps-plugplay,TP-Link TL-SF1005D Switch 5 Puertos 10/100 Mbps Plug&Play,TP-Link TL-SF1005D switch 5 puertos
+TL-SF1005D,,El Corte Inglés,https://www.elcorteingles.es/electronica/A27634266-switch-tp-link-tl-sf1005d-5-puertos-10100/,Switch TP-Link TL-SF1005D 5 Puertos 10/100,TP-Link TL-SF1005D switch 5 puertos
+TL-SG108,,Amazon,https://www.amazon.es/TP-Link-TL-SG108-Gigabit-Escritorio-Auto-MDI/dp/B01EXDG2MO,TP-Link TL-SG108 - 8-Port Gigabit Switch Steel Housing,TP-Link TL-SG108 switch metal
+TL-SG108,,PcComponentes,https://www.pccomponentes.com/switch-tp-link-tl-sg108-8-puertos-gigabit-qos-sin-gestion-carcasa-metal-compacto,Switch TP-Link TL-SG108 8 Puertos Gigabit Carcasa Metal,TP-Link TL-SG108 switch metal
+TL-SG105,,Amazon,https://www.amazon.es/TP-LINK-TL-SG105-1000Mbps-inoxidable-configuraci%C3%B3n/dp/B00A128S24,TP-Link TL-SG105 - 5-Port Gigabit Switch Steel Housing,TP-Link TL-SG105 switch metal 5 puertos
+TL-SG105,,PcComponentes,https://www.pccomponentes.com/switch-tp-link-tl-sg105-5-puertos-gigabit-ethernet-no-administrado-carcasa-metalica-qos,Switch TP-Link TL-SG105 5 Puertos Gigabit Carcasa Metálica,TP-Link TL-SG105 switch metal 5 puertos
+TL-SG105,,MediaMarkt,https://www.mediamarkt.es/es/product/_sobremesa-tl-sg105-tp-link-negro-94916043.html,Switch (slug: sobremesa-tl-sg105-tp-link-negro),TP-Link TL-SG105 switch metal 5 puertos
+UB5A,,Amazon,https://www.amazon.es/TP-Link-Adaptador-Bluetooth-m%C3%BAltiples-Dispositivos/dp/B09S15RLH5,TP-Link Nano USB Bluetooth 5.0 Adapter (UB5A) [web oficial: V3 Bluetooth 5.4],TP-Link UB5A Bluetooth 5.4
+UB5A,,PcComponentes,https://www.pccomponentes.com/tp-link-ub5a-adaptador-nano-usb-bluetooth-5-0,TP-Link UB5A Adaptador Nano USB Bluetooth 5.0 [web oficial: V3 Bluetooth 5.4],TP-Link UB5A Bluetooth 5.4
+UB5A,,MediaMarkt,https://www.mediamarkt.es/es/product/_adaptador-bluetooth-tp-link-ub5a-50-negro-usb-1542553.html,Adaptador Bluetooth TP-Link UB5A 5.0 [web oficial: V3 Bluetooth 5.4],TP-Link UB5A Bluetooth 5.4
+UB5A,,El Corte Inglés,https://www.elcorteingles.es/electronica/A43322746-adaptador-nano-usb-tp-link-ub5a-bluetooth-50/,Adaptador Nano USB Tp-Link UB5A Bluetooth 5.0 [web oficial: V3 Bluetooth 5.4],TP-Link UB5A Bluetooth 5.4
+Archer T2E,,Amazon,https://www.amazon.es/TP-LINK-Archer-T2E-Desmontable-Instalaci%C3%B3n/dp/B08Y7X2DCV,TP-Link Archer T2E AC600 PCIe WiFi Card,TP-Link Archer T2E
+Archer T2E,,PcComponentes,https://www.pccomponentes.com/tp-link-archer-t2e-tarjeta-de-red-wifi-doble-banda-pci-express-ac600,TP-Link Archer T2E Tarjeta de Red WiFi PCI Express AC600,TP-Link Archer T2E
+TL-WN881ND,,Amazon,https://www.amazon.es/TP-LINK-TL-WN881ND-Adaptador-Express-desmontables/dp/B006BSPTAQ,TP-Link TL-WN881ND 300Mbps PCIe WiFi Card,TP-Link TL-WN881ND
+TL-WN781ND,,Amazon,https://www.amazon.es/TP-Link-TL-WN781ND-Tarjeta-red-inal%C3%A1mbrica/dp/B0036AFAEW,TP-Link TL-WN781ND PCI Express Adapter 150Mbps,TP-Link TL-WN781ND
+TL-WN781ND,,PcComponentes,https://www.pccomponentes.com/tp-link-tl-wn781nd-150mbps-11n-wireless-pci-express,TP-LINK TL-WN781ND 150Mbps Wireless PCI Express,TP-Link TL-WN781ND
+TG-3468,,PcComponentes,https://www.pccomponentes.com/tp-link-tg-3468-tarjeta-de-red-gigabit-10-100-1000,TP-LINK TG-3468 Tarjeta de Red Gigabit 10/100/1000,TP-Link TG-3468 tarjeta red gigabit PCIe
+TG-3468,,Amazon,https://www.amazon.es/TP-LINK-TG-3468-Adaptador-Wake-LAN/dp/B003CFATNI,TP-Link TG-3468 Gigabit PCIe Network Adapter,TP-Link TG-3468 tarjeta red gigabit PCIe
+UB6A,,MediaMarkt,https://www.mediamarkt.es/es/product/_adaptador-bluetooth-tp-link-ub6a-bluetooth-60-conexion-inalambrica-pc-y-portatil-mayor-alcance-compatible-con-windows-1110817-plug-and-play-1623736.html,Adaptador Bluetooth TP-Link UB6A Bluetooth 6.0,TP-Link UB6A Bluetooth
+UA520C,,Amazon,https://www.amazon.es/TP-Link-UA520C-Adaptador-Compatible-Aluminio/dp/B0DT1N3DX7,TP-Link UA520C USB-C to HDMI Adapter 4K,TP-Link UA520C
+UA430C,,Amazon,https://www.amazon.es/TP-Link-UA430C-Memory-microSD-Simultaneous/dp/B0DT1LZ162,TP-Link SD Memory Card Reader USB C UA430C,TP-Link UA430C
+Tapo C465,,Amazon,https://www.amazon.es/Tapo-C465-Seguridad-Recargable-Compatible/dp/B0FY725LKV,Tapo C465 - Outdoor WiFi Surveillance Camera 4K Integrated Solar Panels,Tapo C465
+Tapo C245D,,Amazon,https://www.amazon.es/Tapo-C245D-C%C3%A1mara-vigilancia-detecci%C3%B3n/dp/B0GVKDWMTF,Tapo C245D 2K Dual Lens Indoor WiFi Camera,Tapo C245D
+Tapo C410,Paquete de 4,Amazon,https://www.amazon.es/Tapo-C410-4-pack-Detecci%C3%B3n-Compatible/dp/B0D6W4DZDW,Tapo C410(4-Pack)-Outdoor WiFi Surveillance Camera 2K,Tapo C410 pack 4
+TC82,,PcComponentes,https://www.pccomponentes.com/tp-link-tapo-tc82-camara-de-seguridad-ip-interior-y-exterior-2304-x-1296-pixeles-techo-pared,TP-Link Tapo TC82 Cámara de Seguridad IP (sin kit),Tapo TC82 kit cámara
+TC43,,PcComponentes,https://www.pccomponentes.com/camara-ip-tp-link-tapo-tc43-3k-vision-nocturna-exterior-ia-audio-bidireccional,Cámara IP TP-Link Tapo TC43 3K Exterior IA,Tapo TC43 cámara 3K
+TC43,,Amazon,https://www.amazon.es/TP-Link-C%C3%A1mara-Videovigilancia-Nocturna-Control/dp/B0G38HDHPR,TP-Link Tapo TC43 Video Surveillance Camera,Tapo TC43 cámara 3K
+Tapo C250,,Amazon,https://www.amazon.es/Tapo-C250-Vigilancia-Bidireccional-Compatible/dp/B0GV4WVCRW,Tapo C250 4K 8MP Indoor WiFi Camera 360° Pan/Tilt,Tapo C250 cámara
+TC90G KIT,,PcComponentes,https://www.pccomponentes.com/camara-ip-tp-link-tc90g-2k-vision-nocturna-exterior-alarma-solar-audio-bidireccional,Cámara IP TP-Link TC90G 2K Exterior Solar,Tapo TC90G KIT 4G solar
+Tapo RV50 Omni,,Amazon,https://www.amazon.es/Tapo-RV50-Omni-Friegasuelos-Antienredos/dp/B0HJ94496K,TP-Link Tapo RV50 Omni Robot Vacuum Cleaner and Floor Scrub 12000 Pa,Tapo RV50 Omni robot aspirador
+Tapo P100MA,,Amazon,https://www.amazon.es/Tapo-P100MA-inteligente-habilitado-desconexi%C3%B3n/dp/B0DB884ZRZ,Tapo P100MA WiFi Smart Plug,Tapo P100MA mini enchufe
+Tapo L430P,,Amazon,https://www.amazon.es/Tapo-L430P-temporizador-monitorizaci%C3%B3n-compatible/dp/B0G54FL522,Tapo L430P Smart P45 WiFi Light Bulb E14,Tapo L430P bombilla
+Tapo L430C,Paquete de 4,Amazon,https://www.amazon.es/Tapo-L430C-pack-conectada-multicolor/dp/B0DZH7RZPG,Tapo L430C (4 Pack) WiFi Connected Bulb E14,Tapo L430C pack 4 bombilla
+Tapo L530EA,,Amazon,https://www.amazon.es/Tapo-L530EA-inteligente-multicolor-2500K-6500K/dp/B0DPG8DJL1,Tapo L530EA WiFi Smart Bulb E27,Tapo L530EA bombilla
+Halo H3600BE,2-pack,Amazon,https://www.amazon.es/Mercusys-Halo-H3600BE-2-Pack-WiFi/dp/B0FQVR43MR,Mercusys Halo H3600BE(2-Pack)-System WiFi 7 Mesh BE3600,Mercusys Halo H3600BE
+Halo H3600BE,3-pack,Amazon,https://www.amazon.es/Halo-H3600BE-Velocidad-Conectado-Dispositivos/dp/B0FL7FZP4B,Mercusys Halo H3600BE(3-Pack)-System WiFi 7 Mesh BE3600,Mercusys Halo H3600BE
+Halo S3,2-pack,PcComponentes,https://www.pccomponentes.com/mercusys-halo-s3-sistema-wi-fi-mesh-pack-2-300mbps,Mercusys Halo S3 Sistema Wi-Fi Mesh Pack 2 300Mbps,Mercusys Halo S3 2-pack
+MR27BE,,PcComponentes,https://www.pccomponentes.com/router-mercusys-mr27be-wi-fi-7-3600mbps-25g-ethernet-seguridad-avanzada,Router Mercusys MR27BE Wi-Fi 7 3600Mbps,Mercusys MR27BE router WiFi 7
+MR27BE,,Amazon,https://www.amazon.es/MERCUSYS-MR27BE-BE3600Mbps-enrutador-compatible/dp/B0DHL6ZJML,MERCUSYS MR27BE BE3600Mbps Dual Band WiFi 7 Router,Mercusys MR27BE router WiFi 7
+MT115,,Amazon,https://www.amazon.es/Mercusys-MT115-Router-port%C3%A1til-AX300/dp/B0GKH5L1K7,Mercusys MT115 AX300 4G LTE Portable WiFi Router,Mercusys MT115 4G
+ME50G,,Amazon,https://www.amazon.es/MERCUSYS-Repetidor-Externas-Indicador-Configuraci%C3%B3n%EF%BC%8C3%C3%973/dp/B0BT2N64N7,MERCUSYS ME50G AC1900 WiFi Repeater,Mercusys ME50G AC1900
+ME50G,,Amazon,https://www.amazon.es/MERCUSYS-ME50G-AC1900Mbps-amplificador-aplicaci%C3%B3n/dp/B0C8ZFF58W,MERCUSYS ME50G AC1900Mbps WiFi Extender,Mercusys ME50G AC1900
+MP510 KIT,,PcComponentes,https://www.pccomponentes.com/mercusys-mp510-kit-powerline-red-electrica-av1000-wifi-n300-mbps-gigabit,Mercusys MP510 KIT Powerline AV1000 Wifi N300,Mercusys MP510 KIT powerline
+MP510 KIT,,Amazon,https://www.amazon.es/Mercusys-adaptador-PowerLine-Ethernet-Blanco/dp/B09BJWWHM2,Mercusys AV1000 Gigabit Powerline Starter Kit (MP510 Kit),Mercusys MP510 KIT powerline
+MW300UM,,PcComponentes,https://www.pccomponentes.com/mercusys-mw300um-mini-adaptador-usb-inalambrico-n300,Mercusys MW300UM Mini Adaptador USB Inalámbrico N300,Mercusys MW300UM MW150US adaptador USB
+MW300UM,,Amazon,https://www.amazon.es/MERCUSYS-NW300UM-Mercusys-MW150US-N150/dp/B086KF8FT1,MERCUSYS N300 Mini USB Wi-Fi Wireless Adapter (MW300UM),Mercusys MW300UM MW150US adaptador USB
+MW150US,,PcComponentes,https://www.pccomponentes.com/mercusys-mw150us-adaptador-inalambrico-n150,Mercusys MW150US Adaptador Inalámbrico N150,Mercusys MW300UM MW150US adaptador USB
+MW150US,,Amazon,https://www.amazon.es/MERCUSYS-MW150US-N150-Adaptador-inal%C3%A1mbrico/dp/B086KGTVF5,MERCUSYS N150 Wireless USB Nano Adapter (MW150US),Mercusys MW300UM MW150US adaptador USB
+MS110P,,Amazon,https://www.amazon.es/MERCUSYS-MS110P-Mercusys-LAN-Cableada/dp/B0C3D18VMQ,Mercusys MS110P - Desktop Fast Ethernet Switch 10 Ports 8 PoE+,Mercusys MS110P MS108 switch
+MS110P,,PcComponentes,https://www.pccomponentes.com/mercusys-ms110p-switch-gestionado-10-100-10-puertos-poe,Mercusys MS110P Switch 10 Puertos PoE,Mercusys MS110P MS108 switch
+MS110P,,MediaMarkt,https://www.mediamarkt.es/es/product/_switch-ms110p-mercusys-multicolor-138246817.html,Switch (slug: switch-ms110p-mercusys),Mercusys MS110P MS108 switch
+MS108,,Amazon,https://www.amazon.es/Mercusys-MS108-Switch-Gestionado-Ethernet/dp/B075XMZXXP,MERCUSYS 8 port switch (slug: Mercusys-MS108-Switch),Mercusys MS110P MS108 switch
+MS108,,PcComponentes,https://www.pccomponentes.com/mercusys-ms108-switch-8-puertos-10-100-mbps,Mercusys MS108 Switch 8 Puertos 10/100 Mbps,Mercusys MS110P MS108 switch
+MS108,,MediaMarkt,https://www.mediamarkt.es/es/product/_switch-ms108-mercusys-multicolor-101425659.html,Switch (slug: switch-ms108-mercusys),Mercusys MS110P MS108 switch
+MC510,,Amazon,https://www.amazon.es/MERCUSYS-MC510-Exterior-detecci%C3%B3n-Almacenamiento/dp/B0FPQX5ZXY,MERCUSYS MC510,Mercusys MC510 cámara exterior
+MC510,,PcComponentes,https://www.pccomponentes.com/camara-ip-mercusys-mc510-2k-vision-nocturna-interior-y-exterior-deteccion-ia-control-por-voz,Cámara IP Mercusys MC510 2K Exterior,Mercusys MC510 cámara exterior

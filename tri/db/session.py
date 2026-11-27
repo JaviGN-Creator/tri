@@ -28,7 +28,8 @@ def get_engine(url: str | None = None):
 
 
 # Additive, non-destructive column migrations for databases created by earlier versions.
-_ADDED_COLUMNS = {"products": {"canonical_product_id": "INTEGER REFERENCES products(id)"}}
+_ADDED_COLUMNS = {"products": {"canonical_product_id": "INTEGER REFERENCES products(id)"},
+                  "retailer_listings": {"source_note": "TEXT"}}
 
 
 def _migrate(eng) -> None:

@@ -37,8 +37,9 @@ WTB_COLUMNS = [
     ("Link Status", "link_status", 26), ("Last Checked", "last_checked", 20),
     # extra columns (after the requested ones)
     ("Link Type", "link_type_es", 14), ("ASIN", "asin", 13), ("HW Version", "hardware_version", 11),
-    ("Official Variant ID", "source_variant_id", 12), ("Found On", "found_on", 10),
+    ("Official Variant ID", "source_variant_id", 12), ("Fuente del enlace", "found_on_es", 22),
     ("Modelo en la web", "web_model", 18), ("Equivalente retail de", "retail_equivalent_of", 18),
+    ("Evidencia (búsqueda / manual)", "source_note", 50),
 ]
 URL_KEYS = {"official_product_url", "image_url", "original_wtb_url", "final_destination_url", "variant_official_url"}
 
@@ -134,6 +135,11 @@ def _summary(wb, data, stats_by_section):
         ("Productos sin enlaces", len(products) - len(prod_with)),
         ("Variantes con enlaces", len(with_links)),
         ("Variantes sin enlaces", len(variants) - len(with_links)),
+        ("Enlaces de la web oficial", sum(1 for l in data["listings"] if l["found_on"] in ("detail", "listing", "both"))),
+        ("Enlaces encontrados por búsqueda web (no oficiales)", sum(1 for l in data["listings"] if l["found_on"] == "search")),
+        ("Enlaces añadidos a mano", sum(1 for l in data["listings"] if l["found_on"] == "manual")),
+        ("Variantes cuyo único enlace viene de búsqueda web",
+         sum(1 for v in with_links if all(l["found_on"] == "search" for l in v["listings"]))),
         ("Productos excluidos (EOL / ya no listados)", len(data["excluded"])),
         (None, None),
         ("Errores de extracción", sev.get("error", 0)),

@@ -21,6 +21,8 @@ STATUS_ES = {
 }
 LINK_TYPE_ES = {"product": "Producto", "search": "Búsqueda", "category": "Categoría",
                 "homepage": "Página principal", "other": "Otro"}
+FOUND_ON_ES = {"detail": "Web oficial (ficha)", "listing": "Web oficial (listado)", "both": "Web oficial",
+               "manual": "Manual (Excel)", "search": "Búsqueda web (no oficial)"}
 EXPORT_STATUSES = ("active",)   # EOL / not listed products are excluded from exports (kept in DB)
 
 
@@ -83,7 +85,8 @@ def load(db, module: str = "catalogue_tplink_es"):
                     retailer=r.name, retailer_domain=r.domain, original_wtb_url=l.original_url,
                     clean_url=l.clean_url, final_destination_url=l.final_url,
                     retailer_product_id=l.retailer_product_id, asin=l.asin, link_type=l.link_type,
-                    link_type_es=LINK_TYPE_ES.get(l.link_type, l.link_type), found_on=l.found_on,
+                    link_type_es=LINK_TYPE_ES.get(l.link_type, l.link_type), found_on=l.found_on, found_on_es=FOUND_ON_ES.get(l.found_on, l.found_on),
+                    source_note=l.source_note,
                     verification_status=l.verification_status,
                     link_status=STATUS_ES.get(l.verification_status, l.verification_status),
                     http_status=l.http_status,

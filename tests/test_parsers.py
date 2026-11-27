@@ -62,3 +62,17 @@ def test_mercusys_listing_and_nav():
     assert [v.pack_label for v in h60x.variants] == ["3-pack", "2-pack"]
     assert len(h60x.variants[0].wtb) == 3 and h60x.variants[0].wtb[0].icon_alt
     assert m_detail((FX / "mercusys_detail_h47be.html").read_text(), "u")["version"] == "V2"
+
+
+def test_product_key_ignores_version_segment():
+    from tri.modules.catalogue_tplink_es.pipeline import product_key
+    base = "https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/"
+    assert product_key(base) == product_key(base + "v6/") == "/es/home-networking/soho-switch/tl-sg105/"
+    assert product_key(base + "v1%20(4-pack)/") == product_key(base)
+
+
+def test_model_on_page():
+    from tri.imports.search_links import _model_on_page
+    assert _model_on_page("TL-SG1005D", "Switch TP-Link TL‑SG1005D 5 puertos")
+    assert _model_on_page("Tapo C410", "Tapo C410(4-Pack) cámara")
+    assert not _model_on_page("Tapo C410", "Tapo C420 cámara")

@@ -5,43 +5,43 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 | Sección | Categoría | Subcategoría | Productos | Variantes | Con enlaces | Sin enlaces | Enlaces |
 |---|---|---|---|---|---|---|---|
 | Redes | Accesorios | Concentrador USB | 3 | 3 | 3 | 0 | 5 |
-| Redes | Accesorios | — | 9 | 9 | 7 | 2 | 7 |
-| Redes | Adaptadores | Adaptador USB Bluetooth | 10 | 10 | 9 | 1 | 13 |
+| Redes | Accesorios | — | 9 | 9 | 9 | 0 | 9 |
+| Redes | Adaptadores | Adaptador USB Bluetooth | 9 | 9 | 9 | 0 | 16 |
 | Redes | Adaptadores | Adaptador USB a Ethernet | 7 | 7 | 7 | 0 | 14 |
 | Redes | Adaptadores | Adaptador Wi-Fi USB Mini | 4 | 4 | 4 | 0 | 12 |
-| Redes | Adaptadores | Adaptador Wi-Fi USB Nano | 7 | 7 | 7 | 0 | 16 |
+| Redes | Adaptadores | Adaptador Wi-Fi USB Nano | 7 | 8 | 8 | 0 | 17 |
 | Redes | Adaptadores | Adaptador de Alta Potencia | 12 | 12 | 12 | 0 | 27 |
-| Redes | Adaptadores | Adaptadores PCIe | 16 | 16 | 12 | 4 | 18 |
-| Redes | Adaptadores | — | 20 | 20 | 16 | 4 | 37 |
-| Redes | Adaptadores Powerline | — | 2 | 2 | 1 | 1 | 1 |
-| Redes | Deco Wi-Fi Mesh IA | — | 30 | 58 | 52 | 6 | 119 |
+| Redes | Adaptadores | Adaptadores PCIe | 8 | 8 | 8 | 0 | 13 |
+| Redes | Adaptadores | — | 8 | 8 | 8 | 0 | 14 |
+| Redes | Adaptadores Powerline | — | 2 | 2 | 2 | 0 | 3 |
+| Redes | Deco Wi-Fi Mesh IA | — | 30 | 58 | 57 | 1 | 124 |
 | Redes | Extensión de Red | Adaptadores PLC | 24 | 24 | 24 | 0 | 56 |
 | Redes | Extensión de Red | Puntos de Acceso | 4 | 4 | 4 | 0 | 8 |
-| Redes | Extensión de Red | Repetidores Wi-Fi | 27 | 27 | 25 | 2 | 60 |
-| Redes | Repetidores y Amplificador Wi-Fi | — | 5 | 5 | 4 | 1 | 8 |
+| Redes | Extensión de Red | Repetidores Wi-Fi | 27 | 27 | 26 | 1 | 61 |
+| Redes | Repetidores y Amplificador Wi-Fi | — | 5 | 5 | 5 | 0 | 10 |
 | Redes | Routers | Router Wi-Fi 4 | 1 | 1 | 1 | 0 | 1 |
 | Redes | Routers | Router Wi-Fi 5 | 2 | 2 | 2 | 0 | 2 |
 | Redes | Routers | Router Wi-Fi 6 | 5 | 5 | 5 | 0 | 7 |
 | Redes | Routers | Routers Portátiles de Viaje | 3 | 3 | 3 | 0 | 3 |
-| Redes | Routers | — | 36 | 36 | 32 | 4 | 60 |
-| Redes | Routers 5G/4G | — | 23 | 23 | 21 | 2 | 42 |
-| Redes | Switches | Switches 5 puertos | 3 | 3 | 0 | 3 | 0 |
-| Redes | Switches | Switches 8 puertos | 3 | 3 | 0 | 3 | 0 |
-| Redes | Switches | — | 20 | 20 | 10 | 10 | 19 |
-| Redes | Wi-Fi Mesh Halo | Wi-Fi 4 Mesh | 1 | 1 | 0 | 1 | 0 |
+| Redes | Routers | — | 33 | 33 | 33 | 0 | 66 |
+| Redes | Routers 5G/4G | — | 23 | 23 | 22 | 1 | 43 |
+| Redes | Switches | Switches 5 puertos | 3 | 3 | 3 | 0 | 10 |
+| Redes | Switches | Switches 8 puertos | 3 | 3 | 3 | 0 | 7 |
+| Redes | Switches | — | 14 | 14 | 14 | 0 | 27 |
+| Redes | Wi-Fi Mesh Halo | Wi-Fi 4 Mesh | 1 | 1 | 1 | 0 | 1 |
 | Redes | Wi-Fi Mesh Halo | Wi-Fi 5 Mesh | 2 | 4 | 4 | 0 | 8 |
 | Redes | Wi-Fi Mesh Halo | Wi-Fi 6 Mesh | 4 | 8 | 8 | 0 | 14 |
-| Redes | Wi-Fi Mesh Halo | Wi-Fi 7 Mesh | 2 | 4 | 1 | 3 | 2 |
+| Redes | Wi-Fi Mesh Halo | Wi-Fi 7 Mesh | 2 | 4 | 3 | 1 | 4 |
 | Redes | Wi-Fi Mesh Halo | — | 1 | 2 | 2 | 0 | 2 |
-| Redes | Wi-Fi Portátil | — | 11 | 11 | 9 | 2 | 17 |
-| Smart Home | Cámara de Vigilancia | — | 80 | 85 | 77 | 8 | 168 |
-| Smart Home | Cámaras Inteligentes | — | 3 | 3 | 2 | 1 | 3 |
-| Smart Home | Enchufe Inteligente | — | 8 | 13 | 12 | 1 | 39 |
+| Redes | Wi-Fi Portátil | — | 11 | 11 | 11 | 0 | 19 |
+| Smart Home | Cámara de Vigilancia | — | 80 | 85 | 84 | 1 | 176 |
+| Smart Home | Cámaras Inteligentes | — | 3 | 3 | 3 | 0 | 5 |
+| Smart Home | Enchufe Inteligente | — | 8 | 13 | 13 | 0 | 40 |
 | Smart Home | Hub Inteligente | — | 4 | 4 | 4 | 0 | 15 |
-| Smart Home | Iluminación Inteligente | — | 17 | 25 | 21 | 4 | 51 |
+| Smart Home | Iluminación Inteligente | — | 17 | 25 | 24 | 1 | 54 |
 | Smart Home | Interruptores y Botones | — | 6 | 6 | 6 | 0 | 20 |
 | Smart Home | Robot Aspirador | Accesorios Robot Aspirador | 17 | 17 | 11 | 6 | 16 |
-| Smart Home | Robot Aspirador | Robots de Limpieza | 8 | 12 | 10 | 2 | 27 |
+| Smart Home | Robot Aspirador | Robots de Limpieza | 8 | 12 | 11 | 1 | 28 |
 | Smart Home | Sensores Inteligentes | — | 6 | 6 | 6 | 0 | 26 |
 | Smart Home | Timbres con Video | — | 4 | 4 | 4 | 0 | 9 |
 
@@ -103,71 +103,13 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 
 ## Productos sin enlaces de Dónde comprar
 
-- UA430C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/
-- UA520C (no_links): https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua520c/
-- Archer T2E (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/archer-t2e/
-- MW150US (no_links): https://www.mercusys.com/es/product/adapter/mw150us/v2/
-- MW300UM (no_links): https://www.mercusys.com/es/product/adapter/mw300um/v1/
-- TG-3468 (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/
-- TL-WN781ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn781nd/
-- TL-WN881ND (no_links): https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn881nd/
-- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/
-- UB5A (no_links): https://www.tp-link.com/es/home-networking/adapter/ub5a/v3/
-- UB6A (no_links): https://www.tp-link.com/es/home-networking/bluetooth-adapter/ub6a/
-- MP510 KIT (no_links): https://www.mercusys.com/es/product/powerline-adapter/mp510-kit/v1/
 - Deco BE22 · Paquete de 2 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be22/v1%20(2-pack)/
-- Deco BE25 · Paquete de 1 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be25/(eu)%20v1%20(1-pack)/
-- Deco BE68 · Paquete de 2 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(2-pack)/
-- Deco BE68 · Paquete de 3 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(3-pack)/
-- Deco X10-5G (no_links): https://www.tp-link.com/es/home-networking/deco/deco-x10-5g/
-- Deco X1500 · Paquete de 1 (no_links): https://www.tp-link.com/es/home-networking/deco/deco-x1500/v1%20(1-pack)/
-- RE405BE (no_links): https://www.tp-link.com/es/home-networking/range-extender/re405be/
 - RE705X-Outdoor (no_links): https://www.tp-link.com/es/home-networking/range-extender/re705x-outdoor/
-- ME50G (no_links): https://www.mercusys.com/es/product/range-extender/me50g/v1/
-- Archer BE220 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be220/
-- Archer BE450 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be450/
-- Archer BE700 (no_links): https://www.tp-link.com/es/home-networking/wifi-router/archer-be700/
-- MR27BE (no_links): https://www.mercusys.com/es/product/wifi-router/mr27be/v2/
 - Archer MR402-Outdoor (no_links): https://www.tp-link.com/es/home-networking/5g-4g-router/archer-mr402-outdoor/
-- TL-MR110-Outdoor (no_links): https://www.tp-link.com/es/home-networking/5g-4g-router/tl-mr110-outdoor/
-- MS108 (no_links): https://www.mercusys.com/es/product/switch/ms108/v1/
-- MS110P (no_links): https://www.mercusys.com/es/product/switch/ms110p/v1/
-- TL-SF1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/
-- TL-SF1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/v14/
-- TL-SF1008D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/
-- TL-SF1008D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/v1/
-- TL-SG1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/
-- TL-SG1005D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/v8/
-- TL-SG1008D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/
-- TL-SG1008D (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/v10/
-- TL-SG105 (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/
-- TL-SG105 (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/v6/
-- TL-SG108 (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/
-- TL-SG108 (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/v6/
-- TL-SG605E (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg605e/
-- TL-SG608E (no_links): https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/
-- Halo H3600BE · 2-pack (no_links): https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/2-pack/
-- Halo H3600BE · 3-pack (no_links): https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/3-pack/
 - Halo H47BE · 3-pack (no_links): https://www.mercusys.com/es/product/mesh/halo-h47be/v2/3-pack/
-- Halo S3 · 2-pack (no_links): https://www.mercusys.com/es/product/mesh/halo-s3/v1/2-pack/
-- M7400 (no_links): https://www.tp-link.com/es/home-networking/mifi/m7400/
-- MT115 (no_links): https://www.mercusys.com/es/product/mobile-wifi/mt115/v1/
-- Tapo C245D (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c245d/
-- Tapo C250 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c250/
-- Tapo C410 · Paquete de 4 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c410/v2%20(4-pack)/
-- Tapo C465 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c465/
 - Tapo C510W (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/
-- TC43 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc43/
-- TC82 (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc82/
-- TC90G KIT (no_links): https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/
-- MC510 (no_links): https://www.mercusys.com/es/product/smart-camera/mc510/v1/
-- Tapo P100MA (no_links): https://www.tp-link.com/es/home-networking/smart-plug/tapo-p100ma/
-- Tapo L430C · Paquete de 4 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1%20(4-pack)/
-- Tapo L430P (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430p/
-- Tapo L530EA (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l530ea/
 - Tapo L901-6 (no_links): https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l901-6/
 - Tapo RV30 Max Plus Gen 2 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv30-max-plus-gen-2/
-- Tapo RV50 Omni (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv50-omni/
 - Tapo RVA106 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva106/
 - Tapo RVA410 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva410/
 - Tapo RVA411 (no_links): https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva411/

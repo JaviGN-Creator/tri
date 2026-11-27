@@ -139,7 +139,8 @@ class RetailerListing(Base):
     retailer_product_id: Mapped[Optional[str]] = mapped_column(String(120))
     asin: Mapped[Optional[str]] = mapped_column(String(10))
     link_type: Mapped[str] = mapped_column(String(32))        # product | search | category | homepage | other
-    found_on: Mapped[str] = mapped_column(String(32))         # detail | listing | both
+    found_on: Mapped[str] = mapped_column(String(32))         # detail | listing | both | manual | search
+    source_note: Mapped[Optional[str]] = mapped_column(Text)  # evidence for manual/search links (query, title)
     icon_url: Mapped[Optional[str]] = mapped_column(Text)
     verification_status: Mapped[str] = mapped_column(String(32), default="not_checked")
     http_status: Mapped[Optional[int]] = mapped_column(Integer)

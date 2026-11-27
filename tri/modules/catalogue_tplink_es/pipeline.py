@@ -10,7 +10,7 @@ import re
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Optional
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from sqlalchemy import select
 
@@ -66,6 +66,20 @@ class ProductRec:
     detail_model: Optional[str] = None
     detail_image: Optional[str] = None
     eol_hint: Optional[str] = None
+
+
+# Links added by hand or found by web search are not on the official site: a scrape never removes them.
+NOT_FROM_SITE = ("manual", "search")
+
+_VERSION_SEGMENT = re.compile(r"/v\d+[^/]*/?$", re.I)
+
+
+def product_key(url: str) -> str:
+    """Product identity = official URL path without a trailing hardware-version segment, so that
+    /tl-sg105/ and /tl-sg105/v6/ (both linked from listings) are the same product."""
+    path = unquote(urlsplit(url).path).lower()
+    path = _VERSION_SEGMENT.sub("/", path)
+    return path if path.endswith("/") else path + "/"
 
 
 def pack_size(label: Optional[str]) -> Optional[int]:
@@ -191,13 +205,15 @@ class CataloguePipeline:
         if not lp.url or not lp.model:
             self.error("listing", f"Product card without URL or model: {lp.raw_text[:120]}", n.url)
             return
-        key = urlsplit(lp.url).path.lower()
+        key = product_key(lp.url)
         if self.only and lp.model.lower() not in self.only:
             return
         p = self.products.get(key)
         if p is None:
             p = ProductRec(key=key, model=lp.model, title=lp.title, url=lp.url, image_url=lp.image_url, tags=lp.tags)
             self.products[key] = p
+        elif len(urlsplit(lp.url).path) < len(urlsplit(p.url).path):
+            p.url = lp.url   # prefer the base product URL over a /vN/ one
         m = Membership(n.section, n.category, n.subcategory, n.url, n.is_filter)
         if m not in p.memberships:
             p.memberships.append(m)
@@ -483,7 +499,7 @@ class CataloguePipeline:
         # Links that disappeared: only trust this when the detail page was read successfully.
         if complete:
             for url, l in existing.items():
-                if url not in merged and l.active and l.found_on != "manual":   # manual links are not on the site
+                if url not in merged and l.active and l.found_on not in NOT_FROM_SITE:
                     l.active = False
                     self.db.add(UrlHistory(listing_id=l.id, run_id=self.run.id, event="removed", old_value=url))
                     st["removed_listings"] += 1

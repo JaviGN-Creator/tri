@@ -1,8 +1,8 @@
 # Informe de extracción y validación · TP-Link España
 
-- Ejecución del catálogo: #7, estado **completed**, inicio 2026-11-27 19:59 UTC, fin 2026-11-27 20:00 UTC
-- Verificación de enlaces: #6, 2026-11-27 15:53 UTC
-- Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
+- Ejecución del catálogo: #9, estado **completed**, inicio 2026-11-27 20:18 UTC, fin 2026-11-27 20:19 UTC
+- Verificación de enlaces: #11, 2026-11-27 20:25 UTC
+- Estadísticas de la ejecución: `{"products": 371, "variants": 422, "listings": 831, "new_listings": 1, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 30, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
 
 ## Método
 
@@ -16,17 +16,47 @@
 
 | Sección | Productos | Variantes | Enlaces | Productos sin enlaces |
 |---|---|---|---|---|
-| Redes | 297 | 334 | 578 | 43 |
-| Smart Home | 153 | 175 | 374 | 19 |
+| Redes | 267 | 305 | 603 | 2 |
+| Smart Home | 153 | 175 | 389 | 8 |
 
-Tipos de enlace: product: 923, search: 26, other: 3
+Tipos de enlace: product: 967, search: 25
 
-Estado de verificación de enlaces: No verificable (bloqueo tienda): 817, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
+Estado de verificación de enlaces: No verificable (bloqueo tienda): 858, Verificado: 121, No verificable (robots.txt): 12, Roto (404): 1
 
-Incidencias registradas: 0 errores, 88 avisos, 91 notas.
+Incidencias registradas: 0 errores, 40 avisos, 84 notas.
 
 ## Productos excluidos de las exportaciones
 
+- TL-WR1512X (not_listed) https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1512x/v1/
+- TL-WR1502X (not_listed) https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1502x/v1/
+- TL-WR802N (not_listed) https://www.tp-link.com/es/home-networking/wifi-router/tl-wr802n/v4/
+- TL-SG1005D (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/v8/
+- TL-SF1005D (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/v14/
+- TL-SG105 (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/v6/
+- TL-SG1008D (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/v10/
+- TL-SF1008D (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/v1/
+- TL-SG108 (not_listed) https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/v6/
+- Archer T3U (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-t3u/v1/
+- Archer T2U (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-t2u/v3/
+- TL-WN823N (not_listed) https://www.tp-link.com/es/home-networking/adapter/tl-wn823n/v4/
+- TL-WN821N (not_listed) https://www.tp-link.com/es/home-networking/adapter/tl-wn821n/v1/
+- Archer TX20U Nano (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-tx20u-nano/v1/
+- Archer TX1U Nano (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-tx1u-nano/v1/
+- Archer T2UB Nano (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-t2ub-nano/v1/
+- Archer T2U Nano (not_listed) https://www.tp-link.com/es/home-networking/adapter/archer-t2u-nano/v1/
+- TL-WN725N (not_listed) https://www.tp-link.com/es/home-networking/adapter/tl-wn725n/v1/
+- UB500 (not_listed) https://www.tp-link.com/es/home-networking/adapter/ub500/v2/
+- UB4A (not_listed) https://www.tp-link.com/es/home-networking/adapter/ub4a/v1/
+- UB5A (not_listed) https://www.tp-link.com/es/home-networking/adapter/ub5a/v3/
+- UB500 (not_listed) https://www.tp-link.com/es/home-networking/adapter/ub500/v3/
+- Archer TBE552E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tbe552e/v1/
+- Archer TBE400E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tbe400e/v1/
+- Archer TXE75E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-txe75e/v2/
+- Archer TXE72E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-txe72e/v1/
+- Archer TX55E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx55e/v4/
+- Archer TX50E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx50e/v3/
+- Archer TX3000E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx3000e/v3/
+- Archer TX20E (not_listed) https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx20e/v1/
 - KE100 KIT (out_of_scope) https://www.tp-link.com/es/home-networking/smart-thermostat/ke100-kit/
 - KE100 (out_of_scope) https://www.tp-link.com/es/home-networking/smart-thermostat/ke100/
 
@@ -47,6 +77,14 @@ Equivalencias facilitadas por negocio (`config/model_equivalences.csv`). En el E
 | TC92 KIT | Tapo C660 KIT | 2 |
 
 Posibles modelos retail sin equivalencia (pendientes de confirmar): TC40GW, TC43, TC46, TC60, TC65, TC82, TC90G KIT, TL13E, TL61-5
+
+## Enlaces encontrados por búsqueda web
+
+Para variantes sin ningún enlace en la web oficial se buscaron fichas en Amazon, MediaMarkt, PcComponentes y El Corte Inglés (`config/search_found_links.csv`, con la consulta y el título del resultado como evidencia). Solo se aceptan fichas de producto devueltas por el buscador cuyo título o URL nombra el modelo y el pack exactos; nunca se construyen URLs. Se guardan con fuente *Búsqueda web (no oficial)* y no son enlaces de *Dónde comprar*.
+
+- Enlaces añadidos: 83 en 49 modelos.
+- Estado: No verificable (bloqueo tienda): 81, Verificado: 2
+- Las tiendas bloquean casi todas las visitas automáticas, así que la mayoría quedan como *no verificables*: el enlace procede del buscador, pero no se ha podido abrir para confirmarlo.
 
 ## Validación con productos de prueba
 

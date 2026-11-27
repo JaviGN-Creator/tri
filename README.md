@@ -36,6 +36,10 @@ python -m tri.cli scrape-catalogue            # --resume para continuar una ejec
 python -m tri.cli scrape-mercusys             # catálogo de mercusys.com/es (unos 3 min)
 # Comprobar a dónde lleva cada enlace de tienda
 python -m tri.cli verify-links                # --retailer Amazon, --limit 50, --recheck
+# Enlaces que faltan: plantilla Excel para rellenar a mano e importación (fuente "manual")
+python -m tri.cli links-template && python -m tri.cli import-links fichero.xlsx
+# Enlaces encontrados por búsqueda web (config/search_found_links.csv, fuente "search", no oficiales)
+python -m tri.cli import-search-links
 # Generar Excel, JSON, CSV e informes en exports/
 python -m tri.cli export
 # Todo seguido (lo que usa la tarea programada)
