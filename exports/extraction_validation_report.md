@@ -1,6 +1,6 @@
 # Informe de extracción y validación · TP-Link España
 
-- Ejecución del catálogo: #4, estado **completed**, inicio 2026-11-27 15:32 UTC, fin 2026-11-27 15:33 UTC
+- Ejecución del catálogo: #7, estado **completed**, inicio 2026-11-27 19:59 UTC, fin 2026-11-27 20:00 UTC
 - Verificación de enlaces: #6, 2026-11-27 15:53 UTC
 - Estadísticas de la ejecución: `{"products": 401, "variants": 451, "listings": 874, "new_listings": 0, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
 
@@ -17,13 +17,18 @@
 | Sección | Productos | Variantes | Enlaces | Productos sin enlaces |
 |---|---|---|---|---|
 | Redes | 297 | 334 | 578 | 43 |
-| Smart Home | 155 | 177 | 376 | 19 |
+| Smart Home | 153 | 175 | 374 | 19 |
 
-Tipos de enlace: product: 928, search: 26
+Tipos de enlace: product: 923, search: 26, other: 3
 
-Estado de verificación de enlaces: No verificable (bloqueo tienda): 819, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
+Estado de verificación de enlaces: No verificable (bloqueo tienda): 817, Verificado: 120, No verificable (robots.txt): 14, Roto (404): 1
 
 Incidencias registradas: 0 errores, 88 avisos, 91 notas.
+
+## Productos excluidos de las exportaciones
+
+- KE100 KIT (out_of_scope) https://www.tp-link.com/es/home-networking/smart-thermostat/ke100-kit/
+- KE100 (out_of_scope) https://www.tp-link.com/es/home-networking/smart-thermostat/ke100/
 
 ## Modelos retail equivalentes
 

@@ -49,6 +49,10 @@ class Settings:
 
 settings = Settings()
 
+# Brands in TRI's scope. Products of other brands found on official sites (e.g. Kasa) are kept in the
+# database with status "out_of_scope" and excluded from exports.
+IN_SCOPE_BRANDS = tuple(b.strip() for b in os.environ.get("TRI_BRANDS", "TP-Link,Tapo,Mercusys").split(","))
+
 
 @dataclass(frozen=True)
 class TPLinkESConfig:

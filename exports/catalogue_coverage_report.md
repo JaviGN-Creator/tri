@@ -43,7 +43,6 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 | Smart Home | Robot Aspirador | Accesorios Robot Aspirador | 17 | 17 | 11 | 6 | 16 |
 | Smart Home | Robot Aspirador | Robots de Limpieza | 8 | 12 | 10 | 2 | 27 |
 | Smart Home | Sensores Inteligentes | — | 6 | 6 | 6 | 0 | 26 |
-| Smart Home | Termostato Inteligente | — | 2 | 2 | 2 | 0 | 2 |
 | Smart Home | Timbres con Video | — | 4 | 4 | 4 | 0 | 9 |
 
 ## Páginas del menú procesadas

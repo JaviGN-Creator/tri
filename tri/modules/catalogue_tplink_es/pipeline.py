@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 from sqlalchemy import select
 
-from tri.config import tplink_es
+from tri.config import IN_SCOPE_BRANDS, tplink_es
 from tri.core.http import PoliteClient
 from tri.core.retailers import (classify_link, clean_url, extract_asin, extract_retailer_product_id,
                                 identify_retailer)
@@ -393,7 +393,7 @@ class CataloguePipeline:
             prod.model, prod.name, prod.official_url = p.model, p.detail_title or p.title, p.url
             prod.image_url = p.image_url or p.detail_image
             prod.site_tags = p.tags or None
-            prod.status = "eol" if p.eol_hint else "active"
+            prod.status = "eol" if p.eol_hint else ("active" if brand_name in IN_SCOPE_BRANDS else "out_of_scope")
             prod.last_seen = prod.extracted_at = now
             if p.eol_hint:
                 stats["eol_flagged"] += 1
