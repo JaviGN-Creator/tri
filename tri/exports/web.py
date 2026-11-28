@@ -1,0 +1,58 @@
+"""Snapshot of the web views as JSON for the TRI web platform running without Supabase (local mode).
+
+Writes ``web/data/catalogue.json`` with exactly the rows the live Supabase views return, so the web app
+uses one code path for both sources.
+"""
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from sqlalchemy import text
+
+from tri.config import ROOT
+from tri.db.session import get_engine, init_db
+
+WEB_DATA = ROOT / "web" / "data" / "catalogue.json"
+
+
+def _jsonable(value):
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    return value
+
+
+def _rows(conn, view: str) -> list[dict]:
+    res = conn.execute(text(f"SELECT * FROM {view}"))
+    cols = list(res.keys())
+    out = []
+    for r in res:
+        row = {c: _jsonable(v) for c, v in zip(cols, r)}
+        if isinstance(row.get("site_tags"), str):      # JSON column read back as text on SQLite
+            try:
+                row["site_tags"] = json.loads(row["site_tags"])
+            except ValueError:
+                pass
+        for flag in ("is_official_store",):
+            if flag in row and row[flag] is not None:
+                row[flag] = bool(row[flag])
+        out.append(row)
+    return out
+
+
+def export_web(path: Path | None = None) -> dict:
+    init_db()
+    eng = get_engine()
+    with eng.connect() as conn:
+        payload = {
+            "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "variants": _rows(conn, "web_variants"),
+            "listings": _rows(conn, "web_listings"),
+            "runs": _rows(conn, "web_runs"),
+        }
+    out = Path(path or WEB_DATA)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {"web_snapshot": str(out), "variants": len(payload["variants"]), "listings": len(payload["listings"])}
+

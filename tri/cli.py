@@ -8,6 +8,7 @@
     python -m tri.cli import-links <file.xlsx>
     python -m tri.cli import-search-links [file.csv]   # links found by web search (source: search)
     python -m tri.cli export
+    python -m tri.cli export-web       # data snapshot for the web platform (web/data/catalogue.json)
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
 """
 from __future__ import annotations
@@ -46,6 +47,7 @@ def main(argv=None) -> int:
     v.add_argument("--retailer")
     v.add_argument("--recheck", action="store_true", help="Also re-check links verified before")
     sub.add_parser("export")
+    sub.add_parser("export-web", help="Data snapshot for the web platform (local mode)")
     t = sub.add_parser("links-template", help="Excel template to fill in missing WTB links")
     t.add_argument("--out", default="exports/TRI_plantilla_enlaces_faltantes.xlsx")
     im = sub.add_parser("import-links", help="Import a filled links template (source: manual)")
@@ -98,6 +100,9 @@ def main(argv=None) -> int:
     elif a.cmd == "export":
         from tri.exports.build import export_all
         print(json.dumps(export_all(), indent=2, ensure_ascii=False))
+    elif a.cmd == "export-web":
+        from tri.exports.web import export_web
+        print(json.dumps(export_web(), indent=2, ensure_ascii=False))
     return 0
 
 

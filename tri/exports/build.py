@@ -360,6 +360,8 @@ def export_all(out_dir: Path | None = None) -> dict:
         w.writerows(err_rows)
     from tri.exports.reports import write_reports
     reports = write_reports(data, stats_sec, err_rows, out)
-    return {"xlsx": str(xlsx), "rows_redes": n_redes, "rows_smart_home": n_sh,
+    from tri.exports.web import export_web
+    web = export_web()
+    return {"web": web, "xlsx": str(xlsx), "rows_redes": n_redes, "rows_smart_home": n_sh,
             "variants": len(data["variants"]), "product_master_rows": n_pm, "listings": len(data["listings"]),
             "error_rows": len(err_rows), "reports": reports}

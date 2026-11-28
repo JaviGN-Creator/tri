@@ -41,3 +41,10 @@ erDiagram
 - Un enlace que ya no aparece se marca `active=false` y se anota en `url_history`, **solo** si la ficha se leyó bien en esa ejecución (un fallo no se interpreta como ausencia).
 - Un producto que deja de aparecer en todos los listados pasa a `not_listed`.
 - Los productos `eol` / `not_listed` se mantienen en la base de datos y se excluyen de las exportaciones.
+
+## Vistas para la plataforma web
+
+`tri/db/views.py` define `web_variants`, `web_listings` y `web_runs`, que `init-db` crea en SQLite y en PostgreSQL
+(en PostgreSQL con `security_invoker`, para que se apliquen las políticas RLS de `supabase/web_access.sql`).
+Solo exponen productos `active` y enlaces activos, con el modelo canónico ya resuelto para los modelos retail (TC).
+La web lee estas vistas en vivo (Supabase) o su copia `web/data/catalogue.json` (`python -m tri.cli export-web`).

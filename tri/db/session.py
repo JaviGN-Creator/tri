@@ -48,6 +48,8 @@ def init_db(url: str | None = None):
     eng = get_engine(url)
     Base.metadata.create_all(eng)
     _migrate(eng)
+    from tri.db.views import create_views
+    create_views(eng)
     return eng
 
 

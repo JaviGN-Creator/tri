@@ -12,7 +12,8 @@ los principios del proyecto.
 | Catálogo oficial Mercusys ES + Dónde comprar | ✅ | `tri/modules/catalogue_mercusys_es/` |
 | Verificación de enlaces de tiendas | ✅ | `tri/modules/catalogue_tplink_es/verify.py` |
 | Exportaciones Excel / JSON / CSV e informes | ✅ | `tri/exports/` |
-| Precios, stock, promociones, contenido, dashboards… | pendiente | — |
+| Plataforma web (Product Master, Dónde comprar; login con Supabase) | ✅ | `web/` · [guía](web/README.md) |
+| Precios, stock, promociones, contenido, analytics, alertas | pendiente (huecos en la web) | — |
 
 Componentes reutilizables para los siguientes módulos: `tri/core/http.py` (cliente HTTP con ritmo humano,
 robots.txt, reintentos y caché) y `tri/core/retailers.py` (identificación de tiendas, ASIN, IDs y tipo de enlace).
@@ -52,7 +53,16 @@ Comprobación visual opcional del popup *Dónde Comprar* en un navegador real (N
 node tools/ui_popup_check.js data/ui_check.json "https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c260/"
 ```
 
-Tests: `python -m pytest -q`
+Tests: `python -m pytest -q` y `node --test web/tests/*.test.mjs`
+
+## Plataforma web
+
+```bash
+python -m tri.cli export-web && cd web && python -m http.server 8000   # http://localhost:8000
+```
+
+Sin configuración funciona con la copia local de datos y sin login. Con Supabase, login por email y contraseña
+y datos en vivo: ver [web/README.md](web/README.md).
 
 ## Salidas (`exports/`)
 
