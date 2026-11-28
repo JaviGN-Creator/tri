@@ -50,7 +50,11 @@ export function productTitle(p) {
 }
 
 export function thumb(url, alt = "") {
-  return url ? h("img", { class: "thumb", src: url, alt, loading: "lazy", referrerpolicy: "no-referrer" }) : h("div", { class: "thumb empty" });
+  if (!url) return h("div", { class: "thumb empty" });
+  return h("img", {
+    class: "thumb", src: url, alt, loading: "lazy", referrerpolicy: "no-referrer",
+    onerror: (e) => e.target.replaceWith(h("div", { class: "thumb empty", title: "Imagen no disponible" })),
+  });
 }
 
 export function verificationBadge(status) {
