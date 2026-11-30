@@ -6,8 +6,10 @@ import { parseHash, buildHash, setParams } from "./core/router.js";
 import { closeDrawer } from "./core/ui.js";
 import { initAuth, showLogin, showSetPassword, signOut } from "./auth.js";
 import { loadCatalogue } from "./data/source.js";
-import { modules, moduleById, DEFAULT_MODULE } from "./modules/registry.js";
-import { PILLARS, summaryScores } from "./data/scoring.js";
+import { modules, moduleById, DEFAULT_MODULE, RAIL } from "./modules/registry.js";
+import { PILLARS, productScore } from "./data/scoring.js";
+import { filterProducts } from "./data/model.js";
+import { icon } from "./core/icons.js";
 
 const root = document.getElementById("app");
 
@@ -23,68 +25,81 @@ function fatal(err) {
     h("button", { class: "btn", onclick: () => location.reload() }, "Reintentar")));
 }
 
-function miniStat(label, value, hint, cls = "") {
-  return h("div", { class: `mini ${cls}` }, h("div", { class: "mini-label" }, label),
-    h("div", { class: "mini-value" }, value), hint && h("div", { class: "mini-hint" }, hint));
-}
+const LOGO = () => h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 });
+const fmtScore = (v) => (v === null || v === undefined ? "—" : Math.round(v));
 
-/** Small summary dashboard at the top of the left panel (whole catalogue, all retailers). */
-function sidebarSummary(cat) {
-  const s = summaryScores(cat.products, cat.retailers);
-  const variants = cat.products.flatMap((p) => p.variants);
-  const without = variants.filter((v) => !v.listings.length).length;
-  const fmt = (v) => (v === null ? "—" : Math.round(v));
-  return h("section", { class: "summary", "aria-label": "Resumen" },
-    h("div", { class: "summary-score" },
-      h("div", { class: "mini-label" }, "Overall Score"),
-      h("div", { class: "summary-value" }, fmt(s.overall), h("span", { class: "summary-of" }, "/100")),
-      h("div", { class: "mini-hint" }, `basado en ${s.basis} de ${PILLARS.length} pilares`)),
-    h("div", { class: "mini-grid" },
-      PILLARS.map((p) => miniStat(p.short, fmt(s[p.id]), p.status === "live" ? null : "pendiente", p.status)),
-      miniStat("Productos", num(cat.products.length)),
-      miniStat("Sin enlaces", num(without), "variantes", without ? "alert" : "")));
+/** Narrow left rail: one icon per section, name on hover. */
+function rail(auth, cat) {
+  return h("nav", { class: "rail", "aria-label": "Secciones" },
+    h("a", { class: "rail-logo", href: "#/", title: "TRI · TP-Link Retail Intelligence" },
+      h("img", { src: "img/tplink-symbol.png", alt: "TRI", width: 28, height: 28 })),
+    h("div", { class: "rail-items" }, RAIL.map((r) => h("a", {
+      href: buildHash(r.id), class: `rail-btn ${r.planned ? "planned" : ""}`, dataset: { id: r.id },
+      "aria-label": r.title + (r.planned ? " (próximamente)" : ""),
+    }, icon(r.icon), h("span", { class: "rail-tip" }, r.title, r.planned ? " · próximamente" : "")))),
+    h("div", { class: "rail-foot" },
+      h("span", { class: `rail-dot ${cat.mode}`, title: cat.mode === "supabase" ? "Datos en vivo" : "Copia local de datos" }),
+      auth.mode === "supabase" && h("button", { class: "rail-btn", "aria-label": "Cerrar sesión", onclick: () => signOut(auth) },
+        icon("logout"), h("span", { class: "rail-tip" }, `Cerrar sesión${auth.user ? " · " + auth.user.email : ""}`))));
 }
 
 function shell(auth, cat) {
   const main = h("main", { class: "content", id: "content", tabindex: -1 });
-  const nav = h("nav", { class: "nav", "aria-label": "Menú" },
-    h("div", { class: "nav-group" }, "Ver por"),
-    modules.filter((m) => m.group === "main").map(navLink),
-    h("div", { class: "nav-group" }, "Datos"),
-    modules.filter((m) => m.group !== "main").map(navLink));
-  const sourceLabel = cat.mode === "supabase" ? "Datos en vivo" : "Copia local";
-  const sidebar = h("aside", { class: "sidebar" },
-    h("a", { class: "brand-mark", href: "#/" }, h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 }), h("span", { class: "brand-sub" }, "Retail Intelligence")),
-    sidebarSummary(cat),
-    nav,
-    h("div", { class: "sidebar-foot" },
-      h("div", { class: `source ${cat.mode}` }, sourceLabel),
-      h("div", { class: "muted small" }, "Última extracción: ", cat.lastRun ? dateTime(cat.lastRun.finished) : "—"),
-      auth.user && h("div", { class: "user small" }, auth.user.email),
-      auth.mode === "supabase" && h("button", { class: "btn small", onclick: () => signOut(auth) }, "Cerrar sesión")));
-  const menuBtn = h("button", { class: "menu-btn", "aria-label": "Menú", onclick: () => document.body.classList.toggle("nav-open") }, "☰");
-  clear(root).append(h("div", { class: "layout" }, sidebar, h("div", { class: "main-col" },
-    h("div", { class: "topbar" }, menuBtn, h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 }), h("span", { class: "brand-sub" }, "TRI")), main)));
+  const top = h("header", { class: "appbar" },
+    h("a", { class: "brand-mark", href: "#/" }, LOGO(), h("span", { class: "brand-sub" }, "Retail Intelligence")),
+    h("div", { class: "appbar-meta muted small" },
+      h("span", { class: `source ${cat.mode}` }, cat.mode === "supabase" ? "Datos en vivo" : "Copia local"),
+      h("span", {}, "Última extracción: ", cat.lastRun ? dateTime(cat.lastRun.finished) : "—")));
+  clear(root).append(h("div", { class: "layout" }, rail(auth, cat), h("div", { class: "main-col" }, top, main)));
   return main;
 }
 
-function navLink(m) {
-  return h("a", { href: buildHash(m.id), class: `nav-link ${m.status}`, dataset: { id: m.id } },
-    h("span", { class: "icon", "aria-hidden": "true" }, m.icon), h("span", {}, m.title));
+/** Small summary on top of the scorecard: follows the current filters and retailer. */
+function summary(cat, params) {
+  const products = filterProducts(cat.products, { ...params, retailer: "" });
+  const retailers = params.retailer ? [params.retailer] : cat.retailers;
+  const per = products.map((p) => productScore(p, cat.retailers, params.retailer));
+  const avg = (k) => { const v = per.map((x) => x[k]).filter((x) => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const scores = Object.fromEntries([...PILLARS.map((p) => [p.id, avg(p.id)]), ["overall", avg("overall")]]);
+  const basis = per[0]?.basis ?? 0;
+  const without = products.flatMap((p) => p.variants).filter((v) => !v.listings.length).length;
+  const scope = [params.retailer || "Todas las tiendas", params.brand, params.category || params.section].filter(Boolean).join(" · ");
+  return h("section", { class: "summary", "aria-label": "Resumen" },
+    h("div", { class: "sum-main" },
+      h("div", { class: "sum-label" }, "Overall Score"),
+      h("div", { class: "sum-value" }, fmtScore(scores.overall), h("span", { class: "sum-of" }, "/100")),
+      h("div", { class: "sum-hint" }, `${scope} · ${basis} de ${PILLARS.length} pilares`)),
+    PILLARS.map((p) => h("div", { class: `sum-item ${p.status}`, title: p.how },
+      h("div", { class: "sum-label" }, p.label),
+      h("div", { class: "sum-num" }, fmtScore(scores[p.id])),
+      h("div", { class: "sum-hint" }, p.status === "live" ? "con datos" : "pendiente"))),
+    h("div", { class: "sum-item" }, h("div", { class: "sum-label" }, "Productos"), h("div", { class: "sum-num plain" }, num(products.length)),
+      h("div", { class: "sum-hint" }, `${num(retailers.length)} tiendas`)),
+    h("div", { class: "sum-item" }, h("div", { class: "sum-label" }, "Sin enlaces"), h("div", { class: `sum-num ${without ? "alert" : "plain"}` }, num(without)),
+      h("div", { class: "sum-hint" }, "variantes")));
+}
+
+function tabs(mod, params) {
+  const keep = { ...params, page: "", sort: "" };
+  return h("nav", { class: "tabs", "aria-label": "Ver por" },
+    modules.filter((m) => m.group === "scorecard").map((m) => h("a", {
+      href: buildHash(m.id, keep), class: `tab ${m.id === mod.id ? "on" : ""}`, "aria-current": m.id === mod.id ? "page" : null,
+    }, m.tab)));
 }
 
 function render(main, cat, focus) {
   closeDrawer();
-  document.body.classList.remove("nav-open");
   const { route, params } = parseHash();
   const mod = moduleById(route) || moduleById(DEFAULT_MODULE);
-  document.querySelectorAll(".nav-link").forEach((a) => a.classList.toggle("current", a.dataset.id === mod.id));
+  const railItem = RAIL.find((r) => r.match(mod));
+  document.querySelectorAll(".rail-btn[data-id]").forEach((a) => a.classList.toggle("current", a.dataset.id === railItem?.id));
   document.title = `${mod.title} · TRI`;
   const set = (patch, opts = {}) => {
     setParams({ page: "", ...patch });
     render(main, cat, opts.keepFocus);
   };
-  clear(main).append(...[mod.render({ cat, params, set })].flat(Infinity).filter(Boolean));
+  const head = mod.group === "scorecard" ? [summary(cat, params), tabs(mod, params)] : [];
+  clear(main).append(...[head, mod.render({ cat, params, set })].flat(Infinity).filter(Boolean));
   if (focus) {
     const el = main.querySelector(`[data-focus-key="${focus}"]`);
     if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }

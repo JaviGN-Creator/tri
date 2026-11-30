@@ -17,7 +17,7 @@ export function chip(text, cls = "", attrs = {}) {
 
 export function pageHeader(title, subtitle, ...actions) {
   return h("header", { class: "page-header" },
-    h("div", {}, h("h1", {}, title), subtitle && h("p", { class: "muted" }, subtitle)),
+    h("div", {}, title && h("h1", {}, title), subtitle && h("p", { class: "muted" }, subtitle)),
     h("div", { class: "actions" }, actions));
 }
 

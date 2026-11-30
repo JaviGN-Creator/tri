@@ -27,7 +27,7 @@ export default {
     const link = (r) => buildHash("products", { category: r.category, section: r.section, retailer: params.retailer, brand: params.brand, q: params.q });
 
     return [
-      pageHeader("Categorías", `${num(rows.length)} categorías · ${num(products.length)} productos` +
+      pageHeader(null, `${num(rows.length)} categorías · ${num(products.length)} productos` +
         (params.retailer ? ` · puntuación en ${params.retailer}` : ""),
         h("button", { class: "btn", onclick: () => downloadCsv("TRI_categorias.csv", [
           { label: "Sección", key: "section" }, { label: "Categoría", key: "category" }, { label: "Productos", key: "count" },

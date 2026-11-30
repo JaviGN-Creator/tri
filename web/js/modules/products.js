@@ -64,7 +64,7 @@ export default {
         pillarCells(s)))))) : emptyState("Ningún producto coincide con los filtros.");
 
     return [
-      pageHeader("Productos", `${num(products.length)} productos · ${num(variants)} variantes` +
+      pageHeader(null, `${num(products.length)} productos · ${num(variants)} variantes` +
         (params.retailer ? ` · puntuación en ${params.retailer}` : " · puntuación en todas las tiendas"),
         h("button", { class: "btn", onclick: () => downloadCsv("TRI_productos.csv", csvColumns(), rows) }, "Exportar CSV")),
       productFilters(cat, params, (patch, o) => set({ ...keep, ...patch }, o)),

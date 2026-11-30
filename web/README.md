@@ -43,7 +43,9 @@ web/
   js/core/                  DOM seguro (sin innerHTML), router por hash, formato es-ES, CSV
   js/data/scoring.js        puntuaciones: Presence & Discoverability, Price, Trust & Social Proof,
                             Content & Conversion y Overall Score (pesos y reglas en un solo sitio)
-  js/modules/registry.js    menú y rutas (Tiendas, Productos, Categorías; Enlaces de compra)
+  js/modules/registry.js    pestañas del scorecard y barra de iconos (RAIL)
+  js/core/icons.js          iconos de la barra (SVG propios)
+  js/modules/planned.js     Stock, Promociones, Analytics, Alertas (pendientes)
   js/modules/retailers.js   puntuación por tienda
   js/modules/products.js    puntuación por producto (con filtro de tienda, puntúa solo en esa tienda)
   js/modules/categories.js  puntuación por categoría
@@ -55,8 +57,10 @@ y añadirlo en `registry.js`. `ctx` trae el catálogo (`cat`), los filtros de la
 
 ## Puntuaciones
 
-El panel izquierdo muestra un resumen (Overall Score y los cuatro pilares) y el menú por tienda, producto y
-categoría. Cada vista tiene los filtros y las cinco columnas de puntuación (0-100).
+Arriba, un resumen pequeño (Overall Score, los cuatro pilares, productos y variantes sin enlace) que sigue los
+filtros; debajo, pestañas por tienda, producto y categoría, cada una con los filtros y las cinco columnas de
+puntuación (0-100). A la izquierda, una barra estrecha de iconos para las demás secciones (Enlaces de compra y,
+pendientes, Stock, Promociones, Analytics y Alertas).
 
 - **Presence & Discoverability** (con datos): por producto y tienda, ficha enlazada desde la web oficial = 100,
   ficha encontrada por búsqueda web o manual = 75, solo enlace genérico = 30, sin enlace = 0. La Tienda Oficial

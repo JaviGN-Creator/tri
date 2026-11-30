@@ -26,7 +26,7 @@ export default {
     const link = (r) => buildHash("products", { retailer: r.retailer, brand: params.brand, section: params.section, category: params.category, q: params.q });
 
     return [
-      pageHeader("Tiendas", `${num(rows.length)} tiendas · ${num(products.length)} productos en el filtro`,
+      pageHeader(null, `${num(rows.length)} tiendas · ${num(products.length)} productos en el filtro`,
         h("button", { class: "btn", onclick: () => downloadCsv("TRI_tiendas.csv", [
           { label: "Tienda", key: "retailer" }, { label: "Productos aplicables", key: "products" },
           { label: "Con algún enlace", key: "listed" }, { label: "Con ficha de producto", key: "direct" },
