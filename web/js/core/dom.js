@@ -32,9 +32,9 @@ export function clear(el) {
 /** Only http(s), relative and hash links are rendered; anything else becomes inert. */
 export function safeHref(url) {
   const s = String(url ?? "").trim();
-  if (s.startsWith("#") || s.startsWith("./") || s.startsWith("/")) return s;
+  if (s.startsWith("#")) return s;
   try {
-    const u = new URL(s);
+    const u = new URL(s, globalThis.location?.href);   // relative paths resolve against the app
     return u.protocol === "https:" || u.protocol === "http:" ? u.href : "#";
   } catch {
     return "#";

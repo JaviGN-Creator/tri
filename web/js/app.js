@@ -31,7 +31,7 @@ function shell(auth, cat) {
     modules.filter((m) => m.status !== "ready").map(navLink));
   const sourceLabel = cat.mode === "supabase" ? "Datos en vivo" : "Copia local";
   const sidebar = h("aside", { class: "sidebar" },
-    h("a", { class: "brand-mark", href: "#/" }, h("span", { class: "logo" }, "TRI"), h("span", {}, "Retail Intelligence")),
+    h("a", { class: "brand-mark", href: "#/" }, h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 }), h("span", { class: "brand-sub" }, "Retail Intelligence")),
     nav,
     h("div", { class: "sidebar-foot" },
       h("div", { class: `source ${cat.mode}` }, sourceLabel),
@@ -41,7 +41,7 @@ function shell(auth, cat) {
       auth.mode === "supabase" && h("button", { class: "btn small", onclick: () => signOut(auth) }, "Cerrar sesión")));
   const menuBtn = h("button", { class: "menu-btn", "aria-label": "Menú", onclick: () => document.body.classList.toggle("nav-open") }, "☰");
   clear(root).append(h("div", { class: "layout" }, sidebar, h("div", { class: "main-col" },
-    h("div", { class: "topbar" }, menuBtn, h("span", { class: "logo" }, "TRI")), main)));
+    h("div", { class: "topbar" }, menuBtn, h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 }), h("span", { class: "brand-sub" }, "TRI")), main)));
   return main;
 }
 

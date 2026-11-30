@@ -94,7 +94,7 @@ function list(ctx, listings) {
         h("td", { class: "url" }, extLink(l.original_url, l.clean_url || l.original_url),
           l.source_note && h("div", { class: "muted small" }, l.source_note)),
         h("td", {}, LINK_TYPE_ES[l.link_type] || l.link_type),
-        h("td", { class: "mono" }, l.asin || l.retailer_product_id || "—"),
+        h("td", { class: "mono" }, h("span", { class: "clip", title: l.asin || l.retailer_product_id || "" }, l.asin || l.retailer_product_id || "—")),
         h("td", {}, verificationBadge(l.verification_status)),
         h("td", { class: "nowrap" }, dateTime(l.last_checked))))))),
     pages > 1 && pager(page, pages, set),

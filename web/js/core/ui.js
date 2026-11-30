@@ -68,7 +68,7 @@ export function originBadge(origin) {
 }
 
 function listingTable(listings) {
-  return h("table", { class: "table compact" },
+  return h("div", { class: "table-scroll" }, h("table", { class: "table compact" },
     h("thead", {}, h("tr", {}, ["Tienda", "Enlace", "Tipo", "ID tienda", "Estado", "Revisado"].map((t) => h("th", {}, t)))),
     h("tbody", {}, listings.map((l) => h("tr", {},
       h("td", {}, h("strong", {}, l.retailer)),
@@ -76,9 +76,9 @@ function listingTable(listings) {
         l.final_url && l.final_url !== l.clean_url && h("div", { class: "muted small" }, "Destino: ", extLink(l.final_url, l.final_url)),
         l.source_note && h("div", { class: "muted small" }, l.source_note)),
       h("td", {}, LINK_TYPE_ES[l.link_type] || l.link_type, l.link_type !== "product" && chip("genérico", "warn")),
-      h("td", { class: "mono" }, l.asin || l.retailer_product_id || "—"),
+      h("td", { class: "mono" }, h("span", { class: "clip", title: l.asin || l.retailer_product_id || "" }, l.asin || l.retailer_product_id || "—")),
       h("td", {}, verificationBadge(l.verification_status)),
-      h("td", { class: "nowrap" }, dateTime(l.last_checked))))));
+      h("td", { class: "nowrap" }, dateTime(l.last_checked)))))));
 }
 
 /** Variant links split into official ones and, separately, unofficial ones (manual / web search). */

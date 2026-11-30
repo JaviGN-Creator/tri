@@ -33,7 +33,7 @@ export function signOut(auth) {
 function authCard(title, subtitle, form) {
   return h("main", { class: "auth" },
     h("div", { class: "auth-card" },
-      h("div", { class: "brand-mark" }, h("span", { class: "logo" }, "TRI"), h("span", {}, "TP-Link Retail Intelligence")),
+      h("div", { class: "brand-mark" }, h("img", { class: "brand-logo", src: "img/tplink-logo-dark.png", alt: "TP-Link", width: 640, height: 241 }), h("span", { class: "brand-sub" }, "Retail Intelligence")),
       h("h1", {}, title),
       subtitle && h("p", { class: "muted" }, subtitle),
       form));
