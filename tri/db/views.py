@@ -41,6 +41,26 @@ WEB_VIEWS: dict[str, str] = {
         JOIN products p ON p.id = v.product_id
         WHERE l.active = TRUE AND p.status = 'active'
     """,
+    # Latest state of each listing's retailer page: the last attempt (status, why there is no data) and the
+    # values of the last successful read, so one blocked visit does not erase the last known data.
+    "web_observations": """
+        SELECT l.id AS listing_id, a.status AS last_status, a.status_detail AS last_status_detail,
+               a.observed_at AS last_attempt_at, a.method,
+               d.observed_at AS data_observed_at, d.status AS data_status, d.page_url,
+               d.currency, d.price, d.regular_price, d.recommended_price, d.availability,
+               d.rating, d.review_count, d.title, d.image_count, d.description_chars, d.bullet_count,
+               d.has_specs, d.has_video, d.gtin
+        FROM retailer_listings l
+        JOIN product_variants v ON v.id = l.variant_id
+        JOIN products p ON p.id = v.product_id
+        JOIN (SELECT listing_id, MAX(id) AS id FROM listing_observations GROUP BY listing_id) la
+             ON la.listing_id = l.id
+        JOIN listing_observations a ON a.id = la.id
+        LEFT JOIN (SELECT listing_id, MAX(id) AS id FROM listing_observations
+                   WHERE status IN ('ok', 'partial') GROUP BY listing_id) ld ON ld.listing_id = l.id
+        LEFT JOIN listing_observations d ON d.id = ld.id
+        WHERE l.active = TRUE AND p.status = 'active'
+    """,
     "web_runs": """
         SELECT id AS run_id, module, status, started_at, finished_at
         FROM scraping_runs

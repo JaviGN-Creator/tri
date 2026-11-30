@@ -12,7 +12,7 @@ import {
 } from "../core/ui.js";
 
 const PAGE_SIZE = 100;
-const fmt = (v) => (v === null || v === undefined ? "pendiente" : Math.round(v));
+const fmt = (v) => (v === null || v === undefined ? "sin datos" : Math.round(v));
 
 function csvColumns() {
   return [

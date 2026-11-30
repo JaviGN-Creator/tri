@@ -72,7 +72,7 @@ function summary(cat, params) {
     PILLARS.map((p) => h("div", { class: `sum-item ${p.status}`, title: p.how },
       h("div", { class: "sum-label" }, p.label),
       h("div", { class: "sum-num" }, fmtScore(scores[p.id])),
-      h("div", { class: "sum-hint" }, p.status === "live" ? "con datos" : "pendiente"))),
+      h("div", { class: "sum-hint" }, p.status === "live" ? "con datos" : p.status === "partial" ? "datos parciales" : "pendiente"))),
     h("div", { class: "sum-item" }, h("div", { class: "sum-label" }, "Productos"), h("div", { class: "sum-num plain" }, num(products.length)),
       h("div", { class: "sum-hint" }, `${num(retailers.length)} tiendas`)),
     h("div", { class: "sum-item" }, h("div", { class: "sum-label" }, "Sin enlaces"), h("div", { class: `sum-num ${without ? "alert" : "plain"}` }, num(without)),

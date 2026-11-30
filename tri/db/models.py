@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import (JSON, Boolean, DateTime, ForeignKey, Integer, String, Text,
+from sqlalchemy import (JSON, Boolean, DateTime, Float, ForeignKey, Integer, Numeric, String, Text,
                         UniqueConstraint, Index)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -162,6 +162,46 @@ class UrlHistory(Base):
     old_value: Mapped[Optional[str]] = mapped_column(Text)
     new_value: Mapped[Optional[str]] = mapped_column(Text)
     changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ListingObservation(Base):
+    """What a retailer product page showed at one moment: price, availability, reviews and content signals.
+
+    Append-only history (one row per visit). A row is also written when the page could not be read
+    (blocked, robots.txt, no data source yet) so the scorecard can say *why* a pillar has no data; those
+    "no data" rows are only repeated when the reason changes. Values the page does not show stay NULL.
+    """
+    __tablename__ = "listing_observations"
+    __table_args__ = (Index("ix_observation_listing_time", "listing_id", "observed_at"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    listing_id: Mapped[int] = mapped_column(ForeignKey("retailer_listings.id"))
+    run_id: Mapped[Optional[int]] = mapped_column(ForeignKey("scraping_runs.id"))
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    # ok | partial | blocked | robots | not_found | error | no_source (retailer without an allowed source yet)
+    status: Mapped[str] = mapped_column(String(32))
+    status_detail: Mapped[Optional[str]] = mapped_column(Text)
+    method: Mapped[Optional[str]] = mapped_column(String(64))       # parser / source used, e.g. shopify_tapo
+    page_url: Mapped[Optional[str]] = mapped_column(Text)            # URL actually read
+    http_status: Mapped[Optional[int]] = mapped_column(Integer)
+    # Price
+    currency: Mapped[Optional[str]] = mapped_column(String(8))
+    price: Mapped[Optional[float]] = mapped_column(Numeric(10, 2))           # price a shopper pays now
+    regular_price: Mapped[Optional[float]] = mapped_column(Numeric(10, 2))   # struck-through price, if any
+    recommended_price: Mapped[Optional[float]] = mapped_column(Numeric(10, 2))  # PVPR shown on the page
+    availability: Mapped[Optional[str]] = mapped_column(String(32))  # in_stock | out_of_stock | preorder | unknown
+    # Trust & social proof
+    rating: Mapped[Optional[float]] = mapped_column(Float)            # 0-5
+    review_count: Mapped[Optional[int]] = mapped_column(Integer)
+    # Content & conversion
+    title: Mapped[Optional[str]] = mapped_column(Text)
+    image_count: Mapped[Optional[int]] = mapped_column(Integer)
+    description_chars: Mapped[Optional[int]] = mapped_column(Integer)
+    bullet_count: Mapped[Optional[int]] = mapped_column(Integer)
+    has_specs: Mapped[Optional[bool]] = mapped_column(Boolean)
+    has_video: Mapped[Optional[bool]] = mapped_column(Boolean)
+    gtin: Mapped[Optional[str]] = mapped_column(String(32))           # EAN shown by the retailer
+    extra: Mapped[Optional[dict]] = mapped_column(JSON)               # promo labels, raw values kept as evidence
+    listing = relationship("RetailerListing")
 
 
 class ScrapingRun(Base):

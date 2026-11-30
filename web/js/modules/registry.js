@@ -7,6 +7,7 @@ import retailers from "./retailers.js";
 import products from "./products.js";
 import categories from "./categories.js";
 import wtb from "./wtb.js";
+import coverage from "./coverage.js";
 import { plannedModules } from "./planned.js";
 
 export const modules = [
@@ -14,6 +15,7 @@ export const modules = [
   { ...products, group: "scorecard", tab: "Por producto" },
   { ...categories, group: "scorecard", tab: "Por categoría" },
   { ...wtb, group: "rail", icon: "links" },
+  { ...coverage, group: "rail", icon: "coverage" },
   ...plannedModules,
 ];
 

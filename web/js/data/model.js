@@ -34,10 +34,12 @@ function tagsOf(raw) {
   try { const v = JSON.parse(raw); return Array.isArray(v) ? v : []; } catch { return String(raw).split(",").map((s) => s.trim()).filter(Boolean); }
 }
 
-export function buildCatalogue({ variants = [], listings = [], runs = [], generated_at = null } = {}) {
+export function buildCatalogue({ variants = [], listings = [], runs = [], observations = [], generated_at = null } = {}) {
+  // Latest state of each retailer page (price, reviews, content), or null when never visited.
+  const obsByListing = new Map(observations.map((o) => [o.listing_id, o]));
   const listingsByVariant = new Map();
   for (const l of listings) {
-    const row = { ...l, origin: originOf(l.found_on) };
+    const row = { ...l, origin: originOf(l.found_on), obs: obsByListing.get(l.listing_id) || null };
     if (!listingsByVariant.has(l.variant_id)) listingsByVariant.set(l.variant_id, []);
     listingsByVariant.get(l.variant_id).push(row);
   }

@@ -15,6 +15,7 @@ erDiagram
     product_variants ||--o{ retailer_listings : variant_id
     retailers ||--o{ retailer_listings : retailer_id
     retailer_listings ||--o{ url_history : listing_id
+    retailer_listings ||--o{ listing_observations : listing_id
     scraping_runs ||--o{ url_history : run_id
     scraping_runs ||--o{ extraction_errors : run_id
     scraping_runs ||--o{ page_checkpoints : run_id
@@ -30,6 +31,7 @@ erDiagram
 | `product_variants` | Variante vendible: pack (*Paquete de 2*) y versión hardware, con su identificador oficial (`data-id`) y su URL. `wtb_status`: `has_links`, `no_links`, `failed`. | `(product_id, variant_key)` |
 | `retailers` | Tiendas, identificadas por dominio. `identified_by` indica si se reconoció por dominio, por icono o es desconocida. | `name`, `domain` |
 | `retailer_listings` | Cada enlace de *Dónde comprar*: URL original (con seguimiento), URL limpia, URL final, ID de producto de la tienda, ASIN, tipo de enlace (`product`, `search`, `category`, `homepage`, `other`), fuente `found_on` (`detail`, `listing`, `both` = web oficial; `manual` = plantilla Excel; `search` = encontrado por búsqueda web, no oficial), evidencia `source_note` (consulta y título del resultado), estado de verificación, fecha. `active=false` cuando desaparece de la web (los enlaces `manual` y `search` nunca se desactivan por un scrape). | `(variant_id, original_url)` |
+| `listing_observations` | Lo que mostraba la ficha de la tienda en cada visita: precio, precio tachado, PVPR, disponibilidad, valoración y nº de opiniones, título, nº de imágenes, longitud de la descripción, viñetas, especificaciones, vídeo, EAN. `status`: `ok`, `partial`, `blocked`, `robots`, `not_found`, `error`, `no_source` (tienda sin fuente permitida), `generic_link`; `status_detail` explica el motivo. Solo se añade (historial); las filas "sin datos" solo se repiten si cambia el motivo. Lo que la ficha no muestra queda en NULL. | — |
 | `url_history` | Altas, bajas, reapariciones, cambios de URL final y de estado. Nunca se borra historial. | — |
 | `scraping_runs` | Cada ejecución con parámetros, estado y estadísticas. | — |
 | `page_checkpoints` | Páginas procesadas por ejecución (reanudación con `--resume`). | `(run_id, url, stage)` |
@@ -44,7 +46,8 @@ erDiagram
 
 ## Vistas para la plataforma web
 
-`tri/db/views.py` define `web_variants`, `web_listings` y `web_runs`, que `init-db` crea en SQLite y en PostgreSQL
+`tri/db/views.py` define `web_variants`, `web_listings`, `web_observations` (estado del último intento de cada ficha
+de tienda y valores de la última lectura correcta) y `web_runs`, que `init-db` crea en SQLite y en PostgreSQL
 (en PostgreSQL con `security_invoker`, para que se apliquen las políticas RLS de `supabase/web_access.sql`).
 Solo exponen productos `active` y enlaces activos, con el modelo canónico ya resuelto para los modelos retail (TC).
 La web lee estas vistas en vivo (Supabase) o su copia `web/data/catalogue.json` (`python -m tri.cli export-web`).

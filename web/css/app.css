@@ -395,3 +395,9 @@ td.score.low .score-num { color: var(--warn); } td.score.low .score-bar > span {
 .strong-link { color: var(--text); font-weight: 600; }
 .breakdown { margin-bottom: 8px; background: var(--surface); border-radius: 12px; }
 .breakdown tr.total td { border-top: 1px solid var(--border); }
+
+/* Cobertura de datos */
+td.cov.high strong { color: var(--ok); }
+td.cov.mid strong { color: var(--warn); }
+td.cov.low strong { color: var(--bad); }
+td.chips .chip { margin: 0 4px 4px 0; white-space: nowrap; }

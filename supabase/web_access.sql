@@ -11,7 +11,7 @@ declare t text;
 begin
   foreach t in array array['brands','categories','products','model_equivalences','product_categories',
                            'product_variants','retailers','retailer_listings','url_history','scraping_runs',
-                           'page_checkpoints','extraction_errors']
+                           'page_checkpoints','extraction_errors','listing_observations']
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon', t);
@@ -26,5 +26,6 @@ end $$;
 alter view public.web_variants set (security_invoker = on);
 alter view public.web_listings set (security_invoker = on);
 alter view public.web_runs set (security_invoker = on);
-revoke all on public.web_variants, public.web_listings, public.web_runs from anon;
-grant select on public.web_variants, public.web_listings, public.web_runs to authenticated;
+alter view public.web_observations set (security_invoker = on);
+revoke all on public.web_variants, public.web_listings, public.web_runs, public.web_observations from anon;
+grant select on public.web_variants, public.web_listings, public.web_runs, public.web_observations to authenticated;

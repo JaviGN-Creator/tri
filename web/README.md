@@ -50,6 +50,8 @@ web/
   js/modules/products.js    puntuación por producto (con filtro de tienda, puntúa solo en esa tienda)
   js/modules/categories.js  puntuación por categoría
   js/modules/wtb.js         enlaces de compra (cobertura y lista)
+  js/data/coverage.js       qué fichas de tienda tienen datos por pilar y por qué faltan
+  js/modules/coverage.js    Cobertura de datos: tracking de lo que falta para el scorecard
 ```
 
 Añadir un módulo: crear `js/modules/<id>.js` que exporte `{ id, title, icon, status, description, render(ctx) }`
@@ -59,13 +61,21 @@ y añadirlo en `registry.js`. `ctx` trae el catálogo (`cat`), los filtros de la
 
 Arriba, un resumen pequeño (Overall Score, los cuatro pilares, productos y variantes sin enlace) que sigue los
 filtros; debajo, pestañas por tienda, producto y categoría, cada una con los filtros y las cinco columnas de
-puntuación (0-100). A la izquierda, una barra estrecha de iconos para las demás secciones (Enlaces de compra y,
-pendientes, Stock, Promociones, Analytics y Alertas).
+puntuación (0-100). A la izquierda, una barra estrecha de iconos para las demás secciones (Enlaces de compra,
+Cobertura de datos y, pendientes, Stock, Promociones, Analytics y Alertas).
 
 - **Presence & Discoverability** (con datos): por producto y tienda, ficha enlazada desde la web oficial = 100,
   ficha encontrada por búsqueda web o manual = 75, solo enlace genérico = 30, sin enlace = 0. La Tienda Oficial
   Tapo solo cuenta para productos Tapo. La posición en el buscador de cada tienda aún no se mide.
-- **Price**, **Trust & Social Proof** y **Content & Conversion**: pendientes hasta tener fuente (se muestran como «—»).
+- **Price**, **Trust & Social Proof** y **Content & Conversion** (datos parciales, reglas provisionales en
+  `scoring.js`): se calculan con la última lectura de cada ficha de tienda (`web_observations`). Solo hay datos
+  donde la tienda permite leer la ficha (hoy Tienda Oficial Tapo y Alcampo). Donde no, la celda queda «—» y el
+  tooltip dice por qué; la sección *Cobertura de datos* resume por tienda cuántas fichas tienen dato y el motivo
+  de cada hueco, con CSV de todas las fichas.
+  - Price: precio frente al PVPR (o precio de la tienda oficial, o el más bajo en otra tienda). ≤ referencia = 100;
+    −4 puntos por cada 1 % por encima.
+  - Trust: 60 % valoración (3★ = 0, 5★ = 100) + 40 % nº de opiniones (log, 100+ = 100). Sin opiniones = 0.
+  - Content: título con el modelo 15, imágenes 25, descripción 20, especificaciones 15, vídeo 10, en stock 15.
 - **Overall Score**: media ponderada (25 % cada pilar) de los pilares con datos; indica en cuántos se basa.
 
 ## Reglas de datos en la interfaz
