@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from datetime import date, datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 from sqlalchemy import text
@@ -20,6 +21,8 @@ WEB_DATA = ROOT / "web" / "data" / "catalogue.json"
 def _jsonable(value):
     if isinstance(value, (datetime, date)):
         return value.isoformat()
+    if isinstance(value, Decimal):
+        return float(value)
     return value
 
 
@@ -34,7 +37,7 @@ def _rows(conn, view: str) -> list[dict]:
                 row["site_tags"] = json.loads(row["site_tags"])
             except ValueError:
                 pass
-        for flag in ("is_official_store",):
+        for flag in ("is_official_store", "has_specs", "has_video"):
             if flag in row and row[flag] is not None:
                 row[flag] = bool(row[flag])
         out.append(row)
@@ -49,10 +52,12 @@ def export_web(path: Path | None = None) -> dict:
             "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "variants": _rows(conn, "web_variants"),
             "listings": _rows(conn, "web_listings"),
+            "observations": _rows(conn, "web_observations"),
             "runs": _rows(conn, "web_runs"),
         }
     out = Path(path or WEB_DATA)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return {"web_snapshot": str(out), "variants": len(payload["variants"]), "listings": len(payload["listings"])}
+    return {"web_snapshot": str(out), "variants": len(payload["variants"]), "listings": len(payload["listings"]),
+            "observations": len(payload["observations"])}
 

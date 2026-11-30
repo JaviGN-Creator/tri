@@ -3,6 +3,7 @@
 import { h, clear, extLink, select, debounce } from "./dom.js";
 import { num, dateTime, VERIFICATION_ES, LINK_TYPE_ES, ORIGIN_ES } from "./format.js";
 import { LINK_STATUS_ES } from "../data/model.js";
+import { OBS_STATUS, statusOf, reasonOf, hasData } from "../data/coverage.js";
 
 export function kpi(label, value, hint, tone = "") {
   return h("div", { class: `kpi ${tone}` },
@@ -69,7 +70,7 @@ export function originBadge(origin) {
 
 function listingTable(listings) {
   return h("div", { class: "table-scroll" }, h("table", { class: "table compact" },
-    h("thead", {}, h("tr", {}, ["Tienda", "Enlace", "Tipo", "ID tienda", "Estado", "Revisado"].map((t) => h("th", {}, t)))),
+    h("thead", {}, h("tr", {}, ["Tienda", "Enlace", "Tipo", "ID tienda", "Estado", "Ficha de la tienda", "Revisado"].map((t) => h("th", {}, t)))),
     h("tbody", {}, listings.map((l) => h("tr", {},
       h("td", {}, h("strong", {}, l.retailer)),
       h("td", { class: "url" }, extLink(l.original_url, l.clean_url || l.original_url),
@@ -78,7 +79,30 @@ function listingTable(listings) {
       h("td", {}, LINK_TYPE_ES[l.link_type] || l.link_type, l.link_type !== "product" && chip("genérico", "warn")),
       h("td", { class: "mono" }, h("span", { class: "clip", title: l.asin || l.retailer_product_id || "" }, l.asin || l.retailer_product_id || "—")),
       h("td", {}, verificationBadge(l.verification_status)),
+      h("td", {}, pageSummary(l)),
       h("td", { class: "nowrap" }, dateTime(l.last_checked)))))));
+}
+
+const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const AVAIL_ES = { in_stock: "En stock", out_of_stock: "Agotado", preorder: "Reserva", unknown: "Stock desconocido" };
+
+/** What the retailer page showed last time (price, stock, reviews), or why there is no data. */
+export function pageSummary(l) {
+  const o = l.obs;
+  if (!o || o.price == null && o.review_count == null && o.title == null) {
+    const st = OBS_STATUS[statusOf(l)] || OBS_STATUS.not_visited;
+    return h("span", { title: reasonOf(l) }, chip(st.label, `status ${st.tone}`));
+  }
+  const parts = [];
+  if (o.price != null) {
+    parts.push(h("strong", {}, eur.format(o.price)));
+    if (o.regular_price != null) parts.push(h("s", { class: "muted small" }, " " + eur.format(o.regular_price)));
+    if (o.recommended_price != null) parts.push(h("span", { class: "muted small" }, ` · PVPR ${eur.format(o.recommended_price)}`));
+  }
+  const line2 = [o.availability && AVAIL_ES[o.availability],
+    o.review_count != null && (o.review_count ? `${(o.rating ?? 0).toFixed(1)}★ (${num(o.review_count)})` : "Sin opiniones"),
+    o.image_count != null && `${num(o.image_count)} imágenes`].filter(Boolean).join(" · ");
+  return h("div", { title: `Leída ${dateTime(o.data_observed_at)}` }, ...parts, line2 && h("div", { class: "muted small" }, line2));
 }
 
 /** Variant links split into official ones and, separately, unofficial ones (manual / web search). */
@@ -107,6 +131,16 @@ export function closeDrawer() {
 }
 function escClose(e) { if (e.key === "Escape") closeDrawer(); }
 
+/** Tooltips for pillars without data at one retailer: the reason recorded for that product's page. */
+function gapHints(p, retailer) {
+  const ls = p.variants.flatMap((v) => v.listings).filter((l) => l.retailer === retailer);
+  if (!ls.length) return {};
+  return Object.fromEntries(["price", "trust", "content"].map((k) => {
+    const miss = ls.find((l) => !hasData(l, k));
+    return [k, miss ? `Sin datos: ${reasonOf(miss)}` : null];
+  }));
+}
+
 function scoreBreakdown(p, retailers) {
   const rows = retailers.filter((r) => retailerApplies(r, p)).map((r) => ({ retailer: r, ...productScore(p, retailers, r) }));
   if (!rows.length) return null;
@@ -114,7 +148,7 @@ function scoreBreakdown(p, retailers) {
   return h("div", { class: "table-scroll breakdown" }, h("table", { class: "table compact" },
     h("thead", {}, h("tr", {}, h("th", {}, "Tienda"), PILLARS.map((x) => h("th", { class: "score-h" }, x.short)), h("th", { class: "score-h" }, "Overall"))),
     h("tbody", {},
-      rows.map((r) => h("tr", {}, h("td", {}, r.retailer), pillarCells(r))),
+      rows.map((r) => h("tr", {}, h("td", {}, r.retailer), pillarCells(r, gapHints(p, r.retailer)))),
       h("tr", { class: "total" }, h("td", {}, h("strong", {}, "Todas las tiendas")), pillarCells(total)))));
 }
 
@@ -209,14 +243,21 @@ export function pillarHeaders(params, set) {
   return [...PILLARS.map((p) => {
     const th = sortHeader(p.short, p.id, params, set, `score-h ${p.status}`);
     th.title = p.how;
-    if (p.status !== "live") th.append(h("span", { class: "th-note" }, "pendiente"));
+    if (p.status !== "live") th.append(h("span", { class: "th-note" }, p.status === "partial" ? "parcial" : "pendiente"));
     return th;
   }), sortHeader("Overall", "overall", params, set, "score-h")];
 }
 
-export function pillarCells(row) {
-  return [...PILLARS.map((p) => scoreCell(row[p.id], p)), overallCell(row)];
+/** hints: optional { pillarId: text } shown as tooltip when that pillar has no data in this row. */
+export function pillarCells(row, hints = {}) {
+  return [...PILLARS.map((p) => {
+    const value = row[p.id];
+    if ((value === null || value === undefined) && hints[p.id]) return scoreCell(null, { how: hints[p.id] });
+    return scoreCell(value, p);
+  }), overallCell(row)];
 }
+
+export const PILLAR_STATUS_ES = { live: "Con datos", partial: "Datos parciales", pending: "Pendiente" };
 
 export const SCORE_ACCESSORS = Object.fromEntries([...PILLARS.map((p) => [p.id, (r) => r[p.id]]), ["overall", (r) => r.overall]]);
 
@@ -226,8 +267,11 @@ export function pillarLegend() {
     h("summary", {}, "Cómo se puntúa"),
     h("div", { class: "pillar-grid" }, PILLARS.map((p) => h("div", { class: "pillar" },
       h("div", { class: "pillar-head" }, h("strong", {}, p.label),
-        p.status === "live" ? chip("Con datos", "status ok") : chip("Pendiente", "status neutral")),
+        chip(PILLAR_STATUS_ES[p.status], p.status === "live" ? "status ok" : p.status === "partial" ? "status warn" : "status neutral")),
       h("p", { class: "muted small" }, p.how))),
+      h("div", { class: "pillar" }, h("div", { class: "pillar-head" }, h("strong", {}, "¿Qué falta?")),
+        h("p", { class: "muted small" }, "Price, Trust y Content solo tienen datos en las tiendas cuyas fichas se pueden leer. ",
+          h("a", { href: "#/coverage" }, "Ver cobertura de datos por tienda"), ".")),
       h("div", { class: "pillar" }, h("div", { class: "pillar-head" }, h("strong", {}, "Overall Score")),
         h("p", { class: "muted small" }, "Media ponderada (25 % cada pilar) de los pilares que ya tienen datos. Indica en cuántos se basa."))));
 }

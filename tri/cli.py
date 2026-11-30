@@ -7,6 +7,8 @@
     python -m tri.cli links-template   # Excel to fill in missing links
     python -m tri.cli import-links <file.xlsx>
     python -m tri.cli import-search-links [file.csv]   # links found by web search (source: search)
+    python -m tri.cli observe-pages [--retailer Alcampo] [--limit N]   # price, reviews, content per listing
+    python -m tri.cli data-gaps        # what each scorecard pillar is missing, per retailer
     python -m tri.cli export
     python -m tri.cli export-web       # data snapshot for the web platform (web/data/catalogue.json)
     python -m tri.cli export-images    # product thumbnails from the official sites (web/img/products/)
@@ -47,6 +49,11 @@ def main(argv=None) -> int:
     v.add_argument("--limit", type=int)
     v.add_argument("--retailer")
     v.add_argument("--recheck", action="store_true", help="Also re-check links verified before")
+    op = sub.add_parser("observe-pages", help="Price, availability, reviews and content of retailer pages")
+    op.add_argument("--retailer")
+    op.add_argument("--limit", type=int)
+    op.add_argument("--only", help="Comma separated models")
+    sub.add_parser("data-gaps", help="Scorecard data coverage per retailer and pillar (CSV + Markdown)")
     sub.add_parser("export")
     sub.add_parser("export-web", help="Data snapshot for the web platform (local mode)")
     ei = sub.add_parser("export-images", help="Product thumbnails for the web platform")
@@ -78,6 +85,10 @@ def main(argv=None) -> int:
             if not a.no_verify:
                 from tri.modules.catalogue_tplink_es.verify import verify_links
                 print(json.dumps(verify_links(), indent=2))
+            from tri.modules.retail_pages.pipeline import observe_listings
+            print(json.dumps(observe_listings(), indent=2, ensure_ascii=False))
+            from tri.modules.retail_pages.coverage import export_data_gaps
+            print(json.dumps(export_data_gaps(), indent=2, ensure_ascii=False))
             from tri.exports.build import export_all
             print(json.dumps(export_all(), indent=2, ensure_ascii=False))
             from tri.exports.images import export_images
@@ -102,6 +113,13 @@ def main(argv=None) -> int:
         from tri.imports.search_links import DEFAULT_FILE, import_search_links
         print(json.dumps(import_search_links(Path(a.file) if a.file else DEFAULT_FILE,
                                              check_pages=not a.no_check), indent=2))
+    elif a.cmd == "observe-pages":
+        from tri.modules.retail_pages.pipeline import observe_listings
+        only = [x.strip() for x in a.only.split(",")] if a.only else None
+        print(json.dumps(observe_listings(retailer=a.retailer, limit=a.limit, only_models=only), indent=2, ensure_ascii=False))
+    elif a.cmd == "data-gaps":
+        from tri.modules.retail_pages.coverage import export_data_gaps
+        print(json.dumps(export_data_gaps(), indent=2, ensure_ascii=False))
     elif a.cmd == "export":
         from tri.exports.build import export_all
         print(json.dumps(export_all(), indent=2, ensure_ascii=False))

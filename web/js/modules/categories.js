@@ -8,7 +8,7 @@ import { PILLARS, categoryScores } from "../data/scoring.js";
 import { buildHash } from "../core/router.js";
 import { pageHeader, productFilters, emptyState, sortHeader, sortRows, pillarHeaders, pillarCells, pillarLegend, SCORE_ACCESSORS } from "../core/ui.js";
 
-const fmt = (v) => (v === null || v === undefined ? "pendiente" : Math.round(v));
+const fmt = (v) => (v === null || v === undefined ? "sin datos" : Math.round(v));
 
 export default {
   id: "categories",

@@ -13,10 +13,11 @@ async function fetchAll(client, view, orderBy) {
 }
 
 export async function loadSupabase(client) {
-  const [variants, listings, runs] = await Promise.all([
+  const [variants, listings, runs, observations] = await Promise.all([
     fetchAll(client, "web_variants", "variant_id"),
     fetchAll(client, "web_listings", "listing_id"),
     fetchAll(client, "web_runs", "run_id"),
+    fetchAll(client, "web_observations", "listing_id"),
   ]);
-  return { variants, listings, runs, generated_at: new Date().toISOString() };
+  return { variants, listings, runs, observations, generated_at: new Date().toISOString() };
 }

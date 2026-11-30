@@ -39,4 +39,33 @@ def test_web_views_expose_active_rows_and_merge_retail_models(tmp_path):
     assert tc["model"] == "Tapo C200" and tc["retail_equivalent_of"] == "Tapo C200"
     assert tc["canonical_product_id"] == variants[0]["product_id"] and tc["brand"] == "Tapo"
     assert [l["original_url"] for l in listings] == ["a"]                         # inactive and EOL excluded
-    assert set(WEB_VIEWS) == {"web_variants", "web_listings", "web_runs"}
+    assert set(WEB_VIEWS) == {"web_variants", "web_listings", "web_runs", "web_observations"}
+
+
+def test_web_observations_keep_last_data_after_a_blocked_visit(tmp_path):
+    from datetime import datetime, timezone
+    from tri.db.models import ListingObservation
+    eng = create_engine(f"sqlite:///{tmp_path / 'o.db'}")
+    Base.metadata.create_all(eng)
+    create_views(eng)
+    t = lambda h: datetime(2026, 11, 30, h, tzinfo=timezone.utc)
+    with Session(eng) as db:
+        r = Retailer(name="Alcampo", domain="alcampo.es")
+        p = Product(source="t", product_key="/re450/", model="RE450", official_url="u", status="active")
+        db.add_all([r, p]); db.flush()
+        v = ProductVariant(product=p, variant_key="default"); db.add(v); db.flush()
+        l1 = RetailerListing(variant_id=v.id, retailer_id=r.id, original_url="a", link_type="product", found_on="both")
+        l2 = RetailerListing(variant_id=v.id, retailer_id=r.id, original_url="b", link_type="product", found_on="both")
+        db.add_all([l1, l2]); db.flush()
+        db.add_all([
+            ListingObservation(listing_id=l1.id, observed_at=t(8), status="ok", price=59.89, review_count=0, title="RE450"),
+            ListingObservation(listing_id=l1.id, observed_at=t(9), status="blocked", status_detail="HTTP 202"),
+            ListingObservation(listing_id=l2.id, observed_at=t(9), status="no_source", status_detail="sin fuente"),
+        ])
+        id1, id2 = l1.id, l2.id
+        db.commit()
+    with eng.connect() as c:
+        rows = {r["listing_id"]: r for r in c.execute(text("SELECT * FROM web_observations")).mappings().all()}
+    assert rows[id1]["last_status"] == "blocked" and rows[id1]["last_status_detail"] == "HTTP 202"
+    assert float(rows[id1]["price"]) == 59.89 and rows[id1]["data_status"] == "ok"   # last data kept
+    assert rows[id2]["last_status"] == "no_source" and rows[id2]["price"] is None
