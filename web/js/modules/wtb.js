@@ -53,7 +53,7 @@ function matrix(ctx, products) {
     h("div", { class: "table-wrap" }, h("table", { class: "table matrix" },
       h("thead", {}, h("tr", {}, h("th", {}, "Producto"), h("th", {}, "Variante"), retailers.map((r) => h("th", { class: "rot" }, h("span", {}, r))))),
       h("tbody", {}, shown.map(({ p, v }) => h("tr", {},
-        h("td", { class: "clickable", onclick: () => openProduct(p) }, productTitle(p), h("div", { class: "muted small" }, p.category)),
+        h("td", { class: "clickable", onclick: () => openProduct(p, cat.retailers) }, productTitle(p), h("div", { class: "muted small" }, p.category)),
         h("td", {}, v.retailModel && chip(v.retailModel, "alias"), v.label || (v.retailModel ? "" : "Unidad"),
           v.hardwareVersion && h("span", { class: "muted small" }, ` ${v.hardwareVersion}`)),
         retailers.map((r) => cell(v.listings.filter((l) => l.retailer === r)))))))),
@@ -87,7 +87,7 @@ function list(ctx, listings) {
     h("div", { class: "table-wrap" }, h("table", { class: "table" },
       h("thead", {}, h("tr", {}, ["Producto", "Variante", "Tienda", "Origen", "Enlace", "Tipo", "ID tienda", "Estado", "Revisado"].map((t) => h("th", {}, t)))),
       h("tbody", {}, shown.map((l) => h("tr", { class: l.origin !== "official" ? "row-unofficial" : "" },
-        h("td", { class: "clickable", onclick: () => openProduct(l.product) }, productTitle(l.product)),
+        h("td", { class: "clickable", onclick: () => openProduct(l.product, ctx.cat.retailers) }, productTitle(l.product)),
         h("td", {}, l.variant.retailModel && chip(l.variant.retailModel, "alias"), l.variant.label || ""),
         h("td", {}, h("strong", {}, l.retailer)),
         h("td", {}, originBadge(l.origin)),
@@ -103,7 +103,7 @@ function list(ctx, listings) {
 
 export default {
   id: "wtb",
-  title: "Dónde comprar",
+  title: "Enlaces de compra",
   icon: "⇄",
   status: "ready",
   description: "Enlaces de compra publicados en la web oficial, por tienda y variante.",
@@ -125,7 +125,7 @@ export default {
     ] : [];
 
     return [
-      pageHeader("Dónde comprar", "Los enlaces encontrados por búsqueda web se muestran aparte: no están publicados en la web oficial.",
+      pageHeader("Enlaces de compra", "Los enlaces encontrados por búsqueda web se muestran aparte: no están publicados en la web oficial.",
         h("div", { class: "segmented" },
           h("button", { class: view === "matrix" ? "on" : "", onclick: () => set({ view: "", page: "" }) }, "Cobertura"),
           h("button", { class: view === "list" ? "on" : "", onclick: () => set({ view: "list", page: "" }) }, "Lista de enlaces")),

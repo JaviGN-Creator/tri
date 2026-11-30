@@ -41,14 +41,28 @@ web/
   js/data/model.js          construye el catálogo: fusiona modelos TC con su Tapo, separa enlaces oficiales y no oficiales
   js/data/{local,supabase,source}.js
   js/core/                  DOM seguro (sin innerHTML), router por hash, formato es-ES, CSV
-  js/modules/registry.js    lista de módulos (menú, rutas e inicio salen de aquí)
-  js/modules/products.js    Product Master
-  js/modules/wtb.js         Dónde comprar (cobertura y lista de enlaces)
-  js/modules/planned.js     Precios, Stock, Promociones, Content audit, Analytics, Alertas (pendientes)
+  js/data/scoring.js        puntuaciones: Presence & Discoverability, Price, Trust & Social Proof,
+                            Content & Conversion y Overall Score (pesos y reglas en un solo sitio)
+  js/modules/registry.js    menú y rutas (Tiendas, Productos, Categorías; Enlaces de compra)
+  js/modules/retailers.js   puntuación por tienda
+  js/modules/products.js    puntuación por producto (con filtro de tienda, puntúa solo en esa tienda)
+  js/modules/categories.js  puntuación por categoría
+  js/modules/wtb.js         enlaces de compra (cobertura y lista)
 ```
 
 Añadir un módulo: crear `js/modules/<id>.js` que exporte `{ id, title, icon, status, description, render(ctx) }`
 y añadirlo en `registry.js`. `ctx` trae el catálogo (`cat`), los filtros de la URL (`params`) y `set()` para cambiarlos.
+
+## Puntuaciones
+
+El panel izquierdo muestra un resumen (Overall Score y los cuatro pilares) y el menú por tienda, producto y
+categoría. Cada vista tiene los filtros y las cinco columnas de puntuación (0-100).
+
+- **Presence & Discoverability** (con datos): por producto y tienda, ficha enlazada desde la web oficial = 100,
+  ficha encontrada por búsqueda web o manual = 75, solo enlace genérico = 30, sin enlace = 0. La Tienda Oficial
+  Tapo solo cuenta para productos Tapo. La posición en el buscador de cada tienda aún no se mide.
+- **Price**, **Trust & Social Proof** y **Content & Conversion**: pendientes hasta tener fuente (se muestran como «—»).
+- **Overall Score**: media ponderada (25 % cada pilar) de los pilares con datos; indica en cuántos se basa.
 
 ## Reglas de datos en la interfaz
 

@@ -107,7 +107,18 @@ export function closeDrawer() {
 }
 function escClose(e) { if (e.key === "Escape") closeDrawer(); }
 
-export function openProduct(p) {
+function scoreBreakdown(p, retailers) {
+  const rows = retailers.filter((r) => retailerApplies(r, p)).map((r) => ({ retailer: r, ...productScore(p, retailers, r) }));
+  if (!rows.length) return null;
+  const total = productScore(p, retailers);
+  return h("div", { class: "table-scroll breakdown" }, h("table", { class: "table compact" },
+    h("thead", {}, h("tr", {}, h("th", {}, "Tienda"), PILLARS.map((x) => h("th", { class: "score-h" }, x.short)), h("th", { class: "score-h" }, "Overall"))),
+    h("tbody", {},
+      rows.map((r) => h("tr", {}, h("td", {}, r.retailer), pillarCells(r))),
+      h("tr", { class: "total" }, h("td", {}, h("strong", {}, "Todas las tiendas")), pillarCells(total)))));
+}
+
+export function openProduct(p, retailers = []) {
   closeDrawer();
   const body = h("div", { class: "drawer-body" },
     h("div", { class: "drawer-head" },
@@ -119,6 +130,8 @@ export function openProduct(p) {
         p.officialUrl && extLink(p.officialUrl, "Ficha oficial en tp-link.com ↗", "btn small"))),
     p.aliases.length > 0 && h("p", { class: "notice info" },
       `Incluye ${p.aliases.join(", ")}: modelo${p.aliases.length > 1 ? "s" : ""} retail equivalente${p.aliases.length > 1 ? "s" : ""} con su propia ficha y enlaces.`),
+    retailers.length > 0 && h("h3", {}, "Puntuación por tienda"),
+    retailers.length > 0 && scoreBreakdown(p, retailers),
     h("h3", {}, `Variantes (${p.variants.length})`),
     p.variants.map((v) => h("section", { class: "variant" },
       h("div", { class: "variant-head" },
@@ -142,3 +155,79 @@ export function emptyState(text) {
 }
 
 export { clear };
+
+// ---------- Scorecard ----------
+import { PILLARS, productScore, retailerApplies } from "../data/scoring.js";
+
+function tone(v) {
+  return v >= 70 ? "high" : v >= 40 ? "mid" : "low";
+}
+
+/** A 0-100 score with a small bar; null renders as pending. */
+export function scoreCell(value, pillar) {
+  if (value === null || value === undefined) {
+    return h("td", { class: "score pending", title: pillar?.how || "Sin datos todavía" }, h("span", { class: "score-pending" }, "—"));
+  }
+  const v = Math.round(value);
+  return h("td", { class: `score ${tone(v)}`, title: pillar?.how || "" },
+    h("span", { class: "score-num" }, v),
+    h("span", { class: "score-bar" }, h("span", { style: `width:${Math.max(2, v)}%` })));
+}
+
+export function overallCell(row) {
+  if (row.overall === null || row.overall === undefined) return scoreCell(null, { how: "Sin pilares con datos" });
+  const td = scoreCell(row.overall, { how: `Media ponderada de los pilares con datos (${row.basis} de ${PILLARS.length}).` });
+  if (row.basis < PILLARS.length) td.append(h("span", { class: "score-basis" }, `${row.basis}/${PILLARS.length} pilares`));
+  return td;
+}
+
+/** Sortable header: params.sort = "key" or "-key" (descending). */
+export function sortHeader(label, key, params, set, cls = "") {
+  const cur = params.sort || "";
+  const active = cur === key || cur === `-${key}`;
+  const next = cur === `-${key}` ? key : `-${key}`;
+  return h("th", { class: `sortable ${cls} ${active ? "sorted" : ""}`, onclick: () => set({ sort: next }), title: "Ordenar" },
+    label, active ? (cur.startsWith("-") ? " ↓" : " ↑") : "");
+}
+
+export function sortRows(rows, sort, accessors) {
+  if (!sort) return rows;
+  const desc = sort.startsWith("-");
+  const get = accessors[desc ? sort.slice(1) : sort];
+  if (!get) return rows;
+  return [...rows].sort((a, b) => {
+    const x = get(a), y = get(b);
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "es", { numeric: true });
+    return desc ? -c : c;
+  });
+}
+
+/** The four pillars + overall as sortable headers. */
+export function pillarHeaders(params, set) {
+  return [...PILLARS.map((p) => {
+    const th = sortHeader(p.short, p.id, params, set, `score-h ${p.status}`);
+    th.title = p.how;
+    if (p.status !== "live") th.append(h("span", { class: "th-note" }, "pendiente"));
+    return th;
+  }), sortHeader("Overall", "overall", params, set, "score-h")];
+}
+
+export function pillarCells(row) {
+  return [...PILLARS.map((p) => scoreCell(row[p.id], p)), overallCell(row)];
+}
+
+export const SCORE_ACCESSORS = Object.fromEntries([...PILLARS.map((p) => [p.id, (r) => r[p.id]]), ["overall", (r) => r.overall]]);
+
+/** Legend explaining each pillar and whether it has data. */
+export function pillarLegend() {
+  return h("details", { class: "pillars" },
+    h("summary", {}, "Cómo se puntúa"),
+    h("div", { class: "pillar-grid" }, PILLARS.map((p) => h("div", { class: "pillar" },
+      h("div", { class: "pillar-head" }, h("strong", {}, p.label),
+        p.status === "live" ? chip("Con datos", "status ok") : chip("Pendiente", "status neutral")),
+      h("p", { class: "muted small" }, p.how))),
+      h("div", { class: "pillar" }, h("div", { class: "pillar-head" }, h("strong", {}, "Overall Score")),
+        h("p", { class: "muted small" }, "Media ponderada (25 % cada pilar) de los pilares que ya tienen datos. Indica en cuántos se basa."))));
+}

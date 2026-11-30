@@ -62,3 +62,29 @@ test("real snapshot: counts match the export and TC models are merged", () => {
   const search = cat.listings.filter((l) => l.found_on === "search");
   assert.ok(search.length > 0 && search.every((l) => l.origin === "search"));
 });
+
+test("scorecard: presence points, brand-only retailers and partial overall", async () => {
+  const { productScore, retailerScores, presenceFor, PRESENCE_POINTS } = await import("../js/data/scoring.js");
+  const cat = buildCatalogue({
+    variants: [v({ variant_id: 1, product_id: 1, canonical_product_id: 1, model: "Deco X", web_model: "Deco X", brand: "TP-Link" })],
+    listings: [
+      { listing_id: 1, variant_id: 1, retailer: "Amazon", found_on: "both", link_type: "product", original_url: "https://a" },
+      { listing_id: 2, variant_id: 1, retailer: "MediaMarkt", found_on: "search", link_type: "product", original_url: "https://m" },
+      { listing_id: 3, variant_id: 1, retailer: "FNAC", found_on: "both", link_type: "search", original_url: "https://f" },
+    ],
+  });
+  const p = cat.products[0];
+  const retailers = ["Amazon", "MediaMarkt", "FNAC", "Worten", "Tienda Oficial Tapo"];
+  assert.equal(presenceFor(p, "Amazon"), PRESENCE_POINTS.officialProduct);
+  assert.equal(presenceFor(p, "MediaMarkt"), PRESENCE_POINTS.unofficialProduct);
+  assert.equal(presenceFor(p, "FNAC"), PRESENCE_POINTS.generic);
+  assert.equal(presenceFor(p, "Worten"), 0);
+  const s = productScore(p, retailers);
+  assert.equal(s.presence, (100 + 75 + 30 + 0) / 4, "Tapo store does not count for a TP-Link product");
+  assert.equal(s.price, null);
+  assert.equal(s.overall, s.presence);
+  assert.equal(s.basis, 1);
+  const tapo = retailerScores(cat.products, retailers).find((r) => r.retailer === "Tienda Oficial Tapo");
+  assert.equal(tapo.products, 0);
+  assert.equal(tapo.presence, null);
+});
