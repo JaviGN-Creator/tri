@@ -9,6 +9,7 @@
     python -m tri.cli import-search-links [file.csv]   # links found by web search (source: search)
     python -m tri.cli export
     python -m tri.cli export-web       # data snapshot for the web platform (web/data/catalogue.json)
+    python -m tri.cli export-images    # product thumbnails from the official sites (web/img/products/)
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
 """
 from __future__ import annotations
@@ -48,6 +49,8 @@ def main(argv=None) -> int:
     v.add_argument("--recheck", action="store_true", help="Also re-check links verified before")
     sub.add_parser("export")
     sub.add_parser("export-web", help="Data snapshot for the web platform (local mode)")
+    ei = sub.add_parser("export-images", help="Product thumbnails for the web platform")
+    ei.add_argument("--limit", type=int)
     t = sub.add_parser("links-template", help="Excel template to fill in missing WTB links")
     t.add_argument("--out", default="exports/TRI_plantilla_enlaces_faltantes.xlsx")
     im = sub.add_parser("import-links", help="Import a filled links template (source: manual)")
@@ -77,6 +80,8 @@ def main(argv=None) -> int:
                 print(json.dumps(verify_links(), indent=2))
             from tri.exports.build import export_all
             print(json.dumps(export_all(), indent=2, ensure_ascii=False))
+            from tri.exports.images import export_images
+            print(json.dumps(export_images(), indent=2, ensure_ascii=False))
     elif a.cmd == "scrape-mercusys":
         from tri.modules.catalogue_mercusys_es.pipeline import MercusysPipeline
         only = [x.strip() for x in a.only.split(",")] if a.only else None
@@ -103,6 +108,9 @@ def main(argv=None) -> int:
     elif a.cmd == "export-web":
         from tri.exports.web import export_web
         print(json.dumps(export_web(), indent=2, ensure_ascii=False))
+    elif a.cmd == "export-images":
+        from tri.exports.images import export_images
+        print(json.dumps(export_images(limit=a.limit), indent=2, ensure_ascii=False))
     return 0
 
 

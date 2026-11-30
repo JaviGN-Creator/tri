@@ -58,7 +58,7 @@ Tests: `python -m pytest -q` y `node --test web/tests/*.test.mjs`
 ## Plataforma web
 
 ```bash
-python -m tri.cli export-web && cd web && python -m http.server 8000   # http://localhost:8000
+python -m tri.cli export-web && python -m tri.cli export-images && cd web && python -m http.server 8000   # http://localhost:8000
 ```
 
 Sin configuración funciona con la copia local de datos y sin login. Con Supabase, login por email y contraseña

@@ -149,3 +149,30 @@ class PoliteClient:
                 if attempt < settings.max_retries:
                     time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
         return FetchResult(url, None, None, error=last_err)
+
+
+    def get_bytes(self, url: str, *, check_robots: bool = True) -> tuple[Optional[int], bytes, str, Optional[str]]:
+        """Binary download (images) with the same robots.txt check, pacing and retries.
+
+        Returns (status, content, content_type, error)."""
+        if check_robots and not self.allowed(url):
+            return None, b"", "", "disallowed by robots.txt"
+        netloc = urlsplit(url).netloc
+        err = None
+        for attempt in range(settings.max_retries + 1):
+            self._wait(netloc)
+            try:
+                self.requests_made += 1
+                r = self.session.get(url, timeout=settings.timeout, headers={"Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+                if r.status_code == 429 or 500 <= r.status_code < 600:
+                    err = f"HTTP {r.status_code}"
+                    if attempt < settings.max_retries:
+                        time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
+                        continue
+                    return r.status_code, b"", "", err
+                return r.status_code, r.content, r.headers.get("content-type", ""), None if r.ok else f"HTTP {r.status_code}"
+            except requests.RequestException as e:
+                err = f"{type(e).__name__}: {e}"
+                if attempt < settings.max_retries:
+                    time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
+        return None, b"", "", err

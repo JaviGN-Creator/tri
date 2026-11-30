@@ -24,6 +24,13 @@ cd web && python -m http.server 8000
 
 Tests de la capa de datos: `node --test web/tests/*.test.mjs`
 
+## Fotos de producto
+
+`python -m tri.cli export-images` descarga las imágenes de las fichas oficiales (static.tp-link.com y
+static.mercusys.com), con pausas entre peticiones, y guarda miniaturas WebP de 320 px en `web/img/products/`
+con un índice `index.json` (URL original → fichero). Solo descarga las nuevas; `run-all` lo ejecuta cada semana.
+La web usa la miniatura cuando existe y, si no, la URL oficial. La URL original sigue guardada en la base de datos.
+
 ## Estructura
 
 ```
