@@ -274,3 +274,21 @@ def write_access_report(db, run_id: int, cfg: SpApiConfig, path: Path | None = N
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return str(out)
+
+
+def write_config_error(message: str, path: Path | None = None) -> str:
+    """Access report when the credentials could not be read: says which setting failed, never a value."""
+    import os
+    from tri.modules.amazon_vendor.config import TOKEN_PREFIX
+    names = ["SPAPI_CLIENT_ID", "SPAPI_CLIENT_SECRET", "SP_API_REGION", "SPAPI_MARKETPLACE"]
+    present = {n: bool(os.environ.get(n, "").strip()) for n in names}
+    tokens = sorted(k for k, v in os.environ.items() if k.startswith(TOKEN_PREFIX) and v.strip())
+    lines = ["# Amazon SP-API: acceso por cuenta", "", f"Generado: {utcnow().isoformat()} UTC", "",
+             f"**No se pudo leer la configuración:** {message}", "",
+             "| Variable | ¿Llega al job? |", "|---|---|"]
+    lines += [f"| `{n}` | {'sí' if ok else 'no'} |" for n, ok in present.items()]
+    lines.append(f"| `{TOKEN_PREFIX}*` | {', '.join('`' + t + '`' for t in tokens) or 'ninguna'} |")
+    out = path or (settings.exports_dir / ACCESS_REPORT)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(out)

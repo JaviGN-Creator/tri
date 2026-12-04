@@ -24,6 +24,9 @@ def test_config_accounts_and_marketplace():
     assert cfg.endpoint == "https://sellingpartnerapi-eu.amazon.com"
     assert "SECRET" not in repr(cfg) and "SECRET" not in repr(cfg.accounts[0])
     assert resolve_marketplace("A1RKKUPIHCS9HS") == "A1RKKUPIHCS9HS"
+    for v in ("ES", "es-ES", "Amazon.es", "Spain (A1RKKUPIHCS9HS)", "SPAPI_MARKETPLACE=A1RKKUPIHCS9HS", " 'Spain' "):
+        assert resolve_marketplace(v) == "A1RKKUPIHCS9HS", v
+    assert load_config({**ENV, "SP_API_REGION": "EU-West-1"}).region == "eu"
     with pytest.raises(ConfigError):
         load_config({"SPAPI_CLIENT_ID": "x"})
 

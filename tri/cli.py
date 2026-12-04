@@ -112,7 +112,9 @@ def main(argv=None) -> int:
                                  keys=[x.strip() for x in a.reports.split(",")] if a.reports else None,
                                  only_accounts=[x.strip().lower() for x in a.account.split(",")] if a.account else None)
         except ConfigError as exc:
+            from tri.modules.amazon_vendor.pipeline import write_config_error
             print(f"Amazon SP-API not configured: {exc}")
+            write_config_error(str(exc))
             return 2
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if any(v == "auth_ok" for v in res["accounts"].values()) else 1
