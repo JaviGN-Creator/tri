@@ -402,7 +402,13 @@ td.cov.mid strong { color: var(--warn); }
 td.cov.low strong { color: var(--bad); }
 td.chips .chip { margin: 0 4px 4px 0; white-space: nowrap; }
 
-/* Full width on every screen (2026-12-04): the content uses all the space next to the rail, like the header,
-   instead of stopping at 1500 px on the left. Wide tables scroll inside their card, never the page. */
-.content { max-width: none; }
-@media (max-width: 1100px) and (min-width: 761px) { .content { padding: 28px 24px 56px; } .appbar { padding: 20px 24px 0; } }
+/* Page width (2026-12-04, J): a centred column like a professional dashboard. It fills tablets and laptops,
+   stops at 1440 px on large monitors and stays centred in the space next to the rail. Header and content share
+   the same width and side margins. Wide tables scroll inside their card, never the page. */
+:root { --page-max: 1440px; --page-pad: 40px; }
+.appbar, .content { width: 100%; max-width: calc(var(--page-max) + 2 * var(--page-pad)); margin-inline: auto;
+  box-sizing: border-box; padding-left: var(--page-pad); padding-right: var(--page-pad); }
+.content { padding-top: 28px; padding-bottom: 64px; }
+@media (max-width: 1280px) { :root { --page-pad: 28px; } }
+@media (max-width: 1100px) { :root { --page-pad: 24px; } }
+@media (max-width: 760px) { :root { --page-pad: 16px; } .appbar { padding-top: 14px; } .content { padding-top: 20px; padding-bottom: 40px; } }
