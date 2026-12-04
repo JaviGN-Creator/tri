@@ -405,4 +405,4 @@ td.chips .chip { margin: 0 4px 4px 0; white-space: nowrap; }
 /* Full width on every screen (2026-12-04): the content uses all the space next to the rail, like the header,
    instead of stopping at 1500 px on the left. Wide tables scroll inside their card, never the page. */
 .content { max-width: none; }
-@media (max-width: 1100px) { .content { padding: 28px 24px 56px; } }
+@media (max-width: 1100px) and (min-width: 761px) { .content { padding: 28px 24px 56px; } .appbar { padding: 20px 24px 0; } }
