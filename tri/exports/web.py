@@ -16,6 +16,8 @@ from tri.config import ROOT
 from tri.db.session import get_engine, init_db
 
 WEB_DATA = ROOT / "web" / "data" / "catalogue.json"
+# Amazon Vendor data is commercially sensitive: its local snapshot is git-ignored and never published.
+AMAZON_DATA = ROOT / "web" / "data" / "amazon.json"
 
 
 def _jsonable(value):
@@ -58,6 +60,11 @@ def export_web(path: Path | None = None) -> dict:
     out = Path(path or WEB_DATA)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return {"web_snapshot": str(out), "variants": len(payload["variants"]), "listings": len(payload["listings"]),
+    with eng.connect() as conn:
+        amazon = {"generated_at": payload["generated_at"], "daily": _rows(conn, "web_amazon_daily"),
+                  "items": _rows(conn, "web_amazon_items"), "access": _rows(conn, "web_amazon_access")}
+    if amazon["items"] or amazon["access"]:
+        AMAZON_DATA.write_text(json.dumps(amazon, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {"web_snapshot": str(out), "amazon_items": len(amazon["items"]), "variants": len(payload["variants"]), "listings": len(payload["listings"]),
             "observations": len(payload["observations"])}
 

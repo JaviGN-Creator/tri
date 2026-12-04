@@ -237,3 +237,130 @@ class ExtractionError(Base):
     product_model: Mapped[Optional[str]] = mapped_column(String(200))
     message: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# --- Amazon Vendor Central (SP-API) -------------------------------------------------------------------
+# Data of TP-Link's own vendor accounts. Commercially sensitive: never committed to the (public) repository;
+# stored only in the database configured with TRI_DATABASE_URL (Supabase).
+
+class AmazonReportRequest(Base):
+    """Every SP-API report request: the record of which reports each account is authorised for."""
+    __tablename__ = "amazon_report_requests"
+    __table_args__ = (Index("ix_amazon_req_account_type", "account", "report_type"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[Optional[int]] = mapped_column(ForeignKey("scraping_runs.id"))
+    account: Mapped[str] = mapped_column(String(64))                 # label of the refresh token, e.g. "spain"
+    marketplace_id: Mapped[str] = mapped_column(String(16))
+    report_key: Mapped[str] = mapped_column(String(48))              # TRI name, e.g. sales_manufacturing
+    report_type: Mapped[str] = mapped_column(String(80))
+    options: Mapped[Optional[dict]] = mapped_column(JSON)
+    data_start: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    data_end: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    report_id: Mapped[Optional[str]] = mapped_column(String(64))
+    # authorised + DONE | FATAL | CANCELLED | IN_PROGRESS (timeout) ; unauthorised | error before creation
+    status: Mapped[str] = mapped_column(String(32))
+    http_status: Mapped[Optional[int]] = mapped_column(Integer)
+    error_code: Mapped[Optional[str]] = mapped_column(String(120))
+    error_message: Mapped[Optional[str]] = mapped_column(Text)        # Amazon's error text, never credentials
+    rows: Mapped[Optional[int]] = mapped_column(Integer)
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    finished_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
+
+class AmazonVendorMetric(Base):
+    """One row per account / report / view / period / ASIN, as Amazon reports it.
+
+    Re-running a period overwrites the values (Amazon restates recent days); `first_fetched_at` and
+    `fetched_at` show when the row was first and last read. All original fields are kept in `metrics`.
+    """
+    __tablename__ = "amazon_vendor_metrics"
+    __table_args__ = (
+        UniqueConstraint("account", "marketplace_id", "report_type", "distributor_view", "selling_program",
+                         "report_period", "asin", "start_date", "end_date", name="uq_amazon_metric"),
+        Index("ix_amazon_metric_asin", "asin"),
+        Index("ix_amazon_metric_start", "start_date"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    account: Mapped[str] = mapped_column(String(64))
+    marketplace_id: Mapped[str] = mapped_column(String(16))
+    report_type: Mapped[str] = mapped_column(String(80))
+    distributor_view: Mapped[str] = mapped_column(String(16), default="")   # MANUFACTURING | SOURCING | ""
+    selling_program: Mapped[str] = mapped_column(String(16), default="")    # RETAIL | BUSINESS | FRESH | ""
+    report_period: Mapped[str] = mapped_column(String(16))                  # DAY | WEEK | ... | HOUR
+    asin: Mapped[str] = mapped_column(String(16))
+    start_date: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    end_date: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    currency: Mapped[Optional[str]] = mapped_column(String(8))
+    ordered_revenue: Mapped[Optional[float]] = mapped_column(Numeric(14, 2))
+    ordered_units: Mapped[Optional[int]] = mapped_column(Integer)
+    shipped_revenue: Mapped[Optional[float]] = mapped_column(Numeric(14, 2))
+    shipped_cogs: Mapped[Optional[float]] = mapped_column(Numeric(14, 2))
+    shipped_units: Mapped[Optional[int]] = mapped_column(Integer)
+    customer_returns: Mapped[Optional[int]] = mapped_column(Integer)
+    glance_views: Mapped[Optional[int]] = mapped_column(Integer)
+    net_ppm: Mapped[Optional[float]] = mapped_column(Float)
+    sellable_on_hand_units: Mapped[Optional[int]] = mapped_column(Integer)
+    sellable_on_hand_cost: Mapped[Optional[float]] = mapped_column(Numeric(14, 2))
+    unsellable_on_hand_units: Mapped[Optional[int]] = mapped_column(Integer)
+    open_po_units: Mapped[Optional[int]] = mapped_column(Integer)
+    unfilled_customer_ordered_units: Mapped[Optional[int]] = mapped_column(Integer)
+    sourceable_oos_rate: Mapped[Optional[float]] = mapped_column(Float)
+    procurable_oos_rate: Mapped[Optional[float]] = mapped_column(Float)
+    sell_through_rate: Mapped[Optional[float]] = mapped_column(Float)
+    receive_fill_rate: Mapped[Optional[float]] = mapped_column(Float)
+    forecast_units: Mapped[Optional[float]] = mapped_column(Float)         # mean forecast (forecasting report)
+    metrics: Mapped[Optional[dict]] = mapped_column(JSON)                  # every field of the report row
+    request_id: Mapped[Optional[int]] = mapped_column(ForeignKey("amazon_report_requests.id"))
+    first_fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AmazonCatalogItem(Base):
+    """Catalog data of an ASIN (Catalog Items API) and its link to the Product Master."""
+    __tablename__ = "amazon_catalog_items"
+    __table_args__ = (UniqueConstraint("marketplace_id", "asin", name="uq_amazon_item"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    marketplace_id: Mapped[str] = mapped_column(String(16))
+    asin: Mapped[str] = mapped_column(String(16))
+    status: Mapped[str] = mapped_column(String(32), default="pending")  # ok | not_found | failed | pending
+    status_detail: Mapped[Optional[str]] = mapped_column(Text)
+    title: Mapped[Optional[str]] = mapped_column(Text)
+    brand: Mapped[Optional[str]] = mapped_column(String(120))
+    manufacturer: Mapped[Optional[str]] = mapped_column(String(200))
+    model_number: Mapped[Optional[str]] = mapped_column(String(200))
+    part_number: Mapped[Optional[str]] = mapped_column(String(200))
+    eans: Mapped[Optional[list]] = mapped_column(JSON)
+    product_type: Mapped[Optional[str]] = mapped_column(String(120))
+    browse_classification: Mapped[Optional[str]] = mapped_column(String(300))
+    package_quantity: Mapped[Optional[int]] = mapped_column(Integer)
+    image_url: Mapped[Optional[str]] = mapped_column(Text)
+    image_count: Mapped[Optional[int]] = mapped_column(Integer)
+    bullet_count: Mapped[Optional[int]] = mapped_column(Integer)
+    sales_rank: Mapped[Optional[int]] = mapped_column(Integer)                 # best classification rank
+    sales_rank_category: Mapped[Optional[str]] = mapped_column(String(300))
+    raw: Mapped[Optional[dict]] = mapped_column(JSON)
+    # Product Master link. method: wtb_link (ASIN in an official Where to Buy link) | ean | model_number
+    # | manual | unmapped. Never guessed from the title alone.
+    product_id: Mapped[Optional[int]] = mapped_column(ForeignKey("products.id"))
+    variant_id: Mapped[Optional[int]] = mapped_column(ForeignKey("product_variants.id"))
+    mapping_method: Mapped[str] = mapped_column(String(32), default="unmapped")
+    mapping_note: Mapped[Optional[str]] = mapped_column(Text)
+    first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    fetched_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
+
+class AmazonCatalogObservation(Base):
+    """Append-only history of what Amazon showed for an ASIN: sales rank and content signals."""
+    __tablename__ = "amazon_catalog_observations"
+    __table_args__ = (Index("ix_amazon_catobs_asin_time", "asin", "observed_at"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    marketplace_id: Mapped[str] = mapped_column(String(16))
+    asin: Mapped[str] = mapped_column(String(16))
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    title: Mapped[Optional[str]] = mapped_column(Text)
+    image_count: Mapped[Optional[int]] = mapped_column(Integer)
+    bullet_count: Mapped[Optional[int]] = mapped_column(Integer)
+    sales_rank: Mapped[Optional[int]] = mapped_column(Integer)
+    sales_rank_category: Mapped[Optional[str]] = mapped_column(String(300))
+    sales_ranks: Mapped[Optional[list]] = mapped_column(JSON)

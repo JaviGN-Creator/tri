@@ -68,11 +68,77 @@ WEB_VIEWS: dict[str, str] = {
 }
 
 
+def _recent_days(pg: bool, days: int) -> str:
+    """Rows of the last `days` days of DAY data (relative to the newest day stored, not to today)."""
+    newest = "(SELECT MAX(start_date) FROM amazon_vendor_metrics WHERE report_period = 'DAY')"
+    if pg:
+        return f"m.start_date >= {newest} - INTERVAL '{days - 1} days'"
+    return f"datetime(m.start_date) >= datetime({newest}, '-{days - 1} days')"
+
+
+def _pick(col: str, report: str, view: str | None = None) -> str:
+    cond = f"m.report_type = '{report}'" + (f" AND m.distributor_view = '{view}'" if view else "")
+    return f"MAX(CASE WHEN {cond} THEN m.{col} END)"
+
+
+SALES, TRAFFIC, INV, PPM = ("GET_VENDOR_SALES_REPORT", "GET_VENDOR_TRAFFIC_REPORT", "GET_VENDOR_INVENTORY_REPORT",
+                            "GET_VENDOR_NET_PURE_PRODUCT_MARGIN_REPORT")
+
+
+def amazon_views(pg: bool) -> dict[str, str]:
+    """Amazon Vendor views: one row per account / ASIN / day (last 8 weeks), catalog + mapping, access."""
+    return {
+        "web_amazon_daily": f"""
+            SELECT m.account, m.asin, m.start_date AS day, MAX(m.currency) AS currency,
+                   {_pick("ordered_revenue", SALES, "MANUFACTURING")} AS ordered_revenue,
+                   {_pick("ordered_units", SALES, "MANUFACTURING")} AS ordered_units,
+                   {_pick("shipped_revenue", SALES, "MANUFACTURING")} AS shipped_revenue,
+                   {_pick("shipped_units", SALES, "MANUFACTURING")} AS shipped_units,
+                   {_pick("customer_returns", SALES, "MANUFACTURING")} AS customer_returns,
+                   {_pick("shipped_cogs", SALES, "SOURCING")} AS sourcing_shipped_cogs,
+                   {_pick("shipped_units", SALES, "SOURCING")} AS sourcing_shipped_units,
+                   {_pick("glance_views", TRAFFIC)} AS glance_views,
+                   {_pick("net_ppm", PPM)} AS net_ppm,
+                   COALESCE({_pick("sellable_on_hand_units", INV, "SOURCING")},
+                            {_pick("sellable_on_hand_units", INV, "MANUFACTURING")}) AS sellable_on_hand_units,
+                   COALESCE({_pick("open_po_units", INV, "SOURCING")},
+                            {_pick("open_po_units", INV, "MANUFACTURING")}) AS open_po_units,
+                   COALESCE({_pick("sourceable_oos_rate", INV, "SOURCING")},
+                            {_pick("sourceable_oos_rate", INV, "MANUFACTURING")}) AS sourceable_oos_rate,
+                   COALESCE({_pick("sell_through_rate", INV, "SOURCING")},
+                            {_pick("sell_through_rate", INV, "MANUFACTURING")}) AS sell_through_rate
+            FROM amazon_vendor_metrics m
+            WHERE m.report_period = 'DAY' AND {_recent_days(pg, 56)}
+            GROUP BY m.account, m.asin, m.start_date
+        """,
+        "web_amazon_items": """
+            SELECT i.asin, i.marketplace_id, i.status, i.title, i.brand AS amazon_brand, i.model_number,
+                   i.part_number, i.package_quantity, i.image_url, i.image_count, i.bullet_count,
+                   i.sales_rank, i.sales_rank_category, i.mapping_method, i.mapping_note,
+                   COALESCE(p.canonical_product_id, p.id) AS product_id, i.variant_id,
+                   COALESCE(cp.model, p.model) AS model, COALESCE(cb.name, b.name) AS brand,
+                   p.main_section AS section, i.fetched_at, i.first_seen, i.last_seen
+            FROM amazon_catalog_items i
+            LEFT JOIN products p ON p.id = i.product_id
+            LEFT JOIN products cp ON cp.id = p.canonical_product_id
+            LEFT JOIN brands b ON b.id = p.brand_id
+            LEFT JOIN brands cb ON cb.id = cp.brand_id
+        """,
+        "web_amazon_access": """
+            SELECT r.account, r.report_key, r.report_type, r.status, r.http_status, r.error_code, r.rows,
+                   r.data_start, r.data_end, r.finished_at
+            FROM amazon_report_requests r
+            JOIN (SELECT account, report_key, MAX(id) AS id FROM amazon_report_requests
+                  GROUP BY account, report_key) x ON x.id = r.id
+        """,
+    }
+
+
 def create_views(engine) -> None:
     """(Re)create the web views. Idempotent and non-destructive: views hold no data."""
     pg = engine.dialect.name == "postgresql"
     with engine.begin() as conn:
-        for name, sql in WEB_VIEWS.items():
+        for name, sql in {**WEB_VIEWS, **amazon_views(pg)}.items():
             if pg:
                 conn.execute(text(f"CREATE OR REPLACE VIEW {name} WITH (security_invoker = on) AS {sql}"))
             else:
