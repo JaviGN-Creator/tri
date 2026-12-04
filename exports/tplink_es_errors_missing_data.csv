@@ -1,117 +1,87 @@
 ﻿type,severity,stage,model,variant,url,message,date_utc
-Extracción,info,wtb,Halo H47BE,,https://www.mercusys.com/es/product/mesh/halo-h47be/v2/3-pack/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/3-pack/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/2-pack/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,Halo S3,,https://www.mercusys.com/es/product/mesh/halo-s3/v1/2-pack/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MR27BE,,https://www.mercusys.com/es/product/wifi-router/mr27be/v2/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MT115,,https://www.mercusys.com/es/product/mobile-wifi/mt115/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,ME50G,,https://www.mercusys.com/es/product/range-extender/me50g/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MP510 KIT,,https://www.mercusys.com/es/product/powerline-adapter/mp510-kit/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MS110P,,https://www.mercusys.com/es/product/switch/ms110p/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MS108,,https://www.mercusys.com/es/product/switch/ms108/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,wtb,MC510,,https://www.mercusys.com/es/product/smart-camera/mc510/v1/,No retailer links published on the official site,2026-11-27 20:00
-Extracción,info,equivalence,TC60,,https://www.tp-link.com/es/home-networking/cloud-camera/tc60/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC82,,https://www.tp-link.com/es/home-networking/cloud-camera/tc82/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC43,,https://www.tp-link.com/es/home-networking/cloud-camera/tc43/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC40GW,,https://www.tp-link.com/es/home-networking/cloud-camera/tc40gw/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC65,,https://www.tp-link.com/es/home-networking/cloud-camera/tc65/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC46,,https://www.tp-link.com/es/home-networking/cloud-camera/tc46/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TL61-5,,https://www.tp-link.com/es/home-networking/smart-bulb/tl61-5/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,equivalence,TL13E,,https://www.tp-link.com/es/home-networking/smart-bulb/tl13e/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-11-27 20:00
-Extracción,info,nav,,,https://www.tp-link.com/es/deco-mesh-wifi/,Menu link is not a product listing; skipped (Deco Wi-Fi Mesh IA > Descubre Deco Wi-Fi Mesh),2026-11-27 20:18
-Extracción,info,nav,,,https://www.tp-link.com/es/explore/wifi-router/,Menu link is not a product listing; skipped (Routers > Guía de compra),2026-11-27 20:18
-Extracción,info,nav,,,https://www.tp-link.com/es/technology/gaming/,Menu link is not a product listing; skipped (Routers > Routers Gaming),2026-11-27 20:18
-Extracción,info,wtb,Deco BE68,,https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(3-pack)/,No retailer links published on the official site,2026-11-27 20:18
-Extracción,info,wtb,Deco BE68,,https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(2-pack)/,No retailer links published on the official site,2026-11-27 20:18
-Extracción,info,wtb,Deco BE25,,https://www.tp-link.com/es/home-networking/deco/deco-be25/(eu)%20v1%20(1-pack)/,No retailer links published on the official site,2026-11-27 20:18
-Extracción,info,wtb,Deco BE22,,https://www.tp-link.com/es/home-networking/deco/deco-be22/v1%20(2-pack)/,No retailer links published on the official site,2026-11-27 20:18
-Extracción,info,wtb,Deco X10-5G,,https://www.tp-link.com/es/home-networking/deco/deco-x10-5g/,No retailer links published on the official site,2026-11-27 20:18
-Extracción,info,wtb,Deco X1500,,https://www.tp-link.com/es/home-networking/deco/deco-x1500/v1%20(1-pack)/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Archer BE700,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be700/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Archer BE450,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be450/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Archer BE220,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be220/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Archer MR402-Outdoor,,https://www.tp-link.com/es/home-networking/5g-4g-router/archer-mr402-outdoor/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-MR110-Outdoor,,https://www.tp-link.com/es/home-networking/5g-4g-router/tl-mr110-outdoor/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,RE405BE,,https://www.tp-link.com/es/home-networking/range-extender/re405be/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,RE705X-Outdoor,,https://www.tp-link.com/es/home-networking/range-extender/re705x-outdoor/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,warning,wtb,RE450,,https://www.tp-link.com/es/home-networking/range-extender/re450/,WTB links differ between listing (5) and detail page (0); union kept,2026-11-27 20:19
-Extracción,warning,wtb,RE315,,https://www.tp-link.com/es/home-networking/range-extender/re315/,WTB links differ between listing (4) and detail page (1); union kept,2026-11-27 20:19
-Extracción,info,wtb,M7400,,https://www.tp-link.com/es/home-networking/mifi/m7400/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG608E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG605E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg605e/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SF1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG108,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-SG105,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,UB5A,,https://www.tp-link.com/es/home-networking/adapter/ub5a/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Archer T2E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-t2e/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-WN881ND,,https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn881nd/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TL-WN781ND,,https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn781nd/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TG-3468,,https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,UB6A,,https://www.tp-link.com/es/home-networking/bluetooth-adapter/ub6a/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,UA520C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua520c/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo C465,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c465/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo C245D,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c245d/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo C410,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c410/v2%20(4-pack)/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TC82,,https://www.tp-link.com/es/home-networking/cloud-camera/tc82/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TC43,,https://www.tp-link.com/es/home-networking/cloud-camera/tc43/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,warning,detail,Tapo C510W,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/,2 listing cards of this product share version 'V2' without pack label; each keeps its own listing WTB (official id 121099),2026-11-27 20:19
-Extracción,warning,detail,Tapo C510W,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/,2 listing cards of this product share version 'V2' without pack label; each keeps its own listing WTB (official id 100015),2026-11-27 20:19
-Extracción,info,wtb,Tapo C250,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c250/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RV50 Omni,,https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv50-omni/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RV30 Max Plus Gen 2,,https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv30-max-plus-gen-2/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA106,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva106/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA521,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva521/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA460,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva460/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA412,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva412/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA411,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva411/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo RVA410,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva410/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo P100MA,,https://www.tp-link.com/es/home-networking/smart-plug/tapo-p100ma/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo L901-6,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l901-6/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo L430P,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430p/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,warning,detail,Tapo L430C,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1/,"Detail page shows a multi-pack instead of the single unit; detail WTB ignored, listing WTB kept",2026-11-27 20:19
-Extracción,info,wtb,Tapo L430C,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1%20(4-pack)/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,info,wtb,Tapo L530EA,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l530ea/,No retailer links published on the official site,2026-11-27 20:19
-Extracción,warning,wtb,Archer C6,,https://bit.ly/3R2WZAh,"Retailer not in the known list, identified by icon: PcComponentes",2026-11-27 20:19
-Extracción,warning,wtb,Archer C6,,https://bit.ly/47YhjZy,"Retailer not in the known list, identified by icon: El Corte Inglés",2026-11-27 20:19
-Extracción,warning,wtb,Archer C6,,https://bit.ly/3RahScH,"Retailer not in the known list, identified by icon: MediaMarkt",2026-11-27 20:19
-Extracción,warning,listing,Archer T2U Nano,,https://www.tp-link.com/es/home-networking/adapter/archer-t2u-nano/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer T2U,,https://www.tp-link.com/es/home-networking/adapter/archer-t2u/v3/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer T2UB Nano,,https://www.tp-link.com/es/home-networking/adapter/archer-t2ub-nano/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer T3U,,https://www.tp-link.com/es/home-networking/adapter/archer-t3u/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX1U Nano,,https://www.tp-link.com/es/home-networking/adapter/archer-tx1u-nano/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX20U Nano,,https://www.tp-link.com/es/home-networking/adapter/archer-tx20u-nano/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WN725N,,https://www.tp-link.com/es/home-networking/adapter/tl-wn725n/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WN821N,,https://www.tp-link.com/es/home-networking/adapter/tl-wn821n/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WN823N,,https://www.tp-link.com/es/home-networking/adapter/tl-wn823n/v4/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,UB4A,,https://www.tp-link.com/es/home-networking/adapter/ub4a/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,UB500,,https://www.tp-link.com/es/home-networking/adapter/ub500/v2/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,UB500,,https://www.tp-link.com/es/home-networking/adapter/ub500/v3/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,UB5A,,https://www.tp-link.com/es/home-networking/adapter/ub5a/v3/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TBE400E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tbe400e/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TBE552E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tbe552e/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX20E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx20e/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX3000E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx3000e/v3/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX50E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx50e/v3/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TX55E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-tx55e/v4/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TXE72E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-txe72e/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,Archer TXE75E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-txe75e/v2/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/v14/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SF1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SG1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/v8/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SG1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/v10/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SG105,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/v6/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-SG108,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/v6/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WR1502X,,https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1502x/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WR1512X,,https://www.tp-link.com/es/home-networking/wifi-router/tl-wr1512x/v1/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
-Extracción,warning,listing,TL-WR802N,,https://www.tp-link.com/es/home-networking/wifi-router/tl-wr802n/v4/,Product no longer appears in any listing page; status set to not_listed,2026-11-27 20:19
+Extracción,info,nav,,,https://www.tp-link.com/es/deco-mesh-wifi/,Menu link is not a product listing; skipped (Deco Wi-Fi Mesh IA > Descubre Deco Wi-Fi Mesh),2026-12-04 14:54
+Extracción,info,nav,,,https://www.tp-link.com/es/explore/wifi-router/,Menu link is not a product listing; skipped (Routers > Guía de compra),2026-12-04 14:54
+Extracción,info,nav,,,https://www.tp-link.com/es/technology/gaming/,Menu link is not a product listing; skipped (Routers > Routers Gaming),2026-12-04 14:54
+Extracción,info,wtb,Deco BE68,,https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(3-pack)/,No retailer links published on the official site,2026-12-04 14:56
+Extracción,info,wtb,Deco BE68,,https://www.tp-link.com/es/home-networking/deco/deco-be68/v1%20(2-pack)/,No retailer links published on the official site,2026-12-04 14:56
+Extracción,info,wtb,Deco BE25,,https://www.tp-link.com/es/home-networking/deco/deco-be25/(eu)%20v1%20(1-pack)/,No retailer links published on the official site,2026-12-04 14:57
+Extracción,info,wtb,Deco BE22,,https://www.tp-link.com/es/home-networking/deco/deco-be22/v1%20(2-pack)/,No retailer links published on the official site,2026-12-04 14:57
+Extracción,info,wtb,Deco X10-5G,,https://www.tp-link.com/es/home-networking/deco/deco-x10-5g/,No retailer links published on the official site,2026-12-04 14:57
+Extracción,info,wtb,Deco X1500,,https://www.tp-link.com/es/home-networking/deco/deco-x1500/v1%20(1-pack)/,No retailer links published on the official site,2026-12-04 14:59
+Extracción,info,wtb,Archer BE700,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be700/,No retailer links published on the official site,2026-12-04 14:59
+Extracción,info,wtb,Archer BE450,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be450/,No retailer links published on the official site,2026-12-04 15:00
+Extracción,info,wtb,Archer BE220,,https://www.tp-link.com/es/home-networking/wifi-router/archer-be220/,No retailer links published on the official site,2026-12-04 15:00
+Extracción,info,wtb,Archer MR402-Outdoor,,https://www.tp-link.com/es/home-networking/5g-4g-router/archer-mr402-outdoor/,No retailer links published on the official site,2026-12-04 15:01
+Extracción,info,wtb,TL-MR110-Outdoor,,https://www.tp-link.com/es/home-networking/5g-4g-router/tl-mr110-outdoor/,No retailer links published on the official site,2026-12-04 15:01
+Extracción,info,wtb,RE405BE,,https://www.tp-link.com/es/home-networking/range-extender/re405be/,No retailer links published on the official site,2026-12-04 15:02
+Extracción,info,wtb,RE705X-Outdoor,,https://www.tp-link.com/es/home-networking/range-extender/re705x-outdoor/,No retailer links published on the official site,2026-12-04 15:02
+Extracción,warning,wtb,RE450,,https://www.tp-link.com/es/home-networking/range-extender/re450/,WTB links differ between listing (5) and detail page (0); union kept,2026-12-04 15:02
+Extracción,warning,wtb,RE315,,https://www.tp-link.com/es/home-networking/range-extender/re315/,WTB links differ between listing (4) and detail page (1); union kept,2026-12-04 15:02
+Extracción,info,wtb,M7400,,https://www.tp-link.com/es/home-networking/mifi/m7400/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SG608E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg608e/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SG605E,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg605e/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SG1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1008d/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SG1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg1005d/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SF1008D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1008d/,No retailer links published on the official site,2026-12-04 15:04
+Extracción,info,wtb,TL-SF1005D,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sf1005d/,No retailer links published on the official site,2026-12-04 15:05
+Extracción,info,wtb,TL-SG108,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg108/,No retailer links published on the official site,2026-12-04 15:05
+Extracción,info,wtb,TL-SG105,,https://www.tp-link.com/es/home-networking/soho-switch/tl-sg105/,No retailer links published on the official site,2026-12-04 15:05
+Extracción,info,wtb,UB5A,,https://www.tp-link.com/es/home-networking/adapter/ub5a/,No retailer links published on the official site,2026-12-04 15:05
+Extracción,info,wtb,Archer T2E,,https://www.tp-link.com/es/home-networking/pci-adapter/archer-t2e/,No retailer links published on the official site,2026-12-04 15:06
+Extracción,info,wtb,TL-WN881ND,,https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn881nd/,No retailer links published on the official site,2026-12-04 15:06
+Extracción,info,wtb,TL-WN781ND,,https://www.tp-link.com/es/home-networking/pci-adapter/tl-wn781nd/,No retailer links published on the official site,2026-12-04 15:06
+Extracción,info,wtb,TG-3468,,https://www.tp-link.com/es/home-networking/pci-adapter/tg-3468/,No retailer links published on the official site,2026-12-04 15:06
+Extracción,info,wtb,UB6A,,https://www.tp-link.com/es/home-networking/bluetooth-adapter/ub6a/,No retailer links published on the official site,2026-12-04 15:07
+Extracción,info,wtb,UA520C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua520c/,No retailer links published on the official site,2026-12-04 15:07
+Extracción,info,wtb,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,No retailer links published on the official site,2026-12-04 15:07
+Extracción,info,wtb,Tapo C465,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c465/,No retailer links published on the official site,2026-12-04 15:07
+Extracción,info,wtb,Tapo C245D,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c245d/,No retailer links published on the official site,2026-12-04 15:08
+Extracción,info,wtb,Tapo C410,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c410/v2%20(4-pack)/,No retailer links published on the official site,2026-12-04 15:09
+Extracción,info,wtb,TC82,,https://www.tp-link.com/es/home-networking/cloud-camera/tc82/,No retailer links published on the official site,2026-12-04 15:10
+Extracción,info,wtb,TC43,,https://www.tp-link.com/es/home-networking/cloud-camera/tc43/,No retailer links published on the official site,2026-12-04 15:10
+Extracción,warning,detail,Tapo C510W,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/,2 listing cards of this product share version 'V2' without pack label; each keeps its own listing WTB (official id 121099),2026-12-04 15:10
+Extracción,warning,detail,Tapo C510W,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c510w/,2 listing cards of this product share version 'V2' without pack label; each keeps its own listing WTB (official id 100015),2026-12-04 15:10
+Extracción,info,wtb,Tapo C250,,https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c250/,No retailer links published on the official site,2026-12-04 15:11
+Extracción,info,wtb,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,No retailer links published on the official site,2026-12-04 15:11
+Extracción,info,wtb,Tapo RV50 Omni,,https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv50-omni/,No retailer links published on the official site,2026-12-04 15:11
+Extracción,info,wtb,Tapo RV30 Max Plus Gen 2,,https://www.tp-link.com/es/smart-home/robot-vacuum/tapo-rv30-max-plus-gen-2/,No retailer links published on the official site,2026-12-04 15:11
+Extracción,info,wtb,Tapo RVA106,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva106/,No retailer links published on the official site,2026-12-04 15:11
+Extracción,info,wtb,Tapo RVA521,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva521/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo RVA460,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva460/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo RVA412,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva412/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo RVA411,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva411/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo RVA410,,https://www.tp-link.com/es/smart-home/robot-vacuum-accessory/tapo-rva410/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo P100MA,,https://www.tp-link.com/es/home-networking/smart-plug/tapo-p100ma/,No retailer links published on the official site,2026-12-04 15:12
+Extracción,info,wtb,Tapo L901-6,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l901-6/,No retailer links published on the official site,2026-12-04 15:13
+Extracción,info,wtb,Tapo L430P,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430p/,No retailer links published on the official site,2026-12-04 15:13
+Extracción,warning,detail,Tapo L430C,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1/,"Detail page shows a multi-pack instead of the single unit; detail WTB ignored, listing WTB kept",2026-12-04 15:13
+Extracción,info,wtb,Tapo L430C,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l430c/v1%20(4-pack)/,No retailer links published on the official site,2026-12-04 15:13
+Extracción,info,wtb,Tapo L530EA,,https://www.tp-link.com/es/home-networking/smart-bulb/tapo-l530ea/,No retailer links published on the official site,2026-12-04 15:14
+Extracción,warning,wtb,Archer C6,,https://bit.ly/3R2WZAh,"Retailer not in the known list, identified by icon: PcComponentes",2026-12-04 15:15
+Extracción,warning,wtb,Archer C6,,https://bit.ly/47YhjZy,"Retailer not in the known list, identified by icon: El Corte Inglés",2026-12-04 15:15
+Extracción,warning,wtb,Archer C6,,https://bit.ly/3RahScH,"Retailer not in the known list, identified by icon: MediaMarkt",2026-12-04 15:15
+Extracción,info,equivalence,TC60,,https://www.tp-link.com/es/home-networking/cloud-camera/tc60/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC82,,https://www.tp-link.com/es/home-networking/cloud-camera/tc82/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC43,,https://www.tp-link.com/es/home-networking/cloud-camera/tc43/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC40GW,,https://www.tp-link.com/es/home-networking/cloud-camera/tc40gw/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC65,,https://www.tp-link.com/es/home-networking/cloud-camera/tc65/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC46,,https://www.tp-link.com/es/home-networking/cloud-camera/tc46/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TC90G KIT,,https://www.tp-link.com/es/home-networking/cloud-camera/tc90g-kit/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TL61-5,,https://www.tp-link.com/es/home-networking/smart-bulb/tl61-5/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,equivalence,TL13E,,https://www.tp-link.com/es/home-networking/smart-bulb/tl13e/,Possible retail remodel without equivalence: please provide the equivalent Tapo model (config/model_equivalences.csv),2026-12-04 15:15
+Extracción,info,wtb,Halo H47BE,,https://www.mercusys.com/es/product/mesh/halo-h47be/v2/3-pack/,No retailer links published on the official site,2026-12-04 15:16
+Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/3-pack/,No retailer links published on the official site,2026-12-04 15:16
+Extracción,info,wtb,Halo H3600BE,,https://www.mercusys.com/es/product/mesh/halo-h3600be/v1/2-pack/,No retailer links published on the official site,2026-12-04 15:16
+Extracción,info,wtb,Halo S3,,https://www.mercusys.com/es/product/mesh/halo-s3/v1/2-pack/,No retailer links published on the official site,2026-12-04 15:17
+Extracción,info,wtb,MR27BE,,https://www.mercusys.com/es/product/wifi-router/mr27be/v2/,No retailer links published on the official site,2026-12-04 15:17
+Extracción,info,wtb,MT115,,https://www.mercusys.com/es/product/mobile-wifi/mt115/v1/,No retailer links published on the official site,2026-12-04 15:17
+Extracción,info,wtb,ME50G,,https://www.mercusys.com/es/product/range-extender/me50g/v1/,No retailer links published on the official site,2026-12-04 15:17
+Extracción,info,wtb,MP510 KIT,,https://www.mercusys.com/es/product/powerline-adapter/mp510-kit/v1/,No retailer links published on the official site,2026-12-04 15:17
+Extracción,info,wtb,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,No retailer links published on the official site,2026-12-04 15:18
+Extracción,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v1/,No retailer links published on the official site,2026-12-04 15:18
+Extracción,info,wtb,MS110P,,https://www.mercusys.com/es/product/switch/ms110p/v1/,No retailer links published on the official site,2026-12-04 15:18
+Extracción,info,wtb,MS108,,https://www.mercusys.com/es/product/switch/ms108/v1/,No retailer links published on the official site,2026-12-04 15:18
+Extracción,info,wtb,MC510,,https://www.mercusys.com/es/product/smart-camera/mc510/v1/,No retailer links published on the official site,2026-12-04 15:18
 Dato ausente,info,wtb,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 Dato ausente,info,data_quality,UA430C,,https://www.tp-link.com/es/home-networking/usb-c-hub-and-converter/ua430c/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,UA430C,,https://www.amazon.es/TP-Link-UA430C-Memory-microSD-Simultaneous/dp/B0DT1LZ162,Amazon: No verificable (bloqueo tienda),2026-11-27T20:24:42
@@ -205,8 +175,8 @@ URL no resuelta,warning,verify,MA86XE,,https://www.pccomponentes.com/mercusys-ma
 Dato ausente,info,data_quality,MU6H,,https://www.mercusys.com/es/product/adapter/mu6h/v1/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,MU6H,,https://www.amazon.es/dp/B0892CXYBZ?maas=maas_adg_678FF27EEBD6CCA5DE7B88D9F020B4AE_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:53:13
 URL no resuelta,warning,verify,MU6H,,https://www.pccomponentes.com/mercurys-mu6h-adaptador-wifi-usb-20-ac650-alta-ganancia,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:53:13
-Dato ausente,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,La web oficial no publica enlaces de Dónde comprar para esta variante,
-Dato ausente,info,data_quality,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v2/,Sin subcategoría en la web oficial,
+Dato ausente,info,wtb,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
+Dato ausente,info,data_quality,MW150US,,https://www.mercusys.com/es/product/adapter/mw150us/v1/,Sin subcategoría en la web oficial,
 URL no resuelta,warning,verify,MW150US,,https://www.amazon.es/MERCUSYS-MW150US-N150-Adaptador-inal%C3%A1mbrico/dp/B086KGTVF5,Amazon: No verificable (bloqueo tienda),2026-11-27T20:25:31
 URL no resuelta,warning,verify,MW150US,,https://www.pccomponentes.com/mercusys-mw150us-adaptador-inalambrico-n150,PcComponentes: No verificable (bloqueo tienda),2026-11-27T20:25:28
 Dato ausente,info,wtb,MW300UM,,https://www.mercusys.com/es/product/adapter/mw300um/v1/,La web oficial no publica enlaces de Dónde comprar para esta variante,
@@ -808,6 +778,8 @@ URL no resuelta,warning,verify,M7010,,https://www.mediamarkt.es/es/product/_rout
 URL no resuelta,warning,verify,M7010,,https://www.pccomponentes.com/tp-link-m7010-router-movil-wifi-4g-lte,PcComponentes: No verificable (bloqueo tienda),2026-11-27T15:14:46
 URL no resuelta,warning,verify,M7200,,https://www.amazon.es/dp/B079GZNQ2B?maas=maas_adg_410AAD9256DF425EB6078F455345629E_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 URL no resuelta,warning,verify,M7350,,https://www.amazon.es/dp/B01EK8CVHW?maas=maas_adg_4EA3B435004043CFCAAEF3C481A021C4_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
+URL no resuelta,warning,verify,M7350,,https://www.mediamarkt.es/es/product/_router-inalambrico-m7350-tp-link-150-mbps-negro-179656698.html,MediaMarkt: No verificable (bloqueo tienda),2026-12-04T15:18:45
+URL no resuelta,warning,verify,M7350,,https://www.pccomponentes.com/tp-link-m7350-punto-de-acceso-movil-4g,PcComponentes: No verificable (bloqueo tienda),2026-12-04T15:18:43
 URL no resuelta,warning,verify,M7352,,https://www.amazon.es/dp/B0GKH3WGBG?maas=maas_adg_5B1CA25E073A97F356276C1BFA600DD3_afap_abs&ref_=aa_maas&tag=maas,Amazon: No verificable (bloqueo tienda),2026-11-27T15:17:22
 Dato ausente,info,wtb,M7400,,https://www.tp-link.com/es/home-networking/mifi/m7400/,La web oficial no publica enlaces de Dónde comprar para esta variante,
 URL no resuelta,warning,verify,M7400,,https://www.amazon.es/TP%E2%80%91Link-M7400-LTE%E2%80%91Advanced-300-Mbps-Dispositivos/dp/B0FWD4HWK5,Amazon: No verificable (bloqueo tienda),2026-11-27T20:23:23
