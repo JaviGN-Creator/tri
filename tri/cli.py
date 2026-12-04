@@ -77,6 +77,7 @@ def main(argv=None) -> int:
     az.add_argument("--no-catalog", action="store_true")
     cd = sub.add_parser("copy-db", help="Copy every table into TRI_DATABASE_URL (additive, never overwrites)")
     cd.add_argument("--source", default=None, help="source database URL (default: data/tri.db)")
+    sub.add_parser("db-check", help="Explain whether TRI_DATABASE_URL connects (never prints secrets)")
     asq = sub.add_parser("apply-sql", help="Run a SQL script (e.g. supabase/web_access.sql) on TRI_DATABASE_URL")
     asq.add_argument("file")
     ra = sub.add_parser("run-all")
@@ -98,6 +99,13 @@ def main(argv=None) -> int:
             return 2
         stats = copy_database(source, init_db())
         print(json.dumps(stats, indent=2))
+    elif a.cmd == "db-check":
+        import os
+        from tri.db.check import check_database
+        ok, lines = check_database(os.environ.get("TRI_DATABASE_URL", ""))
+        for line in lines:
+            print(("::error::" + line[7:]) if line.startswith("ERROR: ") and os.environ.get("GITHUB_ACTIONS") else line)
+        return 0 if ok else 1
     elif a.cmd == "apply-sql":
         from tri.db.copy import apply_sql_file
         from tri.db.session import get_engine

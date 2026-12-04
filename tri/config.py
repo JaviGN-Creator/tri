@@ -28,13 +28,29 @@ def _f(name: str, default: float) -> float:
 
 
 def normalize_db_url(url: str) -> str:
-    """Accept the connection string exactly as Supabase shows it (postgresql://… or postgres://…) and
-    select the psycopg 3 driver, which is the one installed."""
+    """Accept the connection string exactly as Supabase shows it (postgresql://… or postgres://…), select the
+    psycopg 3 driver (the one installed) and percent-encode a password that contains @ / ? # [ ] or spaces,
+    which would otherwise break the URL."""
+    from urllib.parse import quote
+
     url = url.strip()
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
-            return "postgresql+psycopg://" + url[len(prefix):]
-    return url
+            url = "postgresql+psycopg://" + url[len(prefix):]
+            break
+    if not url.startswith("postgresql"):
+        return url
+    scheme, rest = url.split("://", 1)
+    # The credentials end at the LAST "@" before the host (passwords may contain "@").
+    slash = rest.find("/", rest.rfind("@") + 1) if "@" in rest else -1
+    netloc, path = (rest[:slash], rest[slash:]) if slash >= 0 else (rest, "")
+    if "@" not in netloc:
+        return url
+    creds, host = netloc.rsplit("@", 1)
+    if ":" in creds:
+        user, password = creds.split(":", 1)
+        creds = f"{user}:{quote(password, safe='%!$&()*+,;=-._~')}"
+    return f"{scheme}://{creds}@{host}{path}"
 
 
 @dataclass(frozen=True)
