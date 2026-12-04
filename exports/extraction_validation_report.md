@@ -1,8 +1,8 @@
 # Informe de extracción y validación · TP-Link España
 
-- Ejecución del catálogo: #9, estado **completed**, inicio 2026-11-27 20:18 UTC, fin 2026-11-27 20:19 UTC
-- Verificación de enlaces: #11, 2026-11-27 20:25 UTC
-- Estadísticas de la ejecución: `{"products": 371, "variants": 422, "listings": 831, "new_listings": 1, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 30, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 0, "nav_links": 58}`
+- Ejecución del catálogo: #12, estado **completed**, inicio 2026-12-04 14:54 UTC, fin 2026-12-04 15:15 UTC
+- Verificación de enlaces: #14, 2026-12-04 15:18 UTC
+- Estadísticas de la ejecución: `{"products": 371, "variants": 422, "listings": 833, "new_listings": 2, "removed_listings": 0, "eol_flagged": 0, "no_longer_listed": 0, "equivalences_linked": 9, "canonical_missing": [], "unmapped_candidates": ["TC40GW", "TC43", "TC46", "TC60", "TC65", "TC82", "TC90G KIT", "TL13E", "TL61-5"], "listing_pages": 40, "http_requests": 498, "nav_links": 58}`
 
 ## Método
 
@@ -16,14 +16,14 @@
 
 | Sección | Productos | Variantes | Enlaces | Productos sin enlaces |
 |---|---|---|---|---|
-| Redes | 267 | 305 | 603 | 2 |
+| Redes | 267 | 305 | 605 | 2 |
 | Smart Home | 153 | 175 | 389 | 8 |
 
-Tipos de enlace: product: 967, search: 25
+Tipos de enlace: product: 969, search: 25
 
-Estado de verificación de enlaces: No verificable (bloqueo tienda): 858, Verificado: 121, No verificable (robots.txt): 12, Roto (404): 1
+Estado de verificación de enlaces: No verificable (bloqueo tienda): 860, Verificado: 121, No verificable (robots.txt): 12, Roto (404): 1
 
-Incidencias registradas: 0 errores, 40 avisos, 84 notas.
+Incidencias registradas: 0 errores, 10 avisos, 84 notas.
 
 ## Productos excluidos de las exportaciones
 
@@ -88,15 +88,13 @@ Para variantes sin ningún enlace en la web oficial se buscaron fichas en Amazon
 
 ## Validación con productos de prueba
 
-Comparación entre lo extraído y lo que muestra el popup "Dónde Comprar" al pulsarlo en un navegador real (Chromium + Playwright).
-
 | Modelo | Variante | Enlaces extraídos | Enlaces en el popup | Coinciden |
 |---|---|---|---|---|
-| Tapo C200 | — | 2 | 2 | Sí |
-| Tapo C260 | — | 5 | 5 | Sí |
-| Deco BE65 | Paquete de 1 | 2 | 2 | Sí |
-| Deco BE65 | Paquete de 2 | 5 | 5 | Sí |
-| Deco BE65 | Paquete de 3 | 3 | 3 | Sí |
+| Tapo C200 | — | 2 | no comprobado | — |
+| Tapo C260 | — | 5 | no comprobado | — |
+| Deco BE65 | Paquete de 1 | 2 | no comprobado | — |
+| Deco BE65 | Paquete de 2 | 5 | no comprobado | — |
+| Deco BE65 | Paquete de 3 | 3 | no comprobado | — |
 
 **Tapo C200** (https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c200/)
 

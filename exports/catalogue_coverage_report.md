@@ -33,7 +33,7 @@ Cada categoría y subcategoría del menú y lo que se extrajo de ella.
 | Redes | Wi-Fi Mesh Halo | Wi-Fi 6 Mesh | 4 | 8 | 8 | 0 | 14 |
 | Redes | Wi-Fi Mesh Halo | Wi-Fi 7 Mesh | 2 | 4 | 3 | 1 | 4 |
 | Redes | Wi-Fi Mesh Halo | — | 1 | 2 | 2 | 0 | 2 |
-| Redes | Wi-Fi Portátil | — | 11 | 11 | 11 | 0 | 19 |
+| Redes | Wi-Fi Portátil | — | 11 | 11 | 11 | 0 | 21 |
 | Smart Home | Cámara de Vigilancia | — | 80 | 85 | 84 | 1 | 176 |
 | Smart Home | Cámaras Inteligentes | — | 3 | 3 | 3 | 0 | 5 |
 | Smart Home | Enchufe Inteligente | — | 8 | 13 | 13 | 0 | 40 |
