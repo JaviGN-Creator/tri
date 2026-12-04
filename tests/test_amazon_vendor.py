@@ -27,6 +27,9 @@ def test_config_accounts_and_marketplace():
     for v in ("ES", "es-ES", "Amazon.es", "Spain (A1RKKUPIHCS9HS)", "SPAPI_MARKETPLACE=A1RKKUPIHCS9HS", " 'Spain' "):
         assert resolve_marketplace(v) == "A1RKKUPIHCS9HS", v
     assert load_config({**ENV, "SP_API_REGION": "EU-West-1"}).region == "eu"
+    alt = load_config({"LWA_CLIENT_ID": "a", "LWA_CLIENT_SECRET": "b", "VENDOR_SPAIN_REFRESH_TOKEN": "t1",
+                       "VENDOR_ES_REFRESH_TOKEN": "t2", "SP_API_REGION": "eu", "MARKETPLACE_ID": "A1RKKUPIHCS9HS"})
+    assert [a.label for a in alt.accounts] == ["es", "spain"] and alt.client_id == "a"
     with pytest.raises(ConfigError):
         load_config({"SPAPI_CLIENT_ID": "x"})
 

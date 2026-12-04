@@ -44,12 +44,12 @@ jobs:
         run: pip install -r requirements.txt 'psycopg[binary]>=3.1'
       - name: Amazon SP-API
         env:
-          SPAPI_CLIENT_ID: ${{ secrets.SPAPI_CLIENT_ID }}
-          SPAPI_CLIENT_SECRET: ${{ secrets.SPAPI_CLIENT_SECRET }}
-          SPAPI_REFRESH_TOKEN_SPAIN: ${{ secrets.SPAPI_REFRESH_TOKEN_SPAIN }}
-          SPAPI_REFRESH_TOKEN_ES: ${{ secrets.SPAPI_REFRESH_TOKEN_ES }}
+          SPAPI_CLIENT_ID: ${{ secrets.SPAPI_CLIENT_ID || secrets.LWA_CLIENT_ID }}
+          SPAPI_CLIENT_SECRET: ${{ secrets.SPAPI_CLIENT_SECRET || secrets.LWA_CLIENT_SECRET }}
+          SPAPI_REFRESH_TOKEN_SPAIN: ${{ secrets.SPAPI_REFRESH_TOKEN_SPAIN || secrets.VENDOR_SPAIN_REFRESH_TOKEN }}
+          SPAPI_REFRESH_TOKEN_ES: ${{ secrets.SPAPI_REFRESH_TOKEN_ES || secrets.VENDOR_ES_REFRESH_TOKEN }}
           SP_API_REGION: ${{ secrets.SP_API_REGION }}
-          SPAPI_MARKETPLACE: ${{ secrets.SPAPI_MARKETPLACE }}
+          SPAPI_MARKETPLACE: ${{ secrets.SPAPI_MARKETPLACE || secrets.MARKETPLACE_ID }}
           TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
           MODE: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'sync' }}
           DAYS: ${{ inputs.days || '14' }}

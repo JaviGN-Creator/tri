@@ -21,6 +21,23 @@ MARKETPLACES = {"es": "A1RKKUPIHCS9HS", "spain": "A1RKKUPIHCS9HS", "españa": "A
                 "espana": "A1RKKUPIHCS9HS", "amazones": "A1RKKUPIHCS9HS", "eses": "A1RKKUPIHCS9HS",
                 "www.amazon.es": "A1RKKUPIHCS9HS"}
 TOKEN_PREFIX = "SPAPI_REFRESH_TOKEN_"
+# Alternative names (as in the Vendor Central app notes): LWA_CLIENT_ID, LWA_CLIENT_SECRET,
+# VENDOR_<LABEL>_REFRESH_TOKEN, MARKETPLACE_ID.
+ALIASES = {"SPAPI_CLIENT_ID": "LWA_CLIENT_ID", "SPAPI_CLIENT_SECRET": "LWA_CLIENT_SECRET",
+           "SPAPI_MARKETPLACE": "MARKETPLACE_ID"}
+VENDOR_TOKEN_RE = re.compile(r"^VENDOR_([A-Z0-9]+)_REFRESH_TOKEN$")
+
+
+def _with_aliases(env) -> dict:
+    out = dict(env)
+    for main, alt in ALIASES.items():
+        if not out.get(main, "").strip() and out.get(alt, "").strip():
+            out[main] = out[alt]
+    for k, v in env.items():
+        m = VENDOR_TOKEN_RE.match(k)
+        if m and v.strip() and not out.get(TOKEN_PREFIX + m.group(1), "").strip():
+            out[TOKEN_PREFIX + m.group(1)] = v
+    return out
 
 
 class ConfigError(RuntimeError):
@@ -66,6 +83,7 @@ def resolve_marketplace(value: str | None) -> str:
 
 
 def load_config(env=os.environ) -> SpApiConfig:
+    env = _with_aliases(env)
     missing = [k for k in ("SPAPI_CLIENT_ID", "SPAPI_CLIENT_SECRET") if not env.get(k, "").strip()]
     if missing:
         raise ConfigError("Missing environment variables: " + ", ".join(missing))
