@@ -1,6 +1,6 @@
 # Amazon SP-API: acceso por cuenta
 
-Generado: 2026-12-04T15:10:54+00:00 UTC
+Generado: 2026-12-04T16:22:29+00:00 UTC
 
 **No se pudo leer la configuración:** Missing environment variables: SPAPI_CLIENT_ID, SPAPI_CLIENT_SECRET
 
