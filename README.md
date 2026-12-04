@@ -15,6 +15,7 @@ los principios del proyecto.
 | Plataforma web (Product Master, Dónde comprar; login con Supabase) | ✅ | `web/` · [guía](web/README.md) |
 | Fichas de tienda: precio, stock, opiniones y contenido (pilares Price, Trust y Content del scorecard) | ✅ parcial: solo tiendas que permiten la lectura | `tri/modules/retail_pages/` |
 | Cobertura de datos del scorecard (qué falta por tienda y pilar, y por qué) | ✅ | `tri/modules/retail_pages/coverage.py` · web: *Cobertura de datos* |
+| Amazon Vendor (SP-API): ventas, tráfico, inventario, Net PPM, previsión y catálogo por ASIN, mapeado al Product Master | ✅ (requiere Supabase para guardar datos) | `tri/modules/amazon_vendor/` · [guía](docs/amazon_vendor.md) · web: *Amazon Vendor* |
 | Promociones, analytics, alertas | pendiente (huecos en la web) | — |
 
 Componentes reutilizables para los siguientes módulos: `tri/core/http.py` (cliente HTTP con ritmo humano,
@@ -83,6 +84,8 @@ y datos en vivo: ver [web/README.md](web/README.md).
 
 `.github/workflows/catalogue-weekly.yml` ejecuta `run-all` cada lunes y guarda las exportaciones en el
 repositorio. Si se define el secreto `TRI_DATABASE_URL` (p. ej. Supabase), escribe directamente en esa base de datos.
+
+`.github/workflows/amazon-vendor.yml` sincroniza Amazon Vendor cada día (ver [docs/amazon_vendor.md](docs/amazon_vendor.md)).
 
 ## Reglas de datos
 

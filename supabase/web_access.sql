@@ -11,7 +11,9 @@ declare t text;
 begin
   foreach t in array array['brands','categories','products','model_equivalences','product_categories',
                            'product_variants','retailers','retailer_listings','url_history','scraping_runs',
-                           'page_checkpoints','extraction_errors','listing_observations']
+                           'page_checkpoints','extraction_errors','listing_observations',
+                           'amazon_report_requests','amazon_vendor_metrics','amazon_catalog_items',
+                           'amazon_catalog_observations']
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon', t);
@@ -29,3 +31,10 @@ alter view public.web_runs set (security_invoker = on);
 alter view public.web_observations set (security_invoker = on);
 revoke all on public.web_variants, public.web_listings, public.web_runs, public.web_observations from anon;
 grant select on public.web_variants, public.web_listings, public.web_runs, public.web_observations to authenticated;
+
+-- Amazon Vendor (SP-API) views.
+alter view public.web_amazon_daily set (security_invoker = on);
+alter view public.web_amazon_items set (security_invoker = on);
+alter view public.web_amazon_access set (security_invoker = on);
+revoke all on public.web_amazon_daily, public.web_amazon_items, public.web_amazon_access from anon;
+grant select on public.web_amazon_daily, public.web_amazon_items, public.web_amazon_access to authenticated;

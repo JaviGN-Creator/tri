@@ -12,6 +12,8 @@
     python -m tri.cli export
     python -m tri.cli export-web       # data snapshot for the web platform (web/data/catalogue.json)
     python -m tri.cli export-images    # product thumbnails from the official sites (web/img/products/)
+    python -m tri.cli amazon-check     # which SP-API vendor reports each account may use (needs SPAPI_* env)
+    python -m tri.cli amazon-sync [--days 14] [--reports sales_manufacturing,traffic] [--no-catalog]
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
 """
 from __future__ import annotations
@@ -65,6 +67,12 @@ def main(argv=None) -> int:
     sl = sub.add_parser("import-search-links", help="Import links found by web search (source: search)")
     sl.add_argument("file", nargs="?")
     sl.add_argument("--no-check", action="store_true", help="Do not request the pages")
+    sub.add_parser("amazon-check", help="Amazon SP-API: record which vendor reports/APIs each account may use")
+    az = sub.add_parser("amazon-sync", help="Amazon SP-API: vendor reports + catalog, mapped to the Product Master")
+    az.add_argument("--days", type=int, default=14, help="Days of daily reports to (re)load, up to 1460")
+    az.add_argument("--reports", help="Comma separated report keys (default: all sync reports)")
+    az.add_argument("--account", help="Comma separated account labels (default: all)")
+    az.add_argument("--no-catalog", action="store_true")
     ra = sub.add_parser("run-all")
     ra.add_argument("--no-verify", action="store_true")
     a = ap.parse_args(argv)
@@ -93,6 +101,21 @@ def main(argv=None) -> int:
             print(json.dumps(export_all(), indent=2, ensure_ascii=False))
             from tri.exports.images import export_images
             print(json.dumps(export_images(), indent=2, ensure_ascii=False))
+    elif a.cmd in ("amazon-check", "amazon-sync"):
+        from tri.modules.amazon_vendor.config import ConfigError
+        from tri.modules.amazon_vendor.pipeline import run as amazon_run
+        try:
+            if a.cmd == "amazon-check":
+                res = amazon_run(mode="check")
+            else:
+                res = amazon_run(mode="sync", days=a.days, catalog=not a.no_catalog,
+                                 keys=[x.strip() for x in a.reports.split(",")] if a.reports else None,
+                                 only_accounts=[x.strip().lower() for x in a.account.split(",")] if a.account else None)
+        except ConfigError as exc:
+            print(f"Amazon SP-API not configured: {exc}")
+            return 2
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0 if any(v == "auth_ok" for v in res["accounts"].values()) else 1
     elif a.cmd == "scrape-mercusys":
         from tri.modules.catalogue_mercusys_es.pipeline import MercusysPipeline
         only = [x.strip() for x in a.only.split(",")] if a.only else None

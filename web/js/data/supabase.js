@@ -5,7 +5,9 @@ const PAGE = 1000; // PostgREST default max rows per request
 async function fetchAll(client, view, orderBy) {
   const rows = [];
   for (let from = 0; ; from += PAGE) {
-    const { data, error } = await client.from(view).select("*").order(orderBy).range(from, from + PAGE - 1);
+    let query = client.from(view).select("*");
+    for (const col of [orderBy].flat()) query = query.order(col);
+    const { data, error } = await query.range(from, from + PAGE - 1);
     if (error) throw new Error(`Supabase (${view}): ${error.message}`);
     rows.push(...data);
     if (data.length < PAGE) return rows;
@@ -20,4 +22,13 @@ export async function loadSupabase(client) {
     fetchAll(client, "web_observations", "listing_id"),
   ]);
   return { variants, listings, runs, observations, generated_at: new Date().toISOString() };
+}
+
+export async function loadAmazonSupabase(client) {
+  const [daily, items, access] = await Promise.all([
+    fetchAll(client, "web_amazon_daily", ["day", "account", "asin"]),
+    fetchAll(client, "web_amazon_items", "asin"),
+    fetchAll(client, "web_amazon_access", ["account", "report_key"]),
+  ]);
+  return { daily, items, access };
 }
