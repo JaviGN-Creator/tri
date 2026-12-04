@@ -3,7 +3,7 @@
 
 import { h, clear } from "./core/dom.js";
 
-const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 export async function initAuth() {
   const cfg = window.TRI_CONFIG || {};
