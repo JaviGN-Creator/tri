@@ -7,3 +7,6 @@ data/ui_check.json
 .pytest_cache/
 # Amazon Vendor data (commercially sensitive, repository is public)
 web/data/amazon.json
+
+# Amazon.es browser profile (cookies of the page reader)
+data/amazon_browser_profile/

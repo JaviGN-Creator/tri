@@ -134,11 +134,71 @@ def amazon_views(pg: bool) -> dict[str, str]:
     }
 
 
+def amazon_page_views(pg: bool) -> dict[str, str]:
+    """Amazon.es product pages (amazon_pages module): latest read per ASIN with its Product Master link, the
+    offers of that read, reviews seen, and a 90-day history of price / Buy Box / ratings."""
+    since = "CURRENT_TIMESTAMP - INTERVAL '90 days'" if pg else "datetime('now', '-90 days')"
+    # Product Master link: Catalog Items mapping (SP-API) first, otherwise the official Where to Buy link.
+    product = """
+        LEFT JOIN amazon_catalog_items ci ON ci.asin = x.asin
+        LEFT JOIN (SELECT l.asin, MIN(l.variant_id) AS variant_id FROM retailer_listings l
+                   JOIN retailers r ON r.id = l.retailer_id
+                   WHERE r.name = 'Amazon' AND l.asin IS NOT NULL AND l.active = TRUE GROUP BY l.asin) wl
+             ON wl.asin = x.asin
+        LEFT JOIN product_variants wv ON wv.id = COALESCE(ci.variant_id, wl.variant_id)
+        LEFT JOIN products p ON p.id = COALESCE(ci.product_id, wv.product_id)
+        LEFT JOIN products cp ON cp.id = p.canonical_product_id
+        LEFT JOIN brands b ON b.id = COALESCE(cp.brand_id, p.brand_id)
+    """
+    return {
+        "web_amazon_pages": f"""
+            SELECT x.asin, a.status AS last_status, a.status_detail AS last_status_detail,
+                   a.observed_at AS last_attempt_at, d.observed_at AS data_observed_at, d.page_url,
+                   d.title, d.price, d.list_price, d.list_price_type, d.availability, d.availability_status,
+                   d.has_buybox, d.buybox_seller, d.buybox_seller_id, d.buybox_ships_from, d.sold_by_amazon,
+                   d.other_offers_count, d.other_offers_from, d.offers_read, d.coupon, d.promotion, d.deal_badge,
+                   d.amazons_choice, d.best_seller_badge, d.bought_last_month,
+                   d.rating, d.rating_count, d.rating_histogram, d.bullet_count, d.description_chars,
+                   d.has_aplus, d.has_brand_story, d.image_count, d.video_count, d.has_video, d.has_variations,
+                   d.main_image, d.brand AS amazon_brand, d.model_number, d.sales_rank, d.sales_rank_category,
+                   d.delivery_location,
+                   COALESCE(cp.id, p.id) AS product_id, COALESCE(ci.variant_id, wl.variant_id) AS variant_id,
+                   COALESCE(cp.model, p.model) AS model, b.name AS brand, p.main_section AS section,
+                   CASE WHEN ci.product_id IS NOT NULL THEN ci.mapping_method
+                        WHEN wl.variant_id IS NOT NULL THEN 'wtb_link' ELSE 'unmapped' END AS mapping_method
+            FROM (SELECT asin, MAX(id) AS id FROM amazon_page_observations GROUP BY asin) x
+            JOIN amazon_page_observations a ON a.id = x.id
+            LEFT JOIN (SELECT asin, MAX(id) AS id FROM amazon_page_observations WHERE status = 'ok'
+                       GROUP BY asin) xd ON xd.asin = x.asin
+            LEFT JOIN amazon_page_observations d ON d.id = xd.id
+            {product}
+        """,
+        "web_amazon_offers": """
+            SELECT o.asin, o.observed_at, o.position, o.is_buybox, o.seller, o.seller_id, o.price, o.condition,
+                   o.ships_from, o.fba, o.seller_rating, o.seller_ratings_count, o.seller_positive_pct, o.delivery
+            FROM amazon_offer_observations o
+            JOIN (SELECT asin, MAX(observation_id) AS oid FROM amazon_offer_observations GROUP BY asin) x
+                 ON x.oid = o.observation_id
+        """,
+        "web_amazon_reviews": """
+            SELECT asin, review_id, rating, title, body, review_date, country, verified, helpful_votes, variant,
+                   translated, first_seen, last_seen
+            FROM amazon_reviews
+        """,
+        "web_amazon_page_history": f"""
+            SELECT asin, observed_at, price, list_price, has_buybox, buybox_seller, sold_by_amazon,
+                   other_offers_count, other_offers_from, availability_status, rating, rating_count, sales_rank
+            FROM amazon_page_observations
+            WHERE status = 'ok' AND observed_at >= {since}
+        """,
+    }
+
+
 def create_views(engine) -> None:
     """(Re)create the web views. Idempotent and non-destructive: views hold no data."""
     pg = engine.dialect.name == "postgresql"
     with engine.begin() as conn:
-        for name, sql in {**WEB_VIEWS, **amazon_views(pg)}.items():
+        for name, sql in {**WEB_VIEWS, **amazon_views(pg), **amazon_page_views(pg)}.items():
             if pg:
                 conn.execute(text(f"CREATE OR REPLACE VIEW {name} WITH (security_invoker = on) AS {sql}"))
             else:

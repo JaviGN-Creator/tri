@@ -4,6 +4,7 @@ import { buildCatalogue } from "./model.js";
 import { loadLocal } from "./local.js";
 import { loadSupabase, loadAmazonSupabase } from "./supabase.js";
 import { normaliseAmazon } from "./amazon.js";
+import { normalisePages } from "./amazonPages.js";
 
 const THUMBS = "img/products/";
 
@@ -31,7 +32,7 @@ export function applyThumbnails(cat, manifest) {
   return cat;
 }
 
-/** Amazon Vendor data is optional: missing views or snapshot just leave the section empty. */
+/** Amazon data (Vendor SP-API + Amazon.es product pages) is optional: missing views or snapshot just leave the section empty. */
 async function loadAmazon(auth) {
   try {
     if (auth.mode === "supabase") return await loadAmazonSupabase(auth.client);
@@ -52,5 +53,6 @@ export async function loadCatalogue(auth) {
   const cat = applyThumbnails(buildCatalogue(raw), thumbs);
   cat.mode = auth.mode;
   cat.amazon = normaliseAmazon(amazon);
+  cat.amazonPages = normalisePages(amazon);
   return cat;
 }

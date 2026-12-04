@@ -34,8 +34,9 @@ RETAILER_SOURCES: dict[str, RetailerSource] = {
                                  "Informes del KAM o feed de afiliados (Tradedoubler)."),
     "PcComponentes": RetailerSource(None, NO_SOURCE_BLOCKS,
                                     "Informes del KAM o feed de afiliados (Awin)."),
-    "Amazon": RetailerSource(None, "La web muestra captcha a visitas automatizadas.",
-                             "API de Amazon cuando las claves estén guardadas como secretos."),
+    "Amazon": RetailerSource(None, "Desde la nube Amazon muestra captcha. Las fichas se leen aparte, desde un "
+                                   "ordenador en España (sección «Amazon.es: fichas»).",
+                             "python -m tri.cli amazon-pages (docs/amazon_pages.md)."),
 }
 
 DEFAULT_SOURCE = RetailerSource("schema_org_jsonld")

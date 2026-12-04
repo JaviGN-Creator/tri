@@ -12,6 +12,7 @@
     python -m tri.cli export
     python -m tri.cli export-web       # data snapshot for the web platform (web/data/catalogue.json)
     python -m tri.cli export-images    # product thumbnails from the official sites (web/img/products/)
+    python -m tri.cli amazon-pages [--limit 80] [--asins B0..,B0..] [--headed]   # Amazon.es pages (run in Spain)
     python -m tri.cli amazon-check     # which SP-API vendor reports each account may use (needs SPAPI_* env)
     python -m tri.cli amazon-sync [--days 14] [--reports sales_manufacturing,traffic] [--no-catalog]
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
@@ -75,6 +76,15 @@ def main(argv=None) -> int:
     az.add_argument("--reports", help="Comma separated report keys (default: all sync reports)")
     az.add_argument("--account", help="Comma separated account labels (default: all)")
     az.add_argument("--no-catalog", action="store_true")
+    ap_ = sub.add_parser("amazon-pages", help="Amazon.es product pages: price, Buy Box, sellers, content, reviews")
+    ap_.add_argument("--limit", type=int, default=80, help="products per run (default 80)")
+    ap_.add_argument("--asins", help="only these ASINs, comma-separated")
+    ap_.add_argument("--headed", action="store_true", help="show the browser window")
+    ap_.add_argument("--channel", help="browser channel, e.g. msedge or chrome (default: Playwright Chromium)")
+    ap_.add_argument("--no-offers", action="store_true", help="do not open the 'Otros vendedores' panel")
+    ap_.add_argument("--min-delay", type=float, default=25)
+    ap_.add_argument("--max-delay", type=float, default=60)
+    ap_.add_argument("--allow-local-db", action="store_true", help="write to data/tri.db (development only)")
     cd = sub.add_parser("copy-db", help="Copy every table into TRI_DATABASE_URL (additive, never overwrites)")
     cd.add_argument("--source", default=None, help="source database URL (default: data/tri.db)")
     sub.add_parser("db-check", help="Explain whether TRI_DATABASE_URL connects (never prints secrets)")
@@ -130,6 +140,17 @@ def main(argv=None) -> int:
             print(json.dumps(export_all(), indent=2, ensure_ascii=False))
             from tri.exports.images import export_images
             print(json.dumps(export_images(), indent=2, ensure_ascii=False))
+    elif a.cmd == "amazon-pages":
+        from tri.modules.amazon_pages.pipeline import LocalDatabaseRefused, observe
+        try:
+            stats = observe(limit=a.limit, only=a.asins.split(",") if a.asins else None, headless=not a.headed,
+                            offers=not a.no_offers, delay=(a.min_delay, max(a.min_delay, a.max_delay)),
+                            allow_local_db=a.allow_local_db, channel=a.channel)
+        except LocalDatabaseRefused as e:
+            print(e)
+            return 2
+        print(json.dumps(stats, indent=2, ensure_ascii=False))
+        return 3 if stats["captcha"] else 0
     elif a.cmd in ("amazon-check", "amazon-sync"):
         from tri.modules.amazon_vendor.config import ConfigError
         from tri.modules.amazon_vendor.pipeline import run as amazon_run

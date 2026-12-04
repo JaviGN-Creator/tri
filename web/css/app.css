@@ -401,3 +401,13 @@ td.cov.high strong { color: var(--ok); }
 td.cov.mid strong { color: var(--warn); }
 td.cov.low strong { color: var(--bad); }
 td.chips .chip { margin: 0 4px 4px 0; white-space: nowrap; }
+
+/* Amazon.es product pages */
+table.clickable tbody tr { cursor: pointer; }
+table.clickable tbody tr:hover, table.clickable tbody tr:focus { background: var(--hair); outline: none; }
+.histo { display: grid; gap: 4px; max-width: 420px; margin-bottom: 12px; }
+.histo-row { display: grid; grid-template-columns: 32px 1fr 44px; gap: 8px; align-items: center; }
+.histo-bar { height: 8px; border-radius: 4px; background: var(--hair); overflow: hidden; }
+.histo-bar > div { height: 100%; background: var(--teal, #4ACBD6); }
+.review { border-top: 1px solid var(--hair); padding: 10px 0; }
+.review p { margin: 6px 0 0; }

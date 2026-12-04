@@ -1,0 +1,1 @@
+playwright>=1.49   # browser for tri/modules/amazon_pages (run on a computer in Spain)

@@ -24,11 +24,18 @@ export async function loadSupabase(client) {
   return { variants, listings, runs, observations, generated_at: new Date().toISOString() };
 }
 
+/** A view that does not exist yet (module not run on this database) gives no rows instead of an error. */
+const optional = (p) => p.catch((err) => { console.warn(err.message || err); return []; });
+
 export async function loadAmazonSupabase(client) {
-  const [daily, items, access] = await Promise.all([
-    fetchAll(client, "web_amazon_daily", ["day", "account", "asin"]),
-    fetchAll(client, "web_amazon_items", "asin"),
-    fetchAll(client, "web_amazon_access", ["account", "report_key"]),
+  const [daily, items, access, pages, offers, reviews, history] = await Promise.all([
+    optional(fetchAll(client, "web_amazon_daily", ["day", "account", "asin"])),
+    optional(fetchAll(client, "web_amazon_items", "asin")),
+    optional(fetchAll(client, "web_amazon_access", ["account", "report_key"])),
+    optional(fetchAll(client, "web_amazon_pages", "asin")),
+    optional(fetchAll(client, "web_amazon_offers", ["asin", "position"])),
+    optional(fetchAll(client, "web_amazon_reviews", ["asin", "review_id"])),
+    optional(fetchAll(client, "web_amazon_page_history", ["asin", "observed_at"])),
   ]);
-  return { daily, items, access };
+  return { daily, items, access, pages, offers, reviews, history };
 }

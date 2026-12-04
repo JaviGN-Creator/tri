@@ -62,9 +62,11 @@ def export_web(path: Path | None = None) -> dict:
     out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     with eng.connect() as conn:
         amazon = {"generated_at": payload["generated_at"], "daily": _rows(conn, "web_amazon_daily"),
-                  "items": _rows(conn, "web_amazon_items"), "access": _rows(conn, "web_amazon_access")}
-    if amazon["items"] or amazon["access"]:
+                  "items": _rows(conn, "web_amazon_items"), "access": _rows(conn, "web_amazon_access"),
+                  "pages": _rows(conn, "web_amazon_pages"), "offers": _rows(conn, "web_amazon_offers"),
+                  "reviews": _rows(conn, "web_amazon_reviews"), "history": _rows(conn, "web_amazon_page_history")}
+    if amazon["items"] or amazon["access"] or amazon["pages"]:
         AMAZON_DATA.write_text(json.dumps(amazon, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return {"web_snapshot": str(out), "amazon_items": len(amazon["items"]), "variants": len(payload["variants"]), "listings": len(payload["listings"]),
+    return {"web_snapshot": str(out), "amazon_items": len(amazon["items"]), "amazon_pages": len(amazon["pages"]), "variants": len(payload["variants"]), "listings": len(payload["listings"]),
             "observations": len(payload["observations"])}
 
