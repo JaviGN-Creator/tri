@@ -15,6 +15,8 @@
     python -m tri.cli amazon-check     # which SP-API vendor reports each account may use (needs SPAPI_* env)
     python -m tri.cli amazon-sync [--days 14] [--reports sales_manufacturing,traffic] [--no-catalog]
     python -m tri.cli run-all          # scrape + verify + export (used by the scheduled job)
+    python -m tri.cli copy-db [--source sqlite:///data/tri.db]   # copy data into TRI_DATABASE_URL (Supabase)
+    python -m tri.cli apply-sql supabase/web_access.sql          # run a SQL script on TRI_DATABASE_URL
 """
 from __future__ import annotations
 
@@ -73,6 +75,10 @@ def main(argv=None) -> int:
     az.add_argument("--reports", help="Comma separated report keys (default: all sync reports)")
     az.add_argument("--account", help="Comma separated account labels (default: all)")
     az.add_argument("--no-catalog", action="store_true")
+    cd = sub.add_parser("copy-db", help="Copy every table into TRI_DATABASE_URL (additive, never overwrites)")
+    cd.add_argument("--source", default=None, help="source database URL (default: data/tri.db)")
+    asq = sub.add_parser("apply-sql", help="Run a SQL script (e.g. supabase/web_access.sql) on TRI_DATABASE_URL")
+    asq.add_argument("file")
     ra = sub.add_parser("run-all")
     ra.add_argument("--no-verify", action="store_true")
     a = ap.parse_args(argv)
@@ -82,6 +88,21 @@ def main(argv=None) -> int:
         from tri.db.session import init_db
         init_db()
         print("Database ready:", settings.database_url.split("@")[-1])
+    elif a.cmd == "copy-db":
+        from tri.config import ROOT
+        from tri.db.copy import copy_database
+        from tri.db.session import init_db
+        source = a.source or f"sqlite:///{ROOT / 'data' / 'tri.db'}"
+        if source == settings.database_url:
+            print("copy-db: source and target are the same database (set TRI_DATABASE_URL)")
+            return 2
+        stats = copy_database(source, init_db())
+        print(json.dumps(stats, indent=2))
+    elif a.cmd == "apply-sql":
+        from tri.db.copy import apply_sql_file
+        from tri.db.session import get_engine
+        apply_sql_file(get_engine(), a.file)
+        print("Applied:", a.file)
     elif a.cmd in ("scrape-catalogue", "run-all"):
         from tri.modules.catalogue_tplink_es.pipeline import CataloguePipeline
         only = [m.strip() for m in a.only.split(",")] if getattr(a, "only", None) else None

@@ -88,21 +88,28 @@ Cobertura de datos y, pendientes, Stock, Promociones, Analytics y Alertas).
 
 ## Puesta en marcha con Supabase (plan gratuito)
 
-1. Crear el proyecto en Supabase (región UE). En *Authentication → Sign In / Providers*: dejar **Email**
-   activo y **desactivar "Allow new users to sign up"** (solo por invitación).
-2. En *Authentication → URL Configuration*: poner como *Site URL* la dirección donde se publique la web.
-3. Crear las tablas y vistas desde un ordenador con el repositorio:
-   ```bash
-   pip install 'psycopg[binary]>=3.1'
-   export TRI_DATABASE_URL='postgresql+psycopg://…'   # cadena de conexión de Supabase (no subirla al repo)
-   python -m tri.cli init-db && python -m tri.cli run-all --no-verify
-   ```
-4. Ejecutar `supabase/web_access.sql` en el *SQL Editor* (lectura solo para usuarios con sesión).
-5. En GitHub → *Settings → Secrets and variables → Actions*:
-   - secreto `TRI_DATABASE_URL` (la tarea semanal escribirá en Supabase),
-   - variables `TRI_SUPABASE_URL` y `TRI_SUPABASE_ANON_KEY` (la clave *anon* es pública por diseño).
-6. En *Settings → Pages*: origen **GitHub Actions**. El flujo `web-deploy.yml` publica la web con esa
-   configuración y **sin** la copia local de datos.
-7. Invitar a cada compañero desde *Authentication → Users → Invite user*. Recibe un email, entra y crea su contraseña.
+Todo se hace desde el navegador; no hace falta instalar nada.
+
+1. **Supabase → Authentication → Sign In / Providers**: dejar **Email** activo y **desactivar "Allow new users
+   to sign up"** (solo por invitación).
+2. **Supabase → botón Connect → "Session pooler"**: copiar la cadena `postgresql://postgres.<ref>:[YOUR-PASSWORD]@…pooler.supabase.com:5432/postgres`
+   y cambiar `[YOUR-PASSWORD]` por la contraseña de la base de datos. (La conexión "Direct" no sirve desde
+   GitHub Actions porque solo usa IPv6.)
+3. **GitHub → Settings → Secrets and variables → Actions**:
+   - pestaña *Secrets*: `TRI_DATABASE_URL` = la cadena del paso 2;
+   - pestaña *Variables*: `TRI_SUPABASE_URL` (Supabase → Project Settings → Data API → Project URL) y
+     `TRI_SUPABASE_ANON_KEY` (Project Settings → API Keys → clave `anon` / *publishable*; es pública por diseño).
+4. **GitHub → Actions → "Supabase: preparar base de datos y cargar datos" → Run workflow**. Crea las tablas y
+   vistas, copia los datos actuales de `data/tri.db` (sin sobrescribir nada) y aplica las reglas de acceso.
+   Se puede repetir sin riesgo. `init-db` vuelve a aplicar `supabase/web_access.sql` cada vez en Supabase, así
+   que las tablas nuevas nunca quedan abiertas a la clave anónima.
+5. **GitHub → Settings → Pages**: origen **GitHub Actions**. Luego *Actions → "Plataforma web TRI (publicar)" →
+   Run workflow*. La web queda en `https://<usuario>.github.io/<repo>/`, **sin** la copia local de datos.
+6. **Supabase → Authentication → URL Configuration**: *Site URL* = esa dirección.
+7. **Supabase → Authentication → Users → Invite user** para cada compañero: recibe un email, entra y crea su
+   contraseña.
+
+Desde ese momento las tareas programadas (catálogo semanal, Amazon) escriben en Supabase porque leen el mismo
+secreto `TRI_DATABASE_URL`.
 
 Nunca poner en `config.js` ni en el repositorio la clave `service_role` ni la contraseña de la base de datos.

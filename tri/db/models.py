@@ -136,7 +136,7 @@ class RetailerListing(Base):
     original_url: Mapped[str] = mapped_column(Text)          # exactly as on tp-link.com (tracking kept)
     clean_url: Mapped[Optional[str]] = mapped_column(Text)    # tracking params removed
     final_url: Mapped[Optional[str]] = mapped_column(Text)    # after redirects, when accessible
-    retailer_product_id: Mapped[Optional[str]] = mapped_column(String(120))
+    retailer_product_id: Mapped[Optional[str]] = mapped_column(Text)  # some retailer slugs exceed 120 chars
     asin: Mapped[Optional[str]] = mapped_column(String(10))
     link_type: Mapped[str] = mapped_column(String(32))        # product | search | category | homepage | other
     found_on: Mapped[str] = mapped_column(String(32))         # detail | listing | both | manual | search
