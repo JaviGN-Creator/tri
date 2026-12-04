@@ -61,6 +61,7 @@ jobs:
           else
             echo "Database: TRI_DATABASE_URL (Supabase)."
           fi
+          echo "Mode: $MODE"
           if [ "$MODE" = "check" ]; then
             python -m tri.cli amazon-check
           else
