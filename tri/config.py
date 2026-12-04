@@ -27,9 +27,20 @@ def _f(name: str, default: float) -> float:
     return float(os.environ.get(name, default))
 
 
+def normalize_db_url(url: str) -> str:
+    """Accept the connection string exactly as Supabase shows it (postgresql://… or postgres://…) and
+    select the psycopg 3 driver, which is the one installed."""
+    url = url.strip()
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = os.environ.get("TRI_DATABASE_URL", f"sqlite:///{ROOT / 'data' / 'tri.db'}")
+    database_url: str = normalize_db_url(
+        os.environ.get("TRI_DATABASE_URL") or f"sqlite:///{ROOT / 'data' / 'tri.db'}")
     cache_dir: Path = Path(os.environ.get("TRI_CACHE_DIR", ROOT / "data" / "http_cache"))
     exports_dir: Path = Path(os.environ.get("TRI_EXPORTS_DIR", ROOT / "exports"))
     # Polite pacing: a random delay between min and max seconds before each request to the same host.

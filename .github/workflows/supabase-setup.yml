@@ -1,0 +1,62 @@
+name: "Supabase: preparar base de datos y cargar datos"
+
+# Run once by hand (Actions → this workflow → Run workflow) after adding the secret TRI_DATABASE_URL
+# (Supabase → Connect → "Session pooler" connection string, with the database password in it).
+# 1. creates the tables and web views (init-db), 2. copies the current catalogue, Where to Buy links and
+# scorecard readings from data/tri.db (additive: never overwrites or deletes), 3. applies the access rules
+# (only signed-in users can read; the anonymous key gets nothing). Safe to run again.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check the secret
+        env:
+          TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
+        run: |
+          if [ -z "$TRI_DATABASE_URL" ]; then
+            echo "::error::Falta el secreto TRI_DATABASE_URL (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          case "$TRI_DATABASE_URL" in
+            *"[YOUR-PASSWORD]"*) echo "::error::La cadena de TRI_DATABASE_URL aún tiene [YOUR-PASSWORD]: pon la contraseña de la base de datos."; exit 1;;
+            postgres://*|postgresql://*|postgresql+psycopg://*) ;;
+            *) echo "::error::TRI_DATABASE_URL no parece una cadena de conexión de PostgreSQL (debe empezar por postgresql://)."; exit 1;;
+          esac
+      - name: Create tables, copy data, apply access rules
+        env:
+          TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
+        run: |
+          python -m tri.cli copy-db > copy.log
+          grep -v " INFO " copy.log > copy.json
+          python - <<'PY'
+          import json
+          stats = json.load(open("copy.json"))
+          print("| tabla | en la copia | añadidas | ya estaban |")
+          print("|---|---:|---:|---:|")
+          for t, s in stats.items():
+              print(f"| {t} | {s['source']} | {s['inserted']} | {s['already_there']} |")
+          PY
+      - name: Check what the web will read
+        env:
+          TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
+        run: |
+          python - <<'PY'
+          from sqlalchemy import text
+          from tri.db.session import get_engine
+          with get_engine().connect() as c:
+              for v in ("web_variants", "web_listings", "web_observations", "web_runs"):
+                  print(v, c.execute(text(f"SELECT COUNT(*) FROM {v}")).scalar())
+          PY

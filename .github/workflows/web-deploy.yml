@@ -1,0 +1,49 @@
+name: Plataforma web TRI (publicar)
+
+# Publishes web/ to GitHub Pages ONLY when Supabase is configured (repository variables
+# TRI_SUPABASE_URL and TRI_SUPABASE_ANON_KEY). The local data snapshot (web/data/) is never published:
+# in that mode the data comes from Supabase and requires login.
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web-deploy.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ vars.TRI_SUPABASE_URL != '' && vars.TRI_SUPABASE_ANON_KEY != '' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site (config from repository variables, no local data)
+        env:
+          SUPABASE_URL: ${{ vars.TRI_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.TRI_SUPABASE_ANON_KEY }}
+        run: |
+          mkdir -p _site
+          cp -r web/index.html web/css web/js web/img _site/
+          python3 - <<'PY'
+          import json, os
+          cfg = {"supabaseUrl": os.environ["SUPABASE_URL"], "supabaseAnonKey": os.environ["SUPABASE_ANON_KEY"]}
+          open("_site/config.js", "w").write("window.TRI_CONFIG = " + json.dumps(cfg) + ";\n")
+          PY
+          test ! -e _site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

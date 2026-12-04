@@ -12,7 +12,11 @@ los principios del proyecto.
 | Catálogo oficial Mercusys ES + Dónde comprar | ✅ | `tri/modules/catalogue_mercusys_es/` |
 | Verificación de enlaces de tiendas | ✅ | `tri/modules/catalogue_tplink_es/verify.py` |
 | Exportaciones Excel / JSON / CSV e informes | ✅ | `tri/exports/` |
-| Precios, stock, promociones, contenido, dashboards… | pendiente | — |
+| Plataforma web (Product Master, Dónde comprar; login con Supabase) | ✅ | `web/` · [guía](web/README.md) |
+| Fichas de tienda: precio, stock, opiniones y contenido (pilares Price, Trust y Content del scorecard) | ✅ parcial: solo tiendas que permiten la lectura | `tri/modules/retail_pages/` |
+| Cobertura de datos del scorecard (qué falta por tienda y pilar, y por qué) | ✅ | `tri/modules/retail_pages/coverage.py` · web: *Cobertura de datos* |
+| Amazon Vendor (SP-API): ventas, tráfico, inventario, Net PPM, previsión y catálogo por ASIN, mapeado al Product Master | ✅ (requiere Supabase para guardar datos) | `tri/modules/amazon_vendor/` · [guía](docs/amazon_vendor.md) · web: *Amazon Vendor* |
+| Promociones, analytics, alertas | pendiente (huecos en la web) | — |
 
 Componentes reutilizables para los siguientes módulos: `tri/core/http.py` (cliente HTTP con ritmo humano,
 robots.txt, reintentos y caché) y `tri/core/retailers.py` (identificación de tiendas, ASIN, IDs y tipo de enlace).
@@ -40,6 +44,10 @@ python -m tri.cli verify-links                # --retailer Amazon, --limit 50, -
 python -m tri.cli links-template && python -m tri.cli import-links fichero.xlsx
 # Enlaces encontrados por búsqueda web (config/search_found_links.csv, fuente "search", no oficiales)
 python -m tri.cli import-search-links
+# Fichas de tienda: precio, stock, opiniones y contenido de cada enlace (Tienda Tapo y Alcampo hoy)
+python -m tri.cli observe-pages               # --retailer Alcampo, --limit 20, --only "Tapo C230"
+# Qué datos faltan para el scorecard, por tienda y pilar (CSV + Markdown en exports/)
+python -m tri.cli data-gaps
 # Generar Excel, JSON, CSV e informes en exports/
 python -m tri.cli export
 # Todo seguido (lo que usa la tarea programada)
@@ -52,7 +60,16 @@ Comprobación visual opcional del popup *Dónde Comprar* en un navegador real (N
 node tools/ui_popup_check.js data/ui_check.json "https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c260/"
 ```
 
-Tests: `python -m pytest -q`
+Tests: `python -m pytest -q` y `node --test web/tests/*.test.mjs`
+
+## Plataforma web
+
+```bash
+python -m tri.cli export-web && python -m tri.cli export-images && cd web && python -m http.server 8000   # http://localhost:8000
+```
+
+Sin configuración funciona con la copia local de datos y sin login. Con Supabase, login por email y contraseña
+y datos en vivo: ver [web/README.md](web/README.md).
 
 ## Salidas (`exports/`)
 
@@ -60,11 +77,15 @@ Tests: `python -m pytest -q`
 - `tplink_es_catalogue_wtb.json`: catálogo completo anidado (producto → variante → enlaces).
 - `tplink_es_products.csv`, `tplink_es_retailer_listings.csv`, `tplink_es_errors_missing_data.csv`.
 - `extraction_validation_report.md`, `catalogue_coverage_report.md`, `unresolved_errors.md`.
+- `scorecard_data_coverage.md` y `scorecard_data_gaps.csv`: fichas de tienda con datos de Price, Trust y Content
+  por tienda, y motivo de cada hueco (bloqueo, robots.txt, sin fuente permitida, no visitada).
 
 ## Ejecución programada
 
 `.github/workflows/catalogue-weekly.yml` ejecuta `run-all` cada lunes y guarda las exportaciones en el
 repositorio. Si se define el secreto `TRI_DATABASE_URL` (p. ej. Supabase), escribe directamente en esa base de datos.
+
+`.github/workflows/amazon-vendor.yml` sincroniza Amazon Vendor cada día (ver [docs/amazon_vendor.md](docs/amazon_vendor.md)).
 
 ## Reglas de datos
 

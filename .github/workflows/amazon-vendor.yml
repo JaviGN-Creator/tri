@@ -1,0 +1,79 @@
+name: Amazon Vendor (SP-API)
+
+# Daily sync of Amazon Vendor Central data (sales, traffic, inventory, net PPM, forecast, catalog).
+# Credentials come only from repository secrets and are never printed. The repository is public, so:
+#   - logs show only report names, statuses and row counts;
+#   - vendor data is written only to the database in TRI_DATABASE_URL (Supabase) and never committed;
+#   - the only file committed back is exports/amazon_spapi_access.md (which reports each account may use).
+# Without TRI_DATABASE_URL the run still checks access, but the data is discarded when the job ends.
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # every day 06:30 UTC (07:30/08:30 in Spain)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = which reports are authorised; sync = load data"
+        type: choice
+        options: [sync, check]
+        default: sync
+      days:
+        description: "Days of daily reports to (re)load (max 1460; 15 days per request)"
+        default: "14"
+  push:   # access check when the module changes on a working branch
+    branches: ["claude/**"]
+    paths: ["tri/modules/amazon_vendor/**", ".github/workflows/amazon-vendor.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-vendor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  amazon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt 'psycopg[binary]>=3.1'
+      - name: Amazon SP-API
+        env:
+          SPAPI_CLIENT_ID: ${{ secrets.SPAPI_CLIENT_ID || secrets.LWA_CLIENT_ID }}
+          SPAPI_CLIENT_SECRET: ${{ secrets.SPAPI_CLIENT_SECRET || secrets.LWA_CLIENT_SECRET }}
+          SPAPI_REFRESH_TOKEN_SPAIN: ${{ secrets.SPAPI_REFRESH_TOKEN_SPAIN || secrets.VENDOR_SPAIN_REFRESH_TOKEN }}
+          SPAPI_REFRESH_TOKEN_ES: ${{ secrets.SPAPI_REFRESH_TOKEN_ES || secrets.VENDOR_ES_REFRESH_TOKEN }}
+          SP_API_REGION: ${{ secrets.SP_API_REGION }}
+          SPAPI_MARKETPLACE: ${{ secrets.SPAPI_MARKETPLACE || secrets.MARKETPLACE_ID }}
+          TRI_DATABASE_URL: ${{ secrets.TRI_DATABASE_URL }}
+          MODE: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'sync' }}
+          DAYS: ${{ inputs.days || '14' }}
+        run: |
+          if [ -z "$TRI_DATABASE_URL" ]; then
+            echo "Database: none configured (TRI_DATABASE_URL). Using a temporary copy; Amazon data is NOT kept."
+            cp data/tri.db /tmp/tri-amazon.db
+            export TRI_DATABASE_URL="sqlite:////tmp/tri-amazon.db"
+          else
+            echo "Database: TRI_DATABASE_URL (Supabase)."
+          fi
+          echo "Mode: $MODE"
+          if [ "$MODE" = "check" ]; then
+            python -m tri.cli amazon-check
+          else
+            python -m tri.cli amazon-sync --days "$DAYS"
+          fi
+      - name: Commit access report (no vendor data)
+        if: always()
+        run: |
+          test -f exports/amazon_spapi_access.md || exit 0
+          git config user.name "tri-bot"
+          git config user.email "tri-bot@users.noreply.github.com"
+          git add exports/amazon_spapi_access.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Amazon SP-API access report"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

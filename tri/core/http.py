@@ -1,7 +1,8 @@
 """Polite HTTP client shared by all acquisition modules.
 
 - Respects robots.txt per host.
-- Random delay (jitter) between requests to the same host, like a person browsing.
+- Random delay (jitter) between requests to the same host, like a person browsing; a longer
+  ``Crawl-delay`` declared in robots.txt is honoured.
 - Retries with exponential backoff on network errors, 429 and 5xx.
 - Optional on-disk cache so an interrupted run can resume without re-downloading.
 - Never tries to solve or bypass CAPTCHAs or anti-bot pages: those are reported as blocked.
@@ -49,7 +50,8 @@ class FetchResult:
 
 
 class PoliteClient:
-    def __init__(self, cache: bool = True, delay: tuple[float, float] | None = None):
+    def __init__(self, cache: bool = True, delay: tuple[float, float] | None = None,
+                 host_min_delay: dict[str, float] | None = None):
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": settings.user_agent,
@@ -59,6 +61,7 @@ class PoliteClient:
         self.cache = cache
         self.delay = delay or (settings.delay_min, settings.delay_max)
         self._last: dict[str, float] = {}
+        self.host_min_delay = host_min_delay or {}   # slower pace for hosts that ask for it
         self._robots: dict[str, Optional[RobotFileParser]] = {}
         settings.cache_dir.mkdir(parents=True, exist_ok=True)
         self.requests_made = 0
@@ -84,9 +87,20 @@ class PoliteClient:
         return True if rp is None else rp.can_fetch(settings.user_agent, url)
 
     # ---------- pacing ----------
+    def crawl_delay(self, netloc: str) -> float:
+        for key, rp in self._robots.items():
+            if rp is not None and urlsplit(key).netloc == netloc:
+                try:
+                    return float(rp.crawl_delay(settings.user_agent) or 0)
+                except (TypeError, ValueError):
+                    return 0.0
+        return 0.0
+
     def _wait(self, netloc: str) -> None:
         last = self._last.get(netloc)
-        target = random.uniform(*self.delay)
+        target = max(random.uniform(*self.delay), self.crawl_delay(netloc))
+        if netloc in self.host_min_delay:
+            target = max(target, self.host_min_delay[netloc] + random.uniform(0, 3))
         if last is not None:
             elapsed = time.monotonic() - last
             if elapsed < target:
@@ -129,9 +143,11 @@ class PoliteClient:
                 self.requests_made += 1
                 r = self.session.get(url, timeout=settings.timeout, allow_redirects=allow_redirects)
                 hist = [{"url": h.url, "status": h.status_code} for h in r.history]
-                text = r.text if "html" in r.headers.get("content-type", "") or not r.headers.get("content-type") else ""
+                ctype = r.headers.get("content-type", "")
+                text = r.text if not ctype or any(t in ctype for t in ("html", "json", "javascript", "xml")) else ""
                 low = text[:20000].lower()
-                blocked = r.status_code in (403, 429, 503) or any(m in low for m in BLOCK_MARKERS)
+                # 202 + HTML is how JavaScript challenges (e.g. AWS WAF) answer: treated as a block, never solved.
+                blocked = r.status_code in (202, 403, 429, 503) or any(m in low for m in BLOCK_MARKERS)
                 res = FetchResult(url, r.url, r.status_code, text, hist, blocked=blocked)
                 if r.status_code == 429 or 500 <= r.status_code < 600:
                     last_err = f"HTTP {r.status_code}"
@@ -149,3 +165,30 @@ class PoliteClient:
                 if attempt < settings.max_retries:
                     time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
         return FetchResult(url, None, None, error=last_err)
+
+
+    def get_bytes(self, url: str, *, check_robots: bool = True) -> tuple[Optional[int], bytes, str, Optional[str]]:
+        """Binary download (images) with the same robots.txt check, pacing and retries.
+
+        Returns (status, content, content_type, error)."""
+        if check_robots and not self.allowed(url):
+            return None, b"", "", "disallowed by robots.txt"
+        netloc = urlsplit(url).netloc
+        err = None
+        for attempt in range(settings.max_retries + 1):
+            self._wait(netloc)
+            try:
+                self.requests_made += 1
+                r = self.session.get(url, timeout=settings.timeout, headers={"Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+                if r.status_code == 429 or 500 <= r.status_code < 600:
+                    err = f"HTTP {r.status_code}"
+                    if attempt < settings.max_retries:
+                        time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
+                        continue
+                    return r.status_code, b"", "", err
+                return r.status_code, r.content, r.headers.get("content-type", ""), None if r.ok else f"HTTP {r.status_code}"
+            except requests.RequestException as e:
+                err = f"{type(e).__name__}: {e}"
+                if attempt < settings.max_retries:
+                    time.sleep(min(60, (2 ** attempt) * 5 + random.uniform(0, 3)))
+        return None, b"", "", err

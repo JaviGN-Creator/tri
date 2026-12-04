@@ -28,6 +28,6 @@ jobs:
         run: |
           git config user.name "tri-bot"
           git config user.email "tri-bot@users.noreply.github.com"
-          git add exports/ data/tri.db
+          git add exports/ data/tri.db web/data/ web/img/products/
           git diff --cached --quiet || git commit -m "Weekly TP-Link ES catalogue export"
           git push
