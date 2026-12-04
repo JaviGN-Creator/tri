@@ -39,3 +39,18 @@ def test_normalize_db_url_accepts_supabase_strings():
     assert normalize_db_url("postgresql://u:p@h:5432/postgres") == "postgresql+psycopg://u:p@h:5432/postgres"
     assert normalize_db_url(" postgres://u:p@h/db ") == "postgresql+psycopg://u:p@h/db"
     assert normalize_db_url("sqlite:///x.db") == "sqlite:///x.db"
+
+
+def test_normalize_db_url_encodes_special_characters_in_password():
+    from sqlalchemy.engine import make_url
+    u = make_url(normalize_db_url("postgresql://postgres.ab:p@ss/w#rd@h.pooler.supabase.com:5432/postgres"))
+    assert (u.password, u.host, u.port, u.database) == ("p@ss/w#rd", "h.pooler.supabase.com", 5432, "postgres")
+
+
+def test_db_check_never_prints_the_password():
+    from tri.db.check import check_database
+    ok, lines = check_database("postgresql://postgres:S3cr3t!x@db.abc.supabase.co:5432/postgres")
+    text = "\n".join(lines)
+    assert not ok and "S3cr3t" not in text and "Direct" in text
+    ok, lines = check_database("postgresql://postgres.abc:[S3cr3t]@127.0.0.1:1/postgres")
+    assert not ok and "corchetes" in "\n".join(lines) and "S3cr3t" not in "\n".join(lines)
